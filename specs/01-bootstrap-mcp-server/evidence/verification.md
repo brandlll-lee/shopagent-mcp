@@ -7,7 +7,7 @@
 - 初始 Spec 提交：`c5d9e18b7c43d3b3889774cb7ff143706d28b1d8`。
 - 实现提交：`7d1d9ec1bce6106152802b04a61bd73c86a19592`。
 - 干净检出验证版本：`1dee3e222cef01f9e48fce507f2cf6f57997fea5`。
-- 操作系统：Windows。本地执行；尚无 GitHub 托管运行结果。
+- 运行环境：Windows 本地验证；`ubuntu-latest` 执行 GitHub 托管 CI。
 - Node.js `22.23.4`，pnpm `10.20.0`。
 - MCP Server / Client SDK `2.4.0`，Inspector `2.16.0`。
 - Wrangler `4.168.0`，Vitest `5.1.1`，Cloudflare Vitest plugin `1.9.2`。
@@ -93,7 +93,11 @@ Inspector 的 Session 标签是客户端界面信息。应用是否保存会话�
 
 远程仓库：[brandlll-lee/shopagent-mcp](https://github.com/brandlll-lee/shopagent-mcp)。本地提交已推送到 `main`。
 
-真实 push CI 已通过：[运行 45610085379](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45610085379)。检查版本为 `f1c32d6c0b73af9e212f346298b0fc4f814ab188`。冻结安装、统一检查、13 项测试与 dry-run 打包全部成功。机器记录见 [github-push-ci.json](./github-push-ci.json)。PR 触发验证另行记录在状态文档。
+真实 push CI 已通过：[运行 45610085379](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45610085379)。检查版本为 `f1c32d6c0b73af9e212f346298b0fc4f814ab188`。冻结安装、统一检查、13 项测试与 dry-run 打包全部成功。机器记录见 [github-push-ci.json](./github-push-ci.json)。PR 触发验证见下方记录。
+
+真实 PR CI 已通过：[运行 45610398365](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45610398365)。事件为 `pull_request`，源提交为 `10f19da7ea95bdbc043f2f29c5f2a5999847941f`。冻结安装、统一检查和 dry-run 打包全部成功。机器记录见 [github-pr-ci.json](./github-pr-ci.json)。
+
+[PR #1](https://github.com/brandlll-lee/shopagent-mcp/pull/1)承接已批准的本地交付，补齐托管验收记录。应用实现已先推送 `main`。PR 进入审查，尚未合并。
 
 ## EDD 边界
 
