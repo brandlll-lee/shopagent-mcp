@@ -1,6 +1,6 @@
 # ShopAgent MCP Specifications
 
-Reference date: 2026-11-25.
+Reference date: 2026-11-26.
 
 This project uses SDD, TDD, and EDD. This document defines the project conventions. Write all specification documents in English.
 
@@ -24,10 +24,22 @@ specs/
 ├── 01-bootstrap-mcp-server/
 │   ├── spec.md
 │   └── status.md
-└── 02-product-catalog/
+├── 02-product-catalog/
+│   ├── spec.md
+│   └── status.md
+└── 03-catalog-query-and-checkout/
     ├── spec.md
+    ├── design.md
     └── status.md
 ```
+
+## Specifications
+
+| Spec                                          | Scope                                                                            | Status record                                       |
+| --------------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------- |
+| [01](./01-bootstrap-mcp-server/spec.md)       | Local MCP server foundation                                                      | [Status](./01-bootstrap-mcp-server/status.md)       |
+| [02](./02-product-catalog/spec.md)            | Source-backed catalogue and product tools                                        | [Status](./02-product-catalog/status.md)            |
+| [03](./03-catalog-query-and-checkout/spec.md) | Database search ordering and pagination, cart operations, and checkout summaries | [Status](./03-catalog-query-and-checkout/status.md) |
 
 Major changes include new capabilities, tool contract changes, business rule changes, and changes to data models, permissions, or payments. Continue to use the same Spec for follow-up commits within that change. Use a new number for an independent major change.
 
