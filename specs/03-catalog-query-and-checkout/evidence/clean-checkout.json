@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "revision": "f109599e740acb4223afbb1173d8bbf2a69bc550",
+  "environment": "Windows-10-10.0.26200-SP0",
+  "commands": [
+    "git clone --local --no-hardlinks",
+    "pnpm install --frozen-lockfile",
+    "pnpm db:setup",
+    "pnpm check",
+    "pnpm build",
+    "git status --porcelain"
+  ],
+  "tracked_changes": false,
+  "typescript_tests": 54,
+  "scorer_tests": 8,
+  "scope": "Committed implementation. The additional exact SQL ratio regression test is checked in the primary workspace and will be included with acceptance evidence."
+}

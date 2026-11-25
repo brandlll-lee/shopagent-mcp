@@ -31,5 +31,5 @@
       "green": "Four scoring tests pass"
     }
   ],
-  "deterministic": "54 TypeScript tests and eight scorer tests pass. Worker build passes. Agent gates and real restart remain pending."
+  "deterministic": "55 TypeScript tests and eight scorer tests pass in the primary workspace. Worker build passes. Clean committed checkout passes 54 TypeScript tests and eight scorer tests. The additional exact SQL ratio regression is included with acceptance evidence."
 }

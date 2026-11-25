@@ -2,6 +2,45 @@ import { env } from "cloudflare:workers";
 import { expect, it } from "vitest";
 import { searchProducts } from "../src/catalog/service";
 
+function observeDatabase(
+  db: D1Database,
+  reads: { sql: string; returned_rows: number; meta: D1Meta }[],
+): D1Database {
+  const observeStatement = (
+    s: D1PreparedStatement,
+    sql: string,
+  ): D1PreparedStatement =>
+    new Proxy(s, {
+      get(target, key) {
+        if (key === "bind")
+          return (...args: unknown[]) =>
+            observeStatement(target.bind(...args), sql);
+        if (key === "all")
+          return async () => {
+            const result = await target.all();
+            reads.push({
+              sql,
+              returned_rows: result.results.length,
+              meta: result.meta,
+            });
+            if (sql.includes("JOIN variants"))
+              expect(result.results.length).toBeLessThanOrEqual(21);
+            return result;
+          };
+        const value = Reflect.get(target, key);
+        return typeof value === "function" ? value.bind(target) : value;
+      },
+    });
+  return new Proxy(db, {
+    get(target, key) {
+      if (key === "prepare")
+        return (sql: string) => observeStatement(target.prepare(sql), sql);
+      const value = Reflect.get(target, key);
+      return typeof value === "function" ? value.bind(target) : value;
+    },
+  });
+}
+
 for (const count of [300, 30_000]) {
   it(`checks deterministic ordering and query measurements at ${count} variants`, async ({
     annotate,
@@ -29,6 +68,8 @@ for (const count of [300, 30_000]) {
       (a, b) => a.price - b.price || a.id.localeCompare(b.id),
     );
     const reports = [];
+    const reads: { sql: string; returned_rows: number; meta: D1Meta }[] = [];
+    const observed = observeDatabase(env.DB, reads);
     const lastFilteredPage = Math.ceil(
       fixtures.filter((p) => p.price <= 50).length / 20,
     );
@@ -46,7 +87,7 @@ for (const count of [300, 30_000]) {
       let result: Awaited<ReturnType<typeof searchProducts>> | undefined;
       for (let run = 0; run < 7; run++) {
         const start = performance.now();
-        result = await searchProducts(env.DB, { ...input, limit: 20 });
+        result = await searchProducts(observed, { ...input, limit: 20 });
         if (run >= 2) timings.push(performance.now() - start);
       }
       if (!result?.ok) throw new Error(JSON.stringify(result));
@@ -66,7 +107,12 @@ for (const count of [300, 30_000]) {
         filtered.slice((input.page - 1) * 20, input.page * 20).map((p) => p.id),
       );
       timings.sort((a, b) => a - b);
-      reports.push({ input, median_ms: timings[2], p95_ms: timings[4] });
+      reports.push({
+        input,
+        median_ms: timings[2],
+        p95_ms: timings[4],
+        query_reads: reads.splice(0).slice(-2),
+      });
     }
     const plans = [];
     for (const query of [

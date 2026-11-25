@@ -1,0 +1,43 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"cart\":{\"version\":1,\"items\":[{\"variant_id\":\"v-0603084459384\",\"name\":\"Garnier Whole Blends - Coconut & Cocoa Butter Smoothing Shampoo\",\"quantity\":2,\"package_quantity\":{\"per_unit\":370,\"pack_count\":1,\"total\":370,\"basis\":\"ml\"},\"unit_price\":790,\"line_total\":1580,\"stock\":6,\"delivery\":{\"min_working_days\":2,\"max_working_days\":4}}],\"issues\":[],\"currency\":\"SGD\",\"money_unit\":\"cents\",\"offer_source\":\"simulated\",\"merchandise_subtotal\":1580,\"shipping\":null,\"tax\":null,\"payable_total\":null}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "cart": {
+      "version": 1,
+      "items": [
+        {
+          "variant_id": "v-0603084459384",
+          "name": "Garnier Whole Blends - Coconut & Cocoa Butter Smoothing Shampoo",
+          "quantity": 2,
+          "package_quantity": {
+            "per_unit": 370,
+            "pack_count": 1,
+            "total": 370,
+            "basis": "ml"
+          },
+          "unit_price": 790,
+          "line_total": 1580,
+          "stock": 6,
+          "delivery": {
+            "min_working_days": 2,
+            "max_working_days": 4
+          }
+        }
+      ],
+      "issues": [],
+      "currency": "SGD",
+      "money_unit": "cents",
+      "offer_source": "simulated",
+      "merchandise_subtotal": 1580,
+      "shipping": null,
+      "tax": null,
+      "payable_total": null
+    }
+  },
+  "isError": false
+}

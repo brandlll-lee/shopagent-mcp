@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "real_worker_restart": true,
+  "cart_version": 1,
+  "package_quantity": 2,
+  "merchandise_subtotal": 1580,
+  "checkout_id": "5fa4a691-504e-4af6-afbd-ff602df0b30c",
+  "snapshot_digest": "144224e719a3da3b834218a95e1e7e9d5aab4b8ad324185b733ac7d51a1b2f0d",
+  "replayed": true,
+  "validity": "CURRENT",
+  "catalogue_seed_repeated": true
+}
