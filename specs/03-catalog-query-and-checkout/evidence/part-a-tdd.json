@@ -1,0 +1,16 @@
+{
+  "cycles": [
+    {
+      "slice": "bounded D1 page",
+      "red": "Requested limit=2 returned 30 rows, expected 3",
+      "green": "D1 page test passes with exactly 3 candidate rows"
+    },
+    {
+      "slice": "exact unit order",
+      "red": "unit-order module absent",
+      "green": "Independent cross-product oracle and catalogue unit-price tests pass"
+    }
+  ],
+  "deterministic": "43 TypeScript tests and four scorer tests passed before final documentation updates",
+  "fixtures": "Scale tests run in isolated Vitest D1. pnpm db:setup restored normal thirty-record local catalogue."
+}

@@ -1,0 +1,581 @@
+{
+  "baseline_revision": "d445e0ac1d6b0a00f8d04253794e940b0519e3f9",
+  "environment": "Windows-10-10.0.26200-SP0",
+  "runtime": "Node 22.23.4; Vitest 5.1.1; local Workers D1",
+  "fixture": "Synthetic scale soap; price=(i*37)%1000; 100 g; 10 packages in stock; deterministic six-digit IDs",
+  "baseline": [
+    {
+      "type": "scale-evidence",
+      "count": 300,
+      "warmup": 2,
+      "samples": 5,
+      "limit": 20,
+      "reports": [
+        {
+          "input": {
+            "sort": "price",
+            "page": 1
+          },
+          "median_ms": 3,
+          "p95_ms": 4
+        },
+        {
+          "input": {
+            "sort": "price",
+            "page": 8
+          },
+          "median_ms": 3,
+          "p95_ms": 3
+        },
+        {
+          "input": {
+            "sort": "price_desc",
+            "page": 1
+          },
+          "median_ms": 3,
+          "p95_ms": 3
+        },
+        {
+          "input": {
+            "sort": "relevance",
+            "q": "scale soap",
+            "page": 1
+          },
+          "median_ms": 4,
+          "p95_ms": 6
+        },
+        {
+          "input": {
+            "sort": "unit_price",
+            "unit_basis": "g",
+            "page": 1
+          },
+          "median_ms": 5,
+          "p95_ms": 7
+        },
+        {
+          "input": {
+            "sort": "price",
+            "max_price": 10,
+            "page": 1
+          },
+          "median_ms": 1,
+          "p95_ms": 1
+        }
+      ],
+      "plans": [
+        {
+          "query": "SELECT id FROM variants ORDER BY price,id LIMIT 21",
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN variants"
+            },
+            {
+              "id": 16,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ]
+        },
+        {
+          "query": "SELECT v.id FROM products p JOIN variants v ON v.product_id=p.id WHERE p.category='soap' AND v.stock>0 ORDER BY v.price,v.id LIMIT 21",
+          "plan": [
+            {
+              "id": 6,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN p"
+            },
+            {
+              "id": 10,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH v USING INDEX variants_product (product_id=?)"
+            },
+            {
+              "id": 29,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ]
+        },
+        {
+          "query": "SELECT v.id FROM product_search JOIN products p ON p.id=product_search.product_id JOIN variants v ON v.product_id=p.id WHERE product_search MATCH 'soap' ORDER BY bm25(product_search,0,10,6,4,3,1,1),v.id LIMIT 21",
+          "plan": [
+            {
+              "id": 8,
+              "parent": 0,
+              "notused": 156,
+              "detail": "SCAN product_search VIRTUAL TABLE INDEX 0:M7"
+            },
+            {
+              "id": 13,
+              "parent": 0,
+              "notused": 44,
+              "detail": "SEARCH p USING COVERING INDEX sqlite_autoindex_products_1 (id=?)"
+            },
+            {
+              "id": 18,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH v USING INDEX variants_product (product_id=?)"
+            },
+            {
+              "id": 36,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "scale-evidence",
+      "count": 30000,
+      "warmup": 2,
+      "samples": 5,
+      "limit": 20,
+      "reports": [
+        {
+          "input": {
+            "sort": "price",
+            "page": 1
+          },
+          "median_ms": 197,
+          "p95_ms": 219
+        },
+        {
+          "input": {
+            "sort": "price",
+            "page": 750
+          },
+          "median_ms": 211,
+          "p95_ms": 217
+        },
+        {
+          "input": {
+            "sort": "price_desc",
+            "page": 1
+          },
+          "median_ms": 197,
+          "p95_ms": 212
+        },
+        {
+          "input": {
+            "sort": "relevance",
+            "q": "scale soap",
+            "page": 1
+          },
+          "median_ms": 234,
+          "p95_ms": 244
+        },
+        {
+          "input": {
+            "sort": "unit_price",
+            "unit_basis": "g",
+            "page": 1
+          },
+          "median_ms": 390,
+          "p95_ms": 455
+        },
+        {
+          "input": {
+            "sort": "price",
+            "max_price": 10,
+            "page": 1
+          },
+          "median_ms": 7,
+          "p95_ms": 9
+        }
+      ],
+      "plans": [
+        {
+          "query": "SELECT id FROM variants ORDER BY price,id LIMIT 21",
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN variants"
+            },
+            {
+              "id": 16,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ]
+        },
+        {
+          "query": "SELECT v.id FROM products p JOIN variants v ON v.product_id=p.id WHERE p.category='soap' AND v.stock>0 ORDER BY v.price,v.id LIMIT 21",
+          "plan": [
+            {
+              "id": 6,
+              "parent": 0,
+              "notused": 216,
+              "detail": "SCAN p"
+            },
+            {
+              "id": 10,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH v USING INDEX variants_product (product_id=?)"
+            },
+            {
+              "id": 29,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ]
+        },
+        {
+          "query": "SELECT v.id FROM product_search JOIN products p ON p.id=product_search.product_id JOIN variants v ON v.product_id=p.id WHERE product_search MATCH 'soap' ORDER BY bm25(product_search,0,10,6,4,3,1,1),v.id LIMIT 21",
+          "plan": [
+            {
+              "id": 8,
+              "parent": 0,
+              "notused": 156,
+              "detail": "SCAN product_search VIRTUAL TABLE INDEX 0:M7"
+            },
+            {
+              "id": 13,
+              "parent": 0,
+              "notused": 44,
+              "detail": "SEARCH p USING COVERING INDEX sqlite_autoindex_products_1 (id=?)"
+            },
+            {
+              "id": 18,
+              "parent": 0,
+              "notused": 62,
+              "detail": "SEARCH v USING INDEX variants_product (product_id=?)"
+            },
+            {
+              "id": 36,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "changed": [
+    {
+      "type": "scale-evidence",
+      "count": 300,
+      "warmup": 2,
+      "samples": 5,
+      "limit": 20,
+      "reports": [
+        {
+          "input": {
+            "sort": "price",
+            "page": 1
+          },
+          "median_ms": 1,
+          "p95_ms": 2
+        },
+        {
+          "input": {
+            "sort": "price",
+            "page": 8
+          },
+          "median_ms": 1,
+          "p95_ms": 2
+        },
+        {
+          "input": {
+            "sort": "price_desc",
+            "page": 1
+          },
+          "median_ms": 2,
+          "p95_ms": 2
+        },
+        {
+          "input": {
+            "sort": "relevance",
+            "q": "scale soap",
+            "page": 1
+          },
+          "median_ms": 2,
+          "p95_ms": 5
+        },
+        {
+          "input": {
+            "sort": "unit_price",
+            "unit_basis": "g",
+            "page": 1
+          },
+          "median_ms": 2,
+          "p95_ms": 3
+        },
+        {
+          "input": {
+            "sort": "price",
+            "max_price": 10,
+            "page": 1
+          },
+          "median_ms": 1,
+          "p95_ms": 2
+        },
+        {
+          "input": {
+            "sort": "price",
+            "max_price": 50,
+            "page": 1
+          },
+          "median_ms": 1,
+          "p95_ms": 1
+        },
+        {
+          "input": {
+            "sort": "price",
+            "max_price": 10,
+            "page": 1000
+          },
+          "median_ms": 1,
+          "p95_ms": 1
+        }
+      ],
+      "plans": [
+        {
+          "query": "SELECT id FROM variants ORDER BY price,id LIMIT 21",
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "notused": 211,
+              "detail": "SCAN variants USING COVERING INDEX variants_price"
+            }
+          ]
+        },
+        {
+          "query": "SELECT id FROM variants WHERE json_extract(quantity, '$.basis')='g' ORDER BY unit_price_key,id LIMIT 21",
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "notused": 55,
+              "detail": "SEARCH variants USING COVERING INDEX variants_unit_order (<expr>=?)"
+            }
+          ]
+        },
+        {
+          "query": "SELECT v.id FROM products p JOIN variants v ON v.product_id=p.id WHERE p.category='soap' AND v.stock>0 ORDER BY v.price,v.id LIMIT 21",
+          "plan": [
+            {
+              "id": 6,
+              "parent": 0,
+              "notused": 54,
+              "detail": "SEARCH p USING COVERING INDEX products_category (category=?)"
+            },
+            {
+              "id": 10,
+              "parent": 0,
+              "notused": 61,
+              "detail": "SEARCH v USING INDEX variants_product (product_id=?)"
+            },
+            {
+              "id": 29,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ]
+        },
+        {
+          "query": "SELECT v.id FROM product_search JOIN products p ON p.id=product_search.product_id JOIN variants v ON v.product_id=p.id WHERE product_search MATCH 'soap' ORDER BY bm25(product_search,0,10,6,4,3,1,1),v.id LIMIT 21",
+          "plan": [
+            {
+              "id": 8,
+              "parent": 0,
+              "notused": 156,
+              "detail": "SCAN product_search VIRTUAL TABLE INDEX 0:M7"
+            },
+            {
+              "id": 13,
+              "parent": 0,
+              "notused": 44,
+              "detail": "SEARCH p USING COVERING INDEX sqlite_autoindex_products_1 (id=?)"
+            },
+            {
+              "id": 18,
+              "parent": 0,
+              "notused": 61,
+              "detail": "SEARCH v USING INDEX variants_product (product_id=?)"
+            },
+            {
+              "id": 36,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "scale-evidence",
+      "count": 30000,
+      "warmup": 2,
+      "samples": 5,
+      "limit": 20,
+      "reports": [
+        {
+          "input": {
+            "sort": "price",
+            "page": 1
+          },
+          "median_ms": 1,
+          "p95_ms": 2
+        },
+        {
+          "input": {
+            "sort": "price",
+            "page": 750
+          },
+          "median_ms": 68,
+          "p95_ms": 76
+        },
+        {
+          "input": {
+            "sort": "price_desc",
+            "page": 1
+          },
+          "median_ms": 1,
+          "p95_ms": 2
+        },
+        {
+          "input": {
+            "sort": "relevance",
+            "q": "scale soap",
+            "page": 1
+          },
+          "median_ms": 48,
+          "p95_ms": 51
+        },
+        {
+          "input": {
+            "sort": "unit_price",
+            "unit_basis": "g",
+            "page": 1
+          },
+          "median_ms": 2,
+          "p95_ms": 2
+        },
+        {
+          "input": {
+            "sort": "price",
+            "max_price": 10,
+            "page": 1
+          },
+          "median_ms": 1,
+          "p95_ms": 2
+        },
+        {
+          "input": {
+            "sort": "price",
+            "max_price": 50,
+            "page": 77
+          },
+          "median_ms": 10,
+          "p95_ms": 11
+        },
+        {
+          "input": {
+            "sort": "price",
+            "max_price": 10,
+            "page": 1000
+          },
+          "median_ms": 1,
+          "p95_ms": 2
+        }
+      ],
+      "plans": [
+        {
+          "query": "SELECT id FROM variants ORDER BY price,id LIMIT 21",
+          "plan": [
+            {
+              "id": 4,
+              "parent": 0,
+              "notused": 211,
+              "detail": "SCAN variants USING COVERING INDEX variants_price"
+            }
+          ]
+        },
+        {
+          "query": "SELECT id FROM variants WHERE json_extract(quantity, '$.basis')='g' ORDER BY unit_price_key,id LIMIT 21",
+          "plan": [
+            {
+              "id": 5,
+              "parent": 0,
+              "notused": 55,
+              "detail": "SEARCH variants USING COVERING INDEX variants_unit_order (<expr>=?)"
+            }
+          ]
+        },
+        {
+          "query": "SELECT v.id FROM products p JOIN variants v ON v.product_id=p.id WHERE p.category='soap' AND v.stock>0 ORDER BY v.price,v.id LIMIT 21",
+          "plan": [
+            {
+              "id": 6,
+              "parent": 0,
+              "notused": 54,
+              "detail": "SEARCH p USING COVERING INDEX products_category (category=?)"
+            },
+            {
+              "id": 10,
+              "parent": 0,
+              "notused": 61,
+              "detail": "SEARCH v USING INDEX variants_product (product_id=?)"
+            },
+            {
+              "id": 29,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ]
+        },
+        {
+          "query": "SELECT v.id FROM product_search JOIN products p ON p.id=product_search.product_id JOIN variants v ON v.product_id=p.id WHERE product_search MATCH 'soap' ORDER BY bm25(product_search,0,10,6,4,3,1,1),v.id LIMIT 21",
+          "plan": [
+            {
+              "id": 8,
+              "parent": 0,
+              "notused": 156,
+              "detail": "SCAN product_search VIRTUAL TABLE INDEX 0:M7"
+            },
+            {
+              "id": 13,
+              "parent": 0,
+              "notused": 44,
+              "detail": "SEARCH p USING COVERING INDEX sqlite_autoindex_products_1 (id=?)"
+            },
+            {
+              "id": 18,
+              "parent": 0,
+              "notused": 61,
+              "detail": "SEARCH v USING INDEX variants_product (product_id=?)"
+            },
+            {
+              "id": 36,
+              "parent": 0,
+              "notused": 0,
+              "detail": "USE TEMP B-TREE FOR ORDER BY"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": "Two warmups and five measured runs per query on one local machine. Timings are not a production SLA. Deep offsets, FTS ranking, and substring filters can still scan or sort database rows. Candidate row-return bound is independently checked by the D1 boundary integration test."
+}

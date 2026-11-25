@@ -23,7 +23,9 @@ Use a fixed mapping from each sort enum to trusted SQL. Bind filter values. Keep
 
 Use `ORDER BY`, `LIMIT limit + 1`, and offset in SQL. Map at most `limit` rows into summaries. Determine fallback from whether any all-term candidate exists, independently of the requested offset. Reuse the same implementation for batch entries.
 
-Select an exact SQL-sortable unit-price representation before implementing the final query. It must cover the existing price and quantity limits. Check SQLite integer range and numeric conversions. Persist a deterministic sort representation during ingestion if required. Test its ordering against an independent BigInt ratio comparator. Ordinary rounded unit prices or an unchecked floating-point division do not satisfy REQ-002.
+The seed computes `floor(price * 10^44 / round(total * 10^6))` with BigInt. It stores the result as 54 zero-padded decimal digits. All supported denominators are positive integers below `10^22`. Distinct ratios therefore differ by more than `10^-44`. The scaled integer keys cannot merge distinct ratios. Equal ratios share a key and use variant ID as the tie-breaker. SQLite uses text ordering on this key, without numeric conversion. An independent cross-product comparator tests equivalence. Display rounding stays separate.
+
+Run `pnpm db:setup` when upgrading the catalogue schema. Migration adds the indexed key column. Seed loading fills it for existing records. Unit-price search reports `CATALOG_UNAVAILABLE` if a known quantity has an unprepared key. All catalogue writers must recompute the key when changing price or quantity. This server exposes no catalogue write API. A partial index makes the preparation check bounded when all keys are present.
 
 Use query plans to choose only necessary indexes. Offset cost can increase on deep pages. FTS and substring filters can still scan or sort many database rows. Record those costs in evidence. The scope bounds Worker result materialization; it does not guarantee constant database work.
 

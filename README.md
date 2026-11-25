@@ -45,6 +45,8 @@ Both adapters call the same business functions. Prices use integer SGD cents per
 
 Keyword search uses weighted FTS5, word prefixes, explicit aliases, and a reported any-term fallback. Hard filters remain active. Sorting supports relevance, package price, and comparable unit price. Pagination returns `next_page` for an unchanged dataset version. See the [tool reference](./docs/tools.md).
 
+D1 orders and pages search results before returning rows to the Worker. Each candidate query returns at most `limit + 1` rows. Exact unit-price keys are prepared during seeding. Run `pnpm db:setup` after schema upgrades. Database scans and deep offsets can still cost more than one page; local scale evidence is not a production load guarantee.
+
 ## Connect a client
 
 In another terminal:

@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { normalizeQuantity } from "../src/catalog/normalize.ts";
+import { unitOrderKey } from "../src/catalog/unit-order.ts";
 
 export async function buildSeed(evaluation = false) {
   const read = async (name) =>
@@ -115,6 +116,9 @@ export async function buildSeed(evaluation = false) {
         price: offer.price,
         stock: offer.stock,
         quantity: quantity ? JSON.stringify(quantity) : null,
+        unit_price_key: quantity
+          ? unitOrderKey(offer.price, quantity.total)
+          : null,
         delivery_min_days: offer.delivery_min_days,
         delivery_max_days: offer.delivery_max_days,
       }),

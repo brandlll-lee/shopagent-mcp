@@ -40,6 +40,8 @@ type Row = {
 };
 const select =
   "SELECT p.*, v.id AS variant_id, v.sku, v.slug AS variant_slug, v.price, v.stock, v.quantity, v.delivery_min_days, v.delivery_max_days";
+const searchSelect =
+  "SELECT p.id, p.name, p.brands, p.category, p.purpose, p.source, p.source_url, p.source_quantity, v.id AS variant_id, v.sku, v.slug AS variant_slug, v.price, v.stock, v.quantity, v.delivery_min_days, v.delivery_max_days";
 
 export async function catalogTerms(db: D1Database) {
   const { results } = await db
@@ -172,7 +174,26 @@ export async function searchProducts(
         "json_extract(v.quantity, '$.basis') = ?",
         input.unit_basis as string,
       );
-    async function query(mode: "all" | "any") {
+    if (
+      input.sort === "unit_price" &&
+      (await db
+        .prepare(
+          "SELECT 1 FROM variants WHERE quantity IS NOT NULL AND unit_price_key IS NULL LIMIT 1",
+        )
+        .first())
+    )
+      return failure(
+        "CATALOG_UNAVAILABLE",
+        "Unit-price ordering needs catalogue preparation.",
+        "Run pnpm db:setup after migrations.",
+      );
+    const order = {
+      relevance: "rank, v.id",
+      price: "v.price, v.id",
+      price_desc: "v.price DESC, v.id",
+      unit_price: "v.unit_price_key, v.id",
+    }[input.sort];
+    async function query(mode: "all" | "any", exists = false) {
       const match = terms
         .map((term) => `"${term}"*`)
         .join(mode === "all" ? " AND " : " OR ");
@@ -180,45 +201,38 @@ export async function searchProducts(
         ...conditions,
         ...(terms.length ? ["product_search MATCH ?"] : []),
       ];
-      const sql = `${select}, ${terms.length ? "bm25(product_search, 0, 10, 6, 4, 3, 1, 1)" : "0"} AS rank FROM products p JOIN variants v ON v.product_id=p.id ${terms.length ? "JOIN product_search ON product_search.product_id=p.id" : ""} ${where.length ? `WHERE ${where.join(" AND ")}` : ""}`;
+      const sql = `${exists ? "SELECT 1" : `${searchSelect}, ${terms.length ? "bm25(product_search, 0, 10, 6, 4, 3, 1, 1)" : "0"} AS rank`} FROM products p JOIN variants v ON v.product_id=p.id ${terms.length ? "JOIN product_search ON product_search.product_id=p.id" : ""} ${where.length ? `WHERE ${where.join(" AND ")}` : ""} ${exists ? "LIMIT 1" : `ORDER BY ${order} LIMIT ? OFFSET ?`}`;
       return (
         await db
           .prepare(sql)
-          .bind(...values, ...(terms.length ? [match] : []))
+          .bind(
+            ...values,
+            ...(terms.length ? [match] : []),
+            ...(exists
+              ? []
+              : [input.limit + 1, (input.page - 1) * input.limit]),
+          )
           .all<Row>()
       ).results;
     }
     let match: "all" | "any" | "browse" = terms.length ? "all" : "browse";
     let rows = await query("all");
-    if (!rows.length && terms.length > 1) {
+    if (
+      !rows.length &&
+      terms.length > 1 &&
+      (input.page === 1 || !(await query("all", true)).length)
+    ) {
       rows = await query("any");
       match = "any";
     }
-    rows.sort((a, b) => {
-      let difference = 0;
-      if (input.sort === "price") difference = a.price - b.price;
-      else if (input.sort === "price_desc") difference = b.price - a.price;
-      else if (input.sort === "unit_price") {
-        const aq: Quantity = JSON.parse(a.quantity as string),
-          bq: Quantity = JSON.parse(b.quantity as string);
-        const left = BigInt(a.price) * BigInt(Math.round(bq.total * 1e6));
-        const right = BigInt(b.price) * BigInt(Math.round(aq.total * 1e6));
-        difference = left < right ? -1 : left > right ? 1 : 0;
-      } else difference = a.rank - b.rank;
-      return (
-        difference ||
-        (a.variant_id < b.variant_id ? -1 : a.variant_id > b.variant_id ? 1 : 0)
-      );
-    });
-    const offset = (input.page - 1) * input.limit;
     return {
       ok: true,
       terms: await catalogTerms(db),
-      products: rows.slice(offset, offset + input.limit).map(summary),
+      products: rows.slice(0, input.limit).map(summary),
       interpreted_query: { terms, match },
       effective_filters: input,
       page: input.page,
-      next_page: offset + input.limit < rows.length ? input.page + 1 : null,
+      next_page: rows.length > input.limit ? input.page + 1 : null,
     };
   } catch {
     return failure(

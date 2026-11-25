@@ -2,25 +2,25 @@
 
 | Field                   | Value                                                                                |
 | ----------------------- | ------------------------------------------------------------------------------------ |
-| Status                  | Ready                                                                                |
+| Status                  | In Progress                                                                          |
 | Updated                 | 2026-11-26                                                                           |
 | Implementation revision | Not started. Current delivered baseline: `4ef599cf18cb1d7a3b4a6dfcb5170ef382b0aa40`. |
 | Blockers                | None for specification delivery. Implementation and acceptance have not started.     |
 
 Scope: [spec.md](./spec.md). Technical plan: [design.md](./design.md).
 
-The user approved combining catalogue query optimization with cart and checkout preparation in Spec 03. The current task updates documentation. Ready means the scope and acceptance plan are prepared. It does not report implemented behavior.
+The user approved full implementation on 2026-11-26. Part A precedes Part B. Acceptance remains pending until actual checks and evidence pass.
 
 ## Tasks
 
 ### Part A: catalogue queries
 
-- [ ] Freeze query fixtures and independent ordering expectations. Completion: ties, decimals, numeric bounds, fallback, and page traversal have test cases.
-- [ ] Record current query plans and 300/30,000-variant baseline measurements in isolated D1. Completion: normal data is unchanged and the baseline is reproducible.
-- [ ] Write failing tests for bounded page retrieval and preserved search behavior. Completion: failures identify the current full-set materialization or missing target behavior.
-- [ ] Select and record an exact SQL-sortable unit-price representation. Completion: independent exact-arithmetic comparisons pass for supported bounds.
-- [ ] Implement SQL ordering, page selection, compact projections, and required schema or seed changes. Completion: catalogue, REST, and MCP regression tests pass.
-- [ ] Run scale checks and record plans, returned rows, timings, and limits. Completion: AC-001 through AC-005 pass.
+- [x] Freeze query fixtures and independent ordering expectations. Completion: ties, decimals, numeric bounds, fallback, and page traversal have test cases.
+- [x] Record current query plans and 300/30,000-variant baseline measurements in isolated D1. Completion: normal data is unchanged and the baseline is reproducible.
+- [x] Write failing tests for bounded page retrieval and preserved search behavior. Completion: failures identify the current full-set materialization or missing target behavior.
+- [x] Select and record an exact SQL-sortable unit-price representation. Completion: independent exact-arithmetic comparisons pass for supported bounds.
+- [x] Implement SQL ordering, page selection, compact projections, and required schema or seed changes. Completion: catalogue, REST, and MCP regression tests pass.
+- [x] Run scale checks and record plans, returned rows, timings, and limits. Completion: AC-001 through AC-005 pass.
 - [ ] Commit and push Part A to main. Completion: required local checks and real hosted CI pass before Part B starts.
 
 ### Part B: cart and checkout
@@ -45,8 +45,8 @@ Documentation revision checks on 2026-11-26: `git diff --check`, requirement and
 | Check                                                   | Result  | Evidence                                                                                                                                |
 | ------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | Documentation consistency and scope review              | PASS    | Reviewed Part A / Part B sequence, sixteen requirements, eighteen acceptance scenarios, eight tools, and separate implementation gates. |
-| Part A correctness and exact numeric order              | NOT RUN | Implementation has not started                                                                                                          |
-| Part A scale measurements and query plans               | NOT RUN | Implementation has not started                                                                                                          |
+| Part A correctness and exact numeric order              | PASS    | See evidence/part-a-tdd.json                                                                                                            |
+| Part A scale measurements and query plans               | PASS    | See evidence/catalog-scale.json                                                                                                         |
 | Part B D1, concurrency, replay, ownership, and adapters | NOT RUN | Implementation has not started                                                                                                          |
 | Privacy, persistence, and fixture isolation             | NOT RUN | Implementation has not started                                                                                                          |
 | Inspector and isolated Codex                            | NOT RUN | Implementation has not started                                                                                                          |
@@ -55,4 +55,4 @@ Documentation revision checks on 2026-11-26: `git diff --check`, requirement and
 | Implementation local checks and build                   | NOT RUN | Implementation has not started                                                                                                          |
 | Implementation hosted CI and final acceptance           | NOT RUN | Implementation has not started                                                                                                          |
 
-AC-001 through AC-018: NOT RUN. No implementation, performance, or agent score is claimed.
+AC-001 through AC-005: PASS. AC-006 through AC-018: NOT RUN. Part B and final agent evaluation remain pending.
