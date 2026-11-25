@@ -1,0 +1,114 @@
+$ node --version
+v22.23.4
+
+$ pnpm --version
+10.20.0
+
+$ pnpm install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +222
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 222, reused 222, downloaded 0, added 104
+Progress: resolved 222, reused 222, downloaded 0, added 220
+Progress: resolved 222, reused 222, downloaded 0, added 221
+Progress: resolved 222, reused 222, downloaded 0, added 222, done
+
+dependencies:
++ @modelcontextprotocol/server 2.4.0
++ zod 4.6.7
+
+devDependencies:
++ @biomejs/biome 2.6.9
++ @cloudflare/vitest-plugin 1.9.2
++ @modelcontextprotocol/client 2.4.0
++ @modelcontextprotocol/inspector 2.16.0
++ @types/node 22.20.6
++ typescript 7.0.2
++ vitest 5.1.1
++ wrangler 4.168.0
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: @modelcontextprotocol/inspector.                    │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 6.7s using pnpm v10.20.0
+
+$ pnpm check
+
+> shopagent-mcp@0.1.0 check C:\Users\ASUS\AppData\Local\Temp\shopagent-clean-fe1u341r
+> pnpm format:check && pnpm lint && pnpm typecheck && pnpm test
+
+
+> shopagent-mcp@0.1.0 format:check C:\Users\ASUS\AppData\Local\Temp\shopagent-clean-fe1u341r
+> biome format .
+
+Checked 18 files in 14ms. No fixes applied.
+
+> shopagent-mcp@0.1.0 lint C:\Users\ASUS\AppData\Local\Temp\shopagent-clean-fe1u341r
+> biome lint --error-on-warnings .
+
+Checked 18 files in 7ms. No fixes applied.
+
+> shopagent-mcp@0.1.0 typecheck C:\Users\ASUS\AppData\Local\Temp\shopagent-clean-fe1u341r
+> pnpm types && tsc --noEmit
+
+
+> shopagent-mcp@0.1.0 types C:\Users\ASUS\AppData\Local\Temp\shopagent-clean-fe1u341r
+> wrangler types worker-configuration.d.ts
+
+
+ ⛅️ wrangler 4.168.0
+────────────────────
+Generating project types...
+
+interface __BaseEnv_Env {
+}
+declare namespace Cloudflare {
+	interface GlobalProps {
+		mainModule: typeof import("./src/index");
+	}
+	interface Env extends __BaseEnv_Env {}
+}
+interface Env extends __BaseEnv_Env {}
+
+Generating runtime types...
+
+Runtime types generated.
+
+
+✨ Types written to worker-configuration.d.ts
+
+📖 Read about runtime types
+https://developers.cloudflare.com/workers/languages/typescript/#generate-types
+📣 Remember to rerun 'wrangler types' after you change your wrangler.jsonc file.
+
+
+> shopagent-mcp@0.1.0 test C:\Users\ASUS\AppData\Local\Temp\shopagent-clean-fe1u341r
+> vitest run
+
+
+ RUN  v5.1.1 C:/Users/ASUS/AppData/Local/Temp/shopagent-clean-fe1u341r
+
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  19:53:49
+   Duration  4.69s (tests 49%, transform 46%, import 4%, worker 1%)
+
+
+$ pnpm build
+
+> shopagent-mcp@0.1.0 build C:\Users\ASUS\AppData\Local\Temp\shopagent-clean-fe1u341r
+> wrangler deploy --dry-run --outdir dist
+
+
+ ⛅️ wrangler 4.168.0
+────────────────────
+Total Upload: 672.71 KiB / gzip: 133.98 KiB
+No bindings found.
+--dry-run: exiting now.

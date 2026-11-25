@@ -1,0 +1,41 @@
+{
+  "client": "codex-cli 0.172.0",
+  "model": "gpt-6.1-sol",
+  "target": "http://127.0.0.1:8787/mcp",
+  "capture_endpoint": "http://127.0.0.1:8788/mcp",
+  "capture": "Loopback HTTP forwarder; only protocol fields recorded.",
+  "exit_code": 0,
+  "user_config_loaded": false,
+  "user_mcp_config_unchanged": true,
+  "project_mcp_config_created": false,
+  "config_sha256_before": "220927e59be4b64d7ab1620358aadc208db17172ce31d18ff1f482b75e49b9e6",
+  "config_sha256_after": "220927e59be4b64d7ab1620358aadc208db17172ce31d18ff1f482b75e49b9e6",
+  "requests": [
+    {
+      "method": "initialize",
+      "id": 0,
+      "http_status": 200,
+      "client_info": {
+        "name": "codex-mcp-client",
+        "title": "Codex",
+        "version": "0.172.0"
+      },
+      "serverInfo": {
+        "name": "shopagent-mcp",
+        "version": "0.1.0"
+      },
+      "protocolVersion": "2025-06-18"
+    },
+    {
+      "method": "notifications/initialized",
+      "id": null,
+      "http_status": 202
+    },
+    {
+      "method": "tools/list",
+      "id": 1,
+      "http_status": 200,
+      "tools": []
+    }
+  ]
+}
