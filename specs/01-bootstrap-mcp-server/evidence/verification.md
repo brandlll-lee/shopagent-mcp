@@ -91,7 +91,9 @@ Inspector 的 Session 标签是客户端界面信息。应用是否保存会话�
 
 使用 actionlint `1.7.12` 检查 `.github/workflows/ci.yml`，退出码为 0。工作流对 PR 和 `main` push 执行冻结安装、统一检查和 dry-run 打包。Actions 使用固定提交 SHA。
 
-真实 GitHub Actions：`NOT RUN`。PR：尚未创建。原因是项目尚无远程仓库。本地验证不能替代托管运行。
+远程仓库：[brandlll-lee/shopagent-mcp](https://github.com/brandlll-lee/shopagent-mcp)。本地提交已推送到 `main`。
+
+真实 push CI 已通过：[运行 45610085379](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45610085379)。检查版本为 `f1c32d6c0b73af9e212f346298b0fc4f814ab188`。冻结安装、统一检查、13 项测试与 dry-run 打包全部成功。机器记录见 [github-push-ci.json](./github-push-ci.json)。PR 触发验证另行记录在状态文档。
 
 ## EDD 边界
 

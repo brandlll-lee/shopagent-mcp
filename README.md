@@ -8,7 +8,7 @@ An MCP server for AI-assisted shopping. External clients such as Codex provide t
 
 Spec 01 provides a local Cloudflare Worker with an MCP HTTP endpoint. It supports initialization, `ping`, and `tools/list`. The tool list is empty. Shopping tools belong to later specifications.
 
-MCP Inspector and Codex have connected to the local server. See the [acceptance record](./specs/01-bootstrap-mcp-server/status.md). GitHub Actions is configured. Its hosted run is pending repository creation.
+MCP Inspector and Codex have connected to the local server. GitHub Actions has passed on `main`, including frozen installation, 13 tests, type checks, and Worker bundling. See the [CI run](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45610085379) and the [acceptance record](./specs/01-bootstrap-mcp-server/status.md).
 
 ## Requirements
 
