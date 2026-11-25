@@ -10,7 +10,12 @@ export default defineConfig({
     cloudflareTest({
       wrangler: { configPath: "./wrangler.jsonc" },
       miniflare: {
-        bindings: { TEST_MIGRATIONS: migrations, TEST_SEED: seed.queries },
+        bindings: {
+          TEST_MIGRATIONS: migrations,
+          TEST_SEED: seed.queries,
+          STRIPE_SECRET_KEY: "sk_test_fixture",
+          STRIPE_WEBHOOK_SECRET: "whsec_fixture",
+        },
       },
     }),
   ],

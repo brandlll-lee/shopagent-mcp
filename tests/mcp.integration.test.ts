@@ -40,9 +40,11 @@ const toolNames = [
   "remove_cart_item",
   "start_checkout",
   "get_checkout",
+  "prepare_payment",
+  "get_order",
 ];
 
-it("connects an official client and exposes eight catalogue and checkout tools (AC-010)", async () => {
+it("connects an official client and exposes ten shopping tools (AC-010)", async () => {
   const client = await connect();
   expect(client.getServerVersion()).toMatchObject({
     name: "shopagent-mcp",

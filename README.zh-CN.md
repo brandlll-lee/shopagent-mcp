@@ -2,7 +2,7 @@
 
 [English](./README.md)
 
-本地购物 MCP Server，支持商品搜索、会话独立购物车和结账摘要。Codex 等外部客户端提供 Agent 运行时。MCP 与 REST 共用业务函数、本地 D1 数据库和调用追踪。
+本地购物 MCP Server，支持商品搜索、会话独立购物车、结账摘要和 Stripe Sandbox 测试付款。Codex 等外部客户端提供 Agent 运行时。MCP 与 REST 共用业务函数、本地 D1 数据库和调用追踪。
 
 ## 商品数据
 
@@ -24,18 +24,20 @@ MCP 地址为 **http://127.0.0.1:8787/mcp**。服务监听本机回环地址。�
 
 ## 工具和接口
 
-| MCP 工具                | REST 接口                                 | 功能                                 |
-| ----------------------- | ----------------------------------------- | ------------------------------------ |
-| `search_products`       | `GET /agent/v1/products`                  | 过滤、排序和分页查询规格。           |
-| `search_products_batch` | `POST /agent/v1/products/batch`           | 一次搜索 1–10 个购物清单项目。       |
-| `get_product`           | `GET /agent/v1/products/:product`         | 查询详情、规格、来源成分和溯源资料。 |
-| `get_cart`              | `GET /agent/v1/cart`                      | 查询当前会话购物车。                 |
-| `set_cart_item`         | `PUT /agent/v1/cart/items/:variant_id`    | 检查版本后设置绝对包装数量。         |
-| `remove_cart_item`      | `DELETE /agent/v1/cart/items/:variant_id` | 检查版本后移除商品。                 |
-| `start_checkout`        | `POST /agent/v1/checkouts`                | 幂等创建待用户确认的结账摘要。       |
-| `get_checkout`          | `GET /agent/v1/checkouts/:checkout_id`    | 查询本会话摘要及其有效状态。         |
+| MCP 工具                | REST 接口                                       | 功能                                 |
+| ----------------------- | ----------------------------------------------- | ------------------------------------ |
+| `search_products`       | `GET /agent/v1/products`                        | 过滤、排序和分页查询规格。           |
+| `search_products_batch` | `POST /agent/v1/products/batch`                 | 一次搜索 1–10 个购物清单项目。       |
+| `get_product`           | `GET /agent/v1/products/:product`               | 查询详情、规格、来源成分和溯源资料。 |
+| `get_cart`              | `GET /agent/v1/cart`                            | 查询当前会话购物车。                 |
+| `set_cart_item`         | `PUT /agent/v1/cart/items/:variant_id`          | 检查版本后设置绝对包装数量。         |
+| `remove_cart_item`      | `DELETE /agent/v1/cart/items/:variant_id`       | 检查版本后移除商品。                 |
+| `start_checkout`        | `POST /agent/v1/checkouts`                      | 幂等创建待用户确认的结账摘要。       |
+| `get_checkout`          | `GET /agent/v1/checkouts/:checkout_id`          | 查询本会话摘要及其有效状态。         |
+| `prepare_payment`       | `POST /agent/v1/checkouts/:checkout_id/payment` | 创建或恢复已批准的测试付款会话。     |
+| `get_order`             | `GET /agent/v1/orders/:order_id`                | 查询本会话订单及已验证的付款状态。   |
 
-MCP 和 REST 共用业务函数。价格使用整数新币分，表示一个销售包装的价格。单位价格按每 100 ml、100 g 或适合比较的件数计算。缺失信息保持未知。工具不会预留库存、创建订单或收款。
+MCP 和 REST 共用业务函数。价格使用整数新币分，表示一个销售包装的价格。单位价格按每 100 ml、100 g 或适合比较的件数计算。缺失信息保持未知。工具不预留库存。付款准备会创建测试订单和 Stripe 托管测试链接。只有签名及订单事实匹配的通知才能标记已付款。
 
 ## 购物车与结账摘要
 
@@ -45,7 +47,17 @@ MCP 和 REST 共用业务函数。价格使用整数新币分，表示一个销�
 
 创建结账摘要需提供联系方式、地址、购物车版本及单次动作的幂等键。响应不确定时，用同一个键和相同参数重试。数据库约束确保并发重试只生成一份摘要。同一键改用不同参数会返回冲突。
 
-摘要状态为 `AWAITING_USER_CONFIRMATION`。购物车或相关商品事实变化后，有效状态变为 `STALE`。此阶段只生成购买建议，不记录用户批准、不创建订单、不预留库存、不收款。价格和库存仍为模拟数据。详见[客户端配置](./docs/clients.md)。
+摘要状态为 `AWAITING_USER_CONFIRMATION`。购物车或相关商品事实变化后，有效状态变为 `STALE`。新加坡六位邮编的新摘要另外提供 `payment_quote`，按有版本号的演示政策，明确使用模拟零运费、零税费和应付总额。旧摘要保持原样。价格和库存仍为模拟数据。详见[客户端配置](./docs/clients.md)。
+
+## 测试付款闭环
+
+在被 Git 忽略的 `.dev.vars` 中配置 Stripe 测试密钥与 Webhook 签名密钥。通过 Stripe CLI 将签名事件转发到 `/webhooks/stripe`。[完整配置步骤](./docs/clients.md#stripe-sandbox)包含命令。密钥不可提交。实际测试付款需要 Stripe Sandbox 账号，确定性测试使用受控测试接口。
+
+创建结账摘要后，在可信本地终端运行 `pnpm review:create <checkout-id>`。买家打开私密链接，核对商品、地址、摘要、模拟收费及总额后点击确认。确认令牌有效期为十五分钟，独立于 Agent 工具。它不代表已验证真实身份。
+
+Agent 调用 `prepare_payment`，提交摘要 ID、digest、预期总额和单次动作的幂等键，得到待付款订单及测试链接。使用官方测试卡完成付款。签名通知更新为 `PAID` 后，`get_order` 才能查出已付款。生成链接或返回页面都不能证明付款成功。
+
+响应不确定时，用同一键和相同参数重试。后端先持久化订单，再用稳定的 Stripe 幂等键创建付款会话。超过二十三小时仍未确认的动作需核对。过期付款需要新摘要和新批准。系统拒绝正式环境密钥。本地演示不处理真实资金、履约或库存预留。
 
 `pnpm test:scale` 在隔离 D1 中检查 300 和 30,000 个规格。它不会替换日常开发数据库。
 
@@ -72,7 +84,7 @@ D1 在返回数据前完成排序和分页。每次候选查询最多返回 `lim
 pnpm inspect --cli http://127.0.0.1:8787/mcp --method tools/list --quiet
 ```
 
-结果应列出上述八个工具。[客户端说明](./docs/clients.md)包含 Inspector 调用方法和隔离 Codex 验证方法。隔离验证不会修改日常 MCP 配置。
+结果应列出上述十个工具。[客户端说明](./docs/clients.md)包含 Inspector 调用方法和隔离 Codex 验证方法。隔离验证不会修改日常 MCP 配置。
 
 ## 验证
 
@@ -91,7 +103,8 @@ pnpm build
 src/catalog/    契约、规范化、D1 业务函数、REST 和调用日志
 src/cart/       会话、购物车、结账摘要和重试处理
 src/http/       共用的有界 JSON 正文读取
-src/mcp/        八个 MCP 工具
+src/payment/    买家确认、持久化订单、Stripe 会话和签名通知
+src/mcp/        十个 MCP 工具
 src/index.ts    HTTP 路由、来源检查和请求日志
 data/           真实数据子集、人工核对映射和模拟销售条件
 migrations/     D1 SQL 迁移脚本

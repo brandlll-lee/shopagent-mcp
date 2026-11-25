@@ -2,7 +2,7 @@
 
 [简体中文](./README.zh-CN.md)
 
-A local MCP server for product search, session-owned carts, and checkout proposals. Codex or another MCP client provides the agent runtime. MCP and REST share business services, local D1 storage, and correlated execution logs.
+A local MCP server for product search, session-owned carts, checkout proposals, and verified Stripe Sandbox payments. Codex or another MCP client provides the agent runtime. MCP and REST share business services, local D1 storage, and correlated execution logs.
 
 ## Catalogue
 
@@ -24,18 +24,20 @@ The MCP endpoint is **http://127.0.0.1:8787/mcp**. Wrangler listens on loopback.
 
 ## Tools and REST
 
-| MCP tool                | REST operation                            | Purpose                                                     |
-| ----------------------- | ----------------------------------------- | ----------------------------------------------------------- |
-| `search_products`       | `GET /agent/v1/products`                  | Filter, rank, and page purchasable variants.                |
-| `search_products_batch` | `POST /agent/v1/products/batch`           | Search 1–10 independent shopping-list items.                |
-| `get_product`           | `GET /agent/v1/products/:product`         | Read details, variants, source ingredients, and provenance. |
-| `get_cart`              | `GET /agent/v1/cart`                      | Read the session cart.                                      |
-| `set_cart_item`         | `PUT /agent/v1/cart/items/:variant_id`    | Set an absolute package quantity with a version check.      |
-| `remove_cart_item`      | `DELETE /agent/v1/cart/items/:variant_id` | Remove an item with a version check.                        |
-| `start_checkout`        | `POST /agent/v1/checkouts`                | Store an idempotent proposal awaiting confirmation.         |
-| `get_checkout`          | `GET /agent/v1/checkouts/:checkout_id`    | Read an owned proposal and its validity.                    |
+| MCP tool                | REST operation                                  | Purpose                                                     |
+| ----------------------- | ----------------------------------------------- | ----------------------------------------------------------- |
+| `search_products`       | `GET /agent/v1/products`                        | Filter, rank, and page purchasable variants.                |
+| `search_products_batch` | `POST /agent/v1/products/batch`                 | Search 1–10 independent shopping-list items.                |
+| `get_product`           | `GET /agent/v1/products/:product`               | Read details, variants, source ingredients, and provenance. |
+| `get_cart`              | `GET /agent/v1/cart`                            | Read the session cart.                                      |
+| `set_cart_item`         | `PUT /agent/v1/cart/items/:variant_id`          | Set an absolute package quantity with a version check.      |
+| `remove_cart_item`      | `DELETE /agent/v1/cart/items/:variant_id`       | Remove an item with a version check.                        |
+| `start_checkout`        | `POST /agent/v1/checkouts`                      | Store an idempotent proposal awaiting confirmation.         |
+| `get_checkout`          | `GET /agent/v1/checkouts/:checkout_id`          | Read an owned proposal and its validity.                    |
+| `prepare_payment`       | `POST /agent/v1/checkouts/:checkout_id/payment` | Create or recover an approved test payment session.         |
+| `get_order`             | `GET /agent/v1/orders/:order_id`                | Read the owned order and verified payment state.            |
 
-Both adapters call the same business functions. Prices use integer SGD cents per sales package. Unit prices use cents per 100 ml, 100 g, or compatible pieces. Unknown facts remain unknown. No tool reserves stock, creates an order, or takes payment.
+Both adapters call the same business functions. Prices use integer SGD cents per sales package. Unit prices use cents per 100 ml, 100 g, or compatible pieces. Unknown facts remain unknown. Stock is never reserved. Payment preparation creates a test order and a hosted test link. Only a matching signed webhook can mark it paid.
 
 ```json
 {
@@ -60,7 +62,7 @@ In another terminal:
 pnpm inspect --cli http://127.0.0.1:8787/mcp --method tools/list --quiet
 ```
 
-The result lists eight tools. Catalogue reads work without a session. Cart and checkout operations require a provisioned bearer credential. See [client instructions](./docs/clients.md) for Inspector calls and isolated Codex settings that preserve normal configuration.
+The result lists ten tools. Catalogue reads work without a session. Cart, checkout, and order operations require a provisioned bearer credential. See [client instructions](./docs/clients.md) for Inspector calls and isolated Codex settings that preserve normal configuration.
 
 ## Cart and checkout
 
@@ -70,7 +72,17 @@ Read the cart version before a write. `set_cart_item` assigns the package quanti
 
 `start_checkout` takes contact, address, expected cart version, and an action-specific idempotency key. Retry identical arguments with the same key after uncertain completion. A completed replay returns the same proposal ID even if the cart has since changed. A key with different arguments returns a conflict. Database uniqueness prevents concurrent duplicate proposals.
 
-The backend calculates line totals and the **merchandise subtotal** in integer SGD cents. Shipping, tax, and final payable total are null. A proposal is `AWAITING_USER_CONFIRMATION`; its validity becomes `STALE` after relevant cart or catalogue changes. This release does not record user approval, create orders, reserve stock, or take payment. All offers remain simulated.
+The backend calculates line totals and the **merchandise subtotal** in integer SGD cents. Cart shipping, tax, and final payable total stay null. A proposal is `AWAITING_USER_CONFIRMATION`; its validity becomes `STALE` after relevant cart or catalogue changes. New supported Singapore proposals have a separate `payment_quote`: simulated zero shipping and tax under a versioned demo policy. Its payable total is explicit. Old snapshots keep their content. All offers remain simulated.
+
+## Test payment flow
+
+Configure test secrets in ignored `.dev.vars`. Forward signed Stripe CLI events to `/webhooks/stripe`. See the [complete local setup](./docs/clients.md#stripe-sandbox). Actual test payments require a Stripe Sandbox account. Deterministic tests use controlled provider fixtures.
+
+Create a checkout, then run `pnpm review:create <checkout-id>` in a trusted local terminal. Open its private link in the buyer browser. Review the items, address, digest, simulated charges, and total. Click confirm. The fifteen-minute capability is separate from agent tools. It is local approval, not verified buyer identity.
+
+The agent calls `prepare_payment` with checkout ID, digest, expected total, and one action key. It receives `PENDING_PAYMENT` and a hosted Sandbox link. Complete that link with an official Stripe test card. A matching signed webhook sets `PAID`; `get_order` reads the durable result. A link or return redirect never proves payment.
+
+Retry uncertain preparation with identical arguments and key. The order is stored before Stripe. Database uniqueness and a stable provider key recover one action. After 23 hours, unresolved attempts require reconciliation. Expired sessions need a fresh checkout and approval. Live keys are rejected. This demo does not reserve stock, fulfill shipments, calculate real tax, or move real money.
 
 `pnpm test:scale` checks isolated 300/30,000-variant fixtures and saves measurements under ignored `.local/spec03/`. These fixtures never target the normal database.
 
@@ -91,7 +103,8 @@ Agent evaluation retains twelve catalogue tasks with three attempts each. Eight 
 src/catalog/    Contracts, normalization, shared D1 services, REST, execution logs
 src/cart/       Session context, versioned carts, durable proposals, and replay
 src/http/       Shared bounded JSON-body reader
-src/mcp/        Eight SDK-registered tools
+src/payment/    Buyer review, durable orders, Stripe sessions, signed webhooks
+src/mcp/        Ten SDK-registered tools
 src/index.ts    HTTP routes, local boundary, request records
 data/           Source subset, reviewed classification, simulated offers
 migrations/     Ordered D1 SQL migrations

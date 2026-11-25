@@ -1,6 +1,6 @@
 {
   "name": "shopagent-mcp",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "An MCP server for AI-assisted shopping.",
   "type": "module",
@@ -27,11 +27,14 @@
     "eval:prepare": "node --experimental-strip-types scripts/catalog-seed.mjs --evaluation && wrangler d1 execute shopagent-catalog --local --file .local/catalog-seed.sql",
     "eval": "python scripts/run-evals.py",
     "session:create": "node scripts/session-setup.mjs",
+    "review:create": "node scripts/review-setup.mjs",
     "eval:checkout": "python scripts/run-checkout-evals.py",
+    "eval:payment": "python scripts/run-payment-evals.py",
     "test:scale": "vitest run tests/catalog-scale.integration.test.ts --reporter=default --reporter=./scripts/scale-reporter.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",
+    "stripe": "23.2.0",
     "zod": "4.6.7"
   },
   "devDependencies": {

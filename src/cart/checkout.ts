@@ -2,14 +2,14 @@ import { z } from "zod";
 import { catalogTerms } from "../catalog/service";
 import {
   addressSchema,
-  cartFailure,
   type CartFailure,
+  cartFailure,
   checkoutInputSchema,
-  checkoutReadSchema,
   type checkoutReadResultSchema,
+  checkoutReadSchema,
+  checkoutSchema,
   type checkoutStartResultSchema,
   contactSchema,
-  checkoutSchema,
 } from "./contracts";
 import { cartFactsSql, readCartState, storageFailure } from "./service";
 import { digest } from "./session";
@@ -168,6 +168,21 @@ export async function startCheckout(
       dataset_version: terms.dataset_version,
       cart: state.cart,
       ...details.data,
+      ...(details.data.address.country_code === "SG" &&
+      /^\d{6}$/.test(details.data.address.postal_code)
+        ? {
+            payment_quote: {
+              currency: "SGD",
+              money_unit: "cents",
+              shipping: 0,
+              tax: 0,
+              payable_total: state.cart.merchandise_subtotal,
+              policy: "sg-demo-v1",
+              simulated: true,
+            },
+            review_path: `/checkout/review/${id}`,
+          }
+        : {}),
     });
     const snapshotDigest = await digest(snapshot);
     const result = await db

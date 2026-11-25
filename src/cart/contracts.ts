@@ -120,6 +120,15 @@ export const checkoutInputSchema = z.strictObject({
 export const checkoutReadSchema = z.strictObject({
   checkout_id: z.string().min(1).max(100),
 });
+export const paymentQuoteSchema = z.object({
+  currency: z.literal("SGD"),
+  money_unit: z.literal("cents"),
+  shipping: z.literal(0),
+  tax: z.literal(0),
+  payable_total: z.number().int().nonnegative(),
+  policy: z.literal("sg-demo-v1"),
+  simulated: z.literal(true),
+});
 export const checkoutSchema = z.object({
   id: z.string(),
   cart_version: z.number().int(),
@@ -130,6 +139,8 @@ export const checkoutSchema = z.object({
   cart: cartSchema,
   contact: contactSchema,
   address: addressSchema,
+  payment_quote: paymentQuoteSchema.optional(),
+  review_path: z.string().optional(),
 });
 export const checkoutReadResultSchema = z.object({
   ok: z.literal(true),

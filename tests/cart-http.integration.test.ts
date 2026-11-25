@@ -23,7 +23,7 @@ it("shares authenticated cart and checkout outcomes across REST and real MCP HTT
     }),
   );
   try {
-    expect((await client.listTools()).tools).toHaveLength(8);
+    expect((await client.listTools()).tools).toHaveLength(10);
     const changed = await client.callTool({
       name: "set_cart_item",
       arguments: {

@@ -12,7 +12,7 @@ pnpm inspect --cli http://127.0.0.1:8787/mcp --method tools/call --tool-name sea
 pnpm inspect --cli http://127.0.0.1:8787/mcp --method tools/call --tool-name get_product --tool-arg product=OBF-0603084459384 --quiet
 ```
 
-Discovery returns eight tools: the three catalogue tools plus `get_cart`, `set_cart_item`, `remove_cart_item`, `start_checkout`, and `get_checkout`. Results include structured facts and equivalent text content. Prices, stock, and delivery are simulated.
+Discovery returns ten tools: the three catalogue tools plus `get_cart`, `set_cart_item`, `remove_cart_item`, `start_checkout`, `get_checkout`, `prepare_payment`, and `get_order`. Results include structured facts and equivalent text content. Prices, stock, and delivery are simulated.
 
 For the UI:
 
@@ -20,7 +20,33 @@ For the UI:
 pnpm inspect --web --config docs/inspector.json
 ```
 
-Open the local URL printed by Inspector. Keep its access token private. Connect `shopagent` and inspect or call the eight tools. Stop Inspector with `Ctrl+C`.
+Open the local URL printed by Inspector. Keep its access token private. Connect `shopagent` and inspect or call the ten tools. Stop Inspector with `Ctrl+C`.
+
+## Stripe Sandbox
+
+Keep `.dev.vars` private. Add the test key from Stripe Dashboard. The placeholders below are not usable keys.
+
+```text
+STRIPE_SECRET_KEY=sk_test_REPLACE_LOCALLY
+STRIPE_WEBHOOK_SECRET=whsec_REPLACE_LOCALLY
+```
+
+Start the listener for the same Sandbox as the API key:
+
+```sh
+stripe login
+stripe listen --events checkout.session.completed,checkout.session.expired --forward-to http://127.0.0.1:8787/webhooks/stripe
+```
+
+Copy its signing secret to `STRIPE_WEBHOOK_SECRET`. Restart `pnpm dev` after changes. Keep the listener running during payment. Do not paste keys into chat, screenshots, commands, or Git. Deterministic tests do not call Stripe. Live API keys are rejected. Optional `APP_URL` is an HTTPS or loopback HTTP origin used for review origin checks and payment return URLs. Its default is `http://127.0.0.1:8787`.
+
+1. Provision a session. Add goods and call `start_checkout` with contact and a supported Singapore address.
+2. In a trusted terminal, run `pnpm review:create <checkout-id>`. Open the private `review_url` yourself. Confirm the visible exact quote. Keep this capability out of agent prompts.
+3. Ask the agent to call `prepare_payment` with checkout ID, digest, expected total, and one action key. Approve the client's tool permission when requested. Browser approval and client tool permission are separate controls.
+4. Open the returned hosted test URL. Use Stripe's official test card `4242 4242 4242 4242`, a future expiry, and any three-digit CVC. Use test details only.
+5. Wait for the signed completed event. Read `get_order`. Only `PAID` proves a verified test payment. A return page never proves success.
+
+Identical retries use the same key and fields. An expired review requires a new local grant. An expired payment requires a fresh checkout and approval. Keep private fixtures and links under ignored `.local/`. Public deployment belongs to a later Spec.
 
 ## Codex
 

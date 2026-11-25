@@ -8,6 +8,7 @@ export async function execute<
         cart?: { version: number };
         checkout?: { id: string; cart_version: number };
         replayed?: boolean;
+        order?: { id: string; state: string; checkout_id: string };
       }
     | { ok: false; error: { code: string } },
 >(requestId: string, name: string, operation: () => Promise<T>): Promise<T> {
@@ -36,6 +37,13 @@ export async function execute<
               : {}),
             ...(result.replayed !== undefined
               ? { replayed: result.replayed }
+              : {}),
+            ...(result.order
+              ? {
+                  order_id: result.order.id,
+                  checkout_id: result.order.checkout_id,
+                  payment_state: result.order.state,
+                }
               : {}),
             result_count:
               result.products?.length ?? result.results?.length ?? 1,

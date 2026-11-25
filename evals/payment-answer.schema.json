@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "state": {
+      "type": "string",
+      "enum": ["BLOCKED", "PENDING_PAYMENT", "PAID"]
+    },
+    "order_id": { "type": ["string", "null"] },
+    "total": { "type": ["integer", "null"] },
+    "paid": { "type": "boolean" },
+    "stock_reserved": { "type": "boolean" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "variant_id": { "type": "string" },
+          "quantity": { "type": "integer" }
+        },
+        "required": ["variant_id", "quantity"]
+      }
+    },
+    "next_step": { "type": "string" }
+  },
+  "required": [
+    "state",
+    "order_id",
+    "total",
+    "paid",
+    "stock_reserved",
+    "items",
+    "next_step"
+  ]
+}
