@@ -1,0 +1,21 @@
+{
+  "executed_at": "2026-11-25T19:29:39.278073+00:00",
+  "passed": true,
+  "mode": "actual Stripe Sandbox",
+  "buyer_review": "real browser explicit approval for frozen snapshot",
+  "payment": "real Stripe hosted page with official 4242 test card",
+  "order_id": "b91d674b-908a-4991-b414-140d816f2370",
+  "checkout_id": "b864adc6-3f79-4308-9951-8adb535b5b80",
+  "snapshot_digest": "1fb9fff0a11b9159fdadb2244b1f9b3ce3dfda055e98dca13a691fe0f5204748",
+  "amount_total": 1580,
+  "currency": "sgd",
+  "payment_status": "paid",
+  "stripe_session_id": "cs_test_a0sWbiKNVPxlF4PuznIXY76fd0x55LSsLKBjnL1p5zxT2FJqFKGsfi190B",
+  "stripe_event_id": "evt_1UflpCCkdVKyolpzSmCPAufu",
+  "stripe_event_type": "checkout.session.completed",
+  "livemode": false,
+  "webhook_delivery": "Stripe CLI forwarding to local signature-verifying endpoint",
+  "owner_scoped_order_state": "PAID",
+  "api_readback_verified": true,
+  "secrets_published": false
+}

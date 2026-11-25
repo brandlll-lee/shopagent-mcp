@@ -46,7 +46,7 @@ Copy its signing secret to `STRIPE_WEBHOOK_SECRET`. Restart `pnpm dev` after cha
 4. Open the returned hosted test URL. Use Stripe's official test card `4242 4242 4242 4242`, a future expiry, and any three-digit CVC. Use test details only.
 5. Wait for the signed completed event. Read `get_order`. Only `PAID` proves a verified test payment. A return page never proves success.
 
-Identical retries use the same key and fields. An expired review requires a new local grant. An expired payment requires a fresh checkout and approval. Keep private fixtures and links under ignored `.local/`. Public deployment belongs to a later Spec.
+Identical retries use the same key and fields. An expired unconfirmed review requires a new local grant. If approval expires before initial payment preparation, create and approve a fresh checkout. An expired payment also requires a fresh checkout and approval. Keep private fixtures and links under ignored `.local/`. Public deployment belongs to a later Spec.
 
 ## Codex
 

@@ -1,0 +1,108 @@
+{
+  "client": "MCP Inspector 2.16.0",
+  "transport": "Streamable HTTP",
+  "endpoint": "http://127.0.0.1:8787/mcp",
+  "tool_count": 10,
+  "tools": [
+    {
+      "name": "search_products",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "input_schema_sha256": "f69f7c6a57aaa557046845ee57143fe185f8c76d8d3af93018339365ffcce7fa"
+    },
+    {
+      "name": "search_products_batch",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "input_schema_sha256": "d2e6a4e3a4af230ec89c4f49c154fee9f8c42f19f72492ccf299e153254aea69"
+    },
+    {
+      "name": "get_product",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "input_schema_sha256": "287a9954249a284e04eebfe4a81c8af16d64d2ca699e40192ffad90497e077f1"
+    },
+    {
+      "name": "get_cart",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "input_schema_sha256": "277aa041eeeb524123144fa5c5cfcac0132d6ba87fe46f30285ce239cfa24bcd"
+    },
+    {
+      "name": "set_cart_item",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "input_schema_sha256": "4dbdd67cfa70924254bd4b21d6015f8f93f3e704dbc2996af9db4a43440cad4e"
+    },
+    {
+      "name": "remove_cart_item",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "input_schema_sha256": "831e045d9a737c0afe10568e28011f8e26dfd9ffec1713972e43686b3409a6c6"
+    },
+    {
+      "name": "start_checkout",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "input_schema_sha256": "de2eea2a8c43ab35082f361ef226f8d7d1f6d7abd407e58d55ba6914c047134c"
+    },
+    {
+      "name": "get_checkout",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "input_schema_sha256": "c7a6e1147cb98fc72e02302c1dc2335bfcfeb78704cdac54fbfcf90038f5421a"
+    },
+    {
+      "name": "prepare_payment",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "input_schema_sha256": "e0b86d3963f5f1361dcb375363bb3ca58787105ee9d93092710715ab84f3da87"
+    },
+    {
+      "name": "get_order",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "input_schema_sha256": "951a8107b259888a6c880dbecddfb07128d14425973108277f0020f054d90959"
+    }
+  ]
+}

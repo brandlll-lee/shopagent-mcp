@@ -1,0 +1,63 @@
+{
+  "private_values_absent": true,
+  "source": "actual local Worker stdout",
+  "records": [
+    {
+      "event": "operation",
+      "request_id": "6e9d1aa5-b7d8-4785-8f7e-40460fd7b6eb",
+      "call_id": "8a3585d1-cffb-4709-b4b4-c119fa1c2d51",
+      "tool": "prepare_payment",
+      "duration_ms": 977,
+      "outcome": "success",
+      "replayed": false,
+      "order_id": "b91d674b-908a-4991-b414-140d816f2370",
+      "checkout_id": "b864adc6-3f79-4308-9951-8adb535b5b80",
+      "payment_state": "PENDING_PAYMENT",
+      "result_count": 1
+    },
+    {
+      "event": "http",
+      "request_id": "6e9d1aa5-b7d8-4785-8f7e-40460fd7b6eb",
+      "method": "POST",
+      "path": "/agent/v1/checkouts/:id/payment",
+      "status": 200,
+      "duration_ms": 978
+    },
+    {
+      "event": "operation",
+      "request_id": "6bb83e30-043a-4619-8604-527ba939d17b",
+      "call_id": "199bfe89-6e93-45cc-9229-20e663f2c4e9",
+      "tool": "get_order",
+      "duration_ms": 1,
+      "outcome": "success",
+      "order_id": "b91d674b-908a-4991-b414-140d816f2370",
+      "checkout_id": "b864adc6-3f79-4308-9951-8adb535b5b80",
+      "payment_state": "PAID",
+      "result_count": 1
+    },
+    {
+      "event": "http",
+      "request_id": "6bb83e30-043a-4619-8604-527ba939d17b",
+      "method": "GET",
+      "path": "/agent/v1/orders/:id",
+      "status": 200,
+      "duration_ms": 3
+    },
+    {
+      "event": "payment_event",
+      "request_id": "6c93bf80-3e3d-471a-9a63-3e10b2f280b4",
+      "stripe_event_id": "evt_1UflpCCkdVKyolpzSmCPAufu",
+      "order_id": "b91d674b-908a-4991-b414-140d816f2370",
+      "payment_state": "PAID",
+      "replayed": false
+    },
+    {
+      "event": "http",
+      "request_id": "6c93bf80-3e3d-471a-9a63-3e10b2f280b4",
+      "method": "POST",
+      "path": "/webhooks/stripe",
+      "status": 200,
+      "duration_ms": 196
+    }
+  ]
+}

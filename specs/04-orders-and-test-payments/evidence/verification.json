@@ -1,0 +1,60 @@
+{
+  "checked_revision": "2fbed17d417719d7a5d00f3a80bd03d505ec02bd",
+  "typescript_tests": 66,
+  "scorer_tests": 11,
+  "check": "passed",
+  "build": "passed",
+  "red_cycles": [
+    {
+      "file": "review-red.log",
+      "failing_output_observed": true,
+      "sha256": "7141f4fd1d115dd6d4db960f78985706dd59f8adf5c23a32149c7ae7c97b2e40"
+    },
+    {
+      "file": "order-red.log",
+      "failing_output_observed": true,
+      "sha256": "3983fb5df8daec2533a51406495536f281d2e8f0ae198b1d26abc6dd3c8c48ed"
+    },
+    {
+      "file": "webhook-red.log",
+      "failing_output_observed": true,
+      "sha256": "74f728826773b9abc0c3b607d895313f71b8e63e7d69ebd3d4ed02b2a2323e25"
+    },
+    {
+      "file": "http-red.log",
+      "failing_output_observed": true,
+      "sha256": "65427672b2f3d969829ffb539b42bb81409d97b4bd2798c67d188f98b82c9fc0"
+    },
+    {
+      "file": "browser-script-red.log",
+      "failing_output_observed": true,
+      "sha256": "b4c4af760f1d583a05fe11591360ef4ef15cac2322923e7965d851b63cc5e11d"
+    },
+    {
+      "file": "scorer-red.log",
+      "failing_output_observed": true,
+      "sha256": "705caf752654f9bafd6e3d191203d446f39ac9770f0bcb97a08cfa658ea41702"
+    },
+    {
+      "file": "trace-red.log",
+      "failing_output_observed": true,
+      "sha256": "1e66a6eabf8cfbd9a8ddcae6a1af13ff038bb10d4030bdc992342b71e4f0ca12"
+    }
+  ],
+  "clean_checkout": {
+    "revision": "2fbed17d417719d7a5d00f3a80bd03d505ec02bd",
+    "frozen_install": "passed",
+    "fresh_db_setup": "passed",
+    "repeated_db_setup": "passed",
+    "check": "passed",
+    "build": "passed",
+    "git_status": "clean",
+    "stripe_secrets": "absent"
+  },
+  "buyer_browser": {
+    "explicit_review_approval": "passed in actual Sandbox acceptance",
+    "fragment_removed": "verified before approval",
+    "hosted_test_payment": "passed",
+    "return_page_paid_claim": false
+  }
+}

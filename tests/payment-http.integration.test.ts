@@ -1,5 +1,5 @@
 import { env, exports } from "cloudflare:workers";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { provisionSession } from "../src/cart/session";
 import { setCartItem } from "../src/cart/service";
 import { startCheckout } from "../src/cart/checkout";
@@ -10,6 +10,7 @@ import {
 } from "@modelcontextprotocol/client";
 
 it("serves a protected local review page and requires same-origin explicit approval", async () => {
+  const log = vi.spyOn(console, "info");
   const session = await provisionSession(env.DB);
   await setCartItem(env.DB, session.session_id, {
     variant_id: "v-0603084459384",
@@ -78,9 +79,27 @@ it("serves a protected local review page and requires same-origin explicit appro
     { headers: { Host: "localhost" } },
   );
   expect(await returned.text()).toContain("get_order");
+  const messages = log.mock.calls.map((call) => String(call[0]));
+  const text = messages.join("\n");
+  for (const value of [
+    grant.token,
+    session.token,
+    "http-payment@example.test",
+    "10 Test Road",
+    "<script>alert(1)</script>",
+  ])
+    expect(text).not.toContain(value);
+  expect(messages.map((value) => JSON.parse(value))).toContainEqual(
+    expect.objectContaining({
+      event: "http",
+      request_id: approve.headers.get("X-Request-Id"),
+      path: "/checkout/review/:id/confirm",
+    }),
+  );
+  log.mockRestore();
 });
 
-it("publishes strict payment tools and shared owner-scoped failures without logging private approval data", async () => {
+it("publishes strict payment tools and shared owner-scoped failures", async () => {
   const session = await provisionSession(env.DB);
   const client = new Client({ name: "payment-http-test", version: "1.0.0" });
   await client.connect(
