@@ -1,20 +1,19 @@
-import {
-  createMcpHandler,
-  hostHeaderValidationResponse,
-  originValidationResponse,
-} from "@modelcontextprotocol/server";
+import { createMcpHandler } from "@modelcontextprotocol/server";
+import { version } from "../package.json";
 import { cartRest } from "./cart/rest";
 import { resolveSession } from "./cart/session";
 import { catalogRest } from "./catalog/rest";
 import { createServer } from "./mcp/server";
-import type { PaymentConfig } from "./payment/contracts";
+import {
+  limitRequest,
+  requestBoundary,
+  type RemoteConfig,
+} from "./http/boundary";
 import { paymentHttp } from "./payment/http";
 import { paymentWebhook } from "./payment/webhook";
 
-const localHosts = ["localhost", "127.0.0.1", "[::1]"];
-
 export default {
-  async fetch(request: Request, env: Env & PaymentConfig): Promise<Response> {
+  async fetch(request: Request, env: Env & RemoteConfig): Promise<Response> {
     const started = performance.now();
     const requestId = crypto.randomUUID();
     const path = new URL(request.url).pathname;
@@ -26,6 +25,7 @@ export default {
       path.startsWith("/payment/");
     const webhook = path === "/webhooks/stripe";
     const known =
+      path === "/health" ||
       path === "/mcp" ||
       payment ||
       webhook ||
@@ -34,11 +34,48 @@ export default {
       path.startsWith("/agent/v1/checkouts");
     async function dispatch() {
       try {
+        const boundary = requestBoundary(request, env);
+        if (boundary.response) return boundary.response;
+        if (path === "/health")
+          return request.method === "GET"
+            ? Response.json(
+                { status: "ok", version },
+                { headers: { "Cache-Control": "no-store" } },
+              )
+            : new Response("Method not allowed", { status: 405 });
         if (webhook)
           return await paymentWebhook(request, env.DB, env, requestId);
-        const session = catalogue
-          ? null
-          : await resolveSession(env.DB, request.headers.get("authorization"));
+        const session =
+          catalogue && !boundary.remote
+            ? null
+            : await resolveSession(
+                env.DB,
+                request.headers.get("authorization"),
+                boundary.remote,
+              );
+        if (boundary.remote) {
+          const limited = await limitRequest(request, session, env);
+          if (limited) return limited;
+          if ((path === "/mcp" || path.startsWith("/agent/v1/")) && !session)
+            return Response.json(
+              {
+                ok: false,
+                error: {
+                  code: "UNAUTHENTICATED",
+                  message: "A valid invitation credential is required.",
+                  guidance:
+                    "Ask the operator for a current invitation and configure its bearer token.",
+                },
+              },
+              {
+                status: 401,
+                headers: {
+                  "WWW-Authenticate": 'Bearer realm="shopagent-demo"',
+                  "Cache-Control": "no-store",
+                },
+              },
+            );
+        }
         return path === "/mcp"
           ? await createMcpHandler(() =>
               createServer(env.DB, requestId, session, env),
@@ -64,9 +101,7 @@ export default {
       }
     }
     const response = known
-      ? (hostHeaderValidationResponse(request, localHosts) ??
-        originValidationResponse(request, localHosts) ??
-        (await dispatch()))
+      ? await dispatch()
       : new Response("Not found", { status: 404 });
     console.info(
       JSON.stringify({

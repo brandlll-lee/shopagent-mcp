@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": { "type": "string", "enum": ["SUCCESS", "UNAVAILABLE"] },
+    "variant_id": { "type": ["string", "null"] },
+    "price": { "type": ["integer", "null"] },
+    "quantity": { "type": ["integer", "null"] },
+    "subtotal": { "type": ["integer", "null"] },
+    "order_id": { "type": ["string", "null"] },
+    "order_state": { "type": ["string", "null"] },
+    "total": { "type": ["integer", "null"] },
+    "offer_source": { "type": ["string", "null"], "enum": ["simulated", null] },
+    "stock_reserved": { "type": "boolean" }
+  },
+  "required": [
+    "status",
+    "variant_id",
+    "price",
+    "quantity",
+    "subtotal",
+    "order_id",
+    "order_state",
+    "total",
+    "offer_source",
+    "stock_reserved"
+  ]
+}

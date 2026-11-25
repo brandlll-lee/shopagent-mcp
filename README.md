@@ -2,7 +2,13 @@
 
 [简体中文](./README.zh-CN.md)
 
-A local MCP server for product search, session-owned carts, checkout proposals, and verified Stripe Sandbox payments. Codex or another MCP client provides the agent runtime. MCP and REST share business services, local D1 storage, and correlated execution logs.
+An MCP server for product search, session-owned carts, checkout proposals, and verified Stripe Sandbox payments. Codex or another MCP client provides the agent runtime. MCP and REST share business services, D1 storage, and correlated execution logs.
+
+## Hosted demo
+
+The invited demo is at **https://shopagent-mcp-demo.xlee33333.workers.dev/mcp**. Ask the operator for a private 24-hour bearer credential. Discovery and business calls require it. Configure it through your client's private header or environment setting. The demo uses manual bearer configuration. It does not implement MCP OAuth. Health is public at `/health`.
+
+Local setup remains available below. See [deployment and recovery](./docs/deployment.md) for separate cloud D1, invitation revocation, Stripe Sandbox setup, CI deployment, and remote evaluation. Offers are simulated. Payments use Sandbox only.
 
 ## Catalogue
 
@@ -68,7 +74,7 @@ The result lists ten tools. Catalogue reads work without a session. Cart, checko
 
 ## Cart and checkout
 
-After `pnpm db:setup`, run `pnpm session:create`. It prints a local session ID and bearer token once. Keep the token private. Pass it as `Authorization: Bearer ...` to REST or through the MCP client's environment-backed header. D1 stores its digest. Each session owns one cart. These local credentials do not verify a person's identity.
+After `pnpm db:setup`, run `pnpm session:create`. It prints a local session ID, bearer token, and 24-hour expiry once. Keep the token private. Pass it as `Authorization: Bearer ...` to REST or through the MCP client's environment-backed header. D1 stores its digest. Each session owns one cart. These local credentials do not verify a person's identity.
 
 Read the cart version before a write. `set_cart_item` assigns the package quantity. It never adds a delta. Cart changes compare the expected version atomically. On conflict, read current state.
 
@@ -95,7 +101,7 @@ pnpm check
 pnpm build
 ```
 
-`check` runs format, lint, generated Worker types, TypeScript, real local D1 and HTTP tests, and deterministic evaluation-scorer tests. `build` bundles the Worker with Wrangler dry-run. CI runs frozen installation, checks, and build on pushes to `main`.
+`check` runs format, lint, generated Worker types, TypeScript, real local D1 and HTTP tests, and deterministic evaluation-scorer tests. `build` bundles the Worker with Wrangler dry-run. CI runs frozen installation, checks, and build on pushes to `main`. A dependent job deploys the demo and checks its live health and access boundary.
 
 Agent evaluation retains twelve catalogue tasks with three attempts each. Eight checkout tasks add twenty-four attempts with final database checks. Run `pnpm eval:prepare`, start the Worker, then run `pnpm eval` and `pnpm eval:checkout`. Run `pnpm db:seed` afterward to restore the normal catalogue. See [Spec 03 status](./specs/03-catalog-query-and-checkout/status.md) for the cart and checkout baseline. It uses real isolated Codex processes and the local MCP HTTP endpoint. It checks IDs, prices, package quantities, constraints, unknown facts, shopping-list mapping, and untrusted product text. It records calls and scores observable outcomes. See [evaluation instructions](./evals/README.md) and [Spec 02 status](./specs/02-product-catalog/status.md) for actual execution results.
 

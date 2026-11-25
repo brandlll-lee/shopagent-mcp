@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shopagent-mcp-demo",
+  "account_id": "ed83df3c628308c2f9a6dd3be97a7d19",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "vars": { "APP_URL": "https://shopagent-mcp-demo.xlee33333.workers.dev" },
+  "secrets": { "required": ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"] },
+  "observability": { "enabled": true },
+  "ratelimits": [
+    {
+      "name": "REQUEST_LIMITER",
+      "namespace_id": "5001",
+      "simple": { "limit": 120, "period": 60 }
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "shopagent-demo",
+      "database_id": "1e6dba9b-cb5f-42bb-90f5-19cf29f3a5ae",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

@@ -10,11 +10,11 @@ Use a dedicated remote Wrangler configuration with its own D1 binding, APP_URL, 
 
 ## Operator and release paths
 
-Share the small Wrangler SQL execution boundary between session creation, revocation and buyer-review commands. Defaults target local D1. An explicit remote target selects the demo configuration and --remote. Validate IDs and origin before execution. Write SQL with restricted local temporary files and remove those files afterward. Print private output only to the operator.
+Share the small Wrangler SQL execution boundary between session creation, revocation and buyer-review commands. Defaults target local D1. An explicit remote target selects the demo configuration and --remote. Validate IDs and origin before execution. Use restricted temporary SQL files for local execution. Use remote query execution for selected rows. Operator SQL contains identifiers and token digests. It contains no bearer or buyer capability. Remove temporary files afterward. Print private output only to the operator.
 
 Provision D1 and the Worker, configure Sandbox secrets, register the endpoint and deploy before acceptance. Stripe's cloud endpoint has its own signing secret. Local CLI signing secrets remain local. Store the endpoint ID in an ignored operator receipt and publish only safe acceptance metadata.
 
-GitHub Actions keeps the existing check job. A dependent serialized deployment job uses a scoped API token and an account ID from encrypted repository configuration. Apply additive migrations, deploy and run public health/protocol smoke checks. Initial catalogue seeding is an explicit provisioning action. Keep Worker rollback separate from database recovery.
+GitHub Actions keeps the existing check job. A dependent serialized deployment job uses a scoped API token from GitHub Secrets and the account ID in the demo configuration. Apply additive migrations, deploy and run public health/protocol smoke checks. Initial catalogue seeding is an explicit provisioning action. Keep Worker rollback separate from database recovery.
 
 ## Test seams
 

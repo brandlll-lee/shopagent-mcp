@@ -1,4 +1,4 @@
-# Local MCP clients
+# MCP clients
 
 Run `pnpm db:setup`, then `pnpm dev`. Keep the Worker running. Endpoint: `http://127.0.0.1:8787/mcp`.
 
@@ -46,7 +46,7 @@ Copy its signing secret to `STRIPE_WEBHOOK_SECRET`. Restart `pnpm dev` after cha
 4. Open the returned hosted test URL. Use Stripe's official test card `4242 4242 4242 4242`, a future expiry, and any three-digit CVC. Use test details only.
 5. Wait for the signed completed event. Read `get_order`. Only `PAID` proves a verified test payment. A return page never proves success.
 
-Identical retries use the same key and fields. An expired unconfirmed review requires a new local grant. If approval expires before initial payment preparation, create and approve a fresh checkout. An expired payment also requires a fresh checkout and approval. Keep private fixtures and links under ignored `.local/`. Public deployment belongs to a later Spec.
+Identical retries use the same key and fields. An expired unconfirmed review requires a new local grant. If approval expires before initial payment preparation, create and approve a fresh checkout. An expired payment also requires a fresh checkout and approval. Keep private fixtures and links under ignored `.local/`. Hosted deployment uses its own endpoint and signing secret. See [cloud deployment](./deployment.md).
 
 ## Codex
 
@@ -81,3 +81,15 @@ REST uses the same authorization header. There is no public session-creation HTT
 Official server/client SDK: **2.4.0**. Tests cover official Client connections, independent concurrent clients, stateless older-era initialization, malformed JSON, unknown methods, unknown tools, real tool calls, and REST/MCP consistency. Application code stores no MCP session state.
 
 Allowed hostnames are `localhost`, `127.0.0.1`, and `[::1]`. SDK guards reject other Host and Origin hostnames. CLI clients can omit Origin. The development listener binds to loopback. These checks are not user authentication. Only Inspector and Codex have been manually checked.
+
+## Hosted invited clients
+
+Use `pnpm session:create --remote` in the operator terminal. Set the printed token as `SHOPAGENT_SESSION_TOKEN` privately. Use the Codex per-process setting below. Keep the rest of the isolated command above. Do not change normal Codex settings.
+
+```toml
+mcp_servers = { shopagent = { url = "https://shopagent-mcp-demo.xlee33333.workers.dev/mcp", bearer_token_env_var = "SHOPAGENT_SESSION_TOKEN" } }
+```
+
+Inspector can read a private config under ignored `.local/`. Copy `docs/inspector.json`, change the URL to the cloud endpoint, and add `headers.Authorization` with the private bearer value. Then run `pnpm inspect --cli --config .local/inspector-private.json --server shopagent --method tools/list --quiet`. Keep the actual header out of command arguments and public evidence. The checked cloud config returns ten tools. An expired or revoked invitation returns 401.
+
+Remote REST uses the same Authorization header. Buyer review stays outside MCP. This manual invitation flow is not automatic MCP OAuth. Inspector and Codex are the acceptance clients; other clients need separate verification.

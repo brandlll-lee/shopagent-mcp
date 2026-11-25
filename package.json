@@ -1,6 +1,6 @@
 {
   "name": "shopagent-mcp",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "description": "An MCP server for AI-assisted shopping.",
   "type": "module",
@@ -16,7 +16,7 @@
     "types": "wrangler types worker-configuration.d.ts",
     "typecheck": "pnpm types && tsc --noEmit",
     "test": "vitest run",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm test:evals",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm test:evals && pnpm test:operators",
     "test:evals": "python -m unittest discover -s evals -p test_*.py",
     "build": "wrangler deploy --dry-run --outdir dist",
     "inspect": "mcp-inspector",
@@ -30,7 +30,10 @@
     "review:create": "node scripts/review-setup.mjs",
     "eval:checkout": "python scripts/run-checkout-evals.py",
     "eval:payment": "python scripts/run-payment-evals.py",
-    "test:scale": "vitest run tests/catalog-scale.integration.test.ts --reporter=default --reporter=./scripts/scale-reporter.mjs"
+    "test:scale": "vitest run tests/catalog-scale.integration.test.ts --reporter=default --reporter=./scripts/scale-reporter.mjs",
+    "session:revoke": "node scripts/session-revoke.mjs",
+    "test:operators": "node --test scripts/operator.test.mjs",
+    "eval:remote": "python scripts/run-remote-evals.py"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",

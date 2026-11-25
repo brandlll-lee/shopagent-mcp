@@ -114,3 +114,7 @@ REST operations call the same functions:
 REST uses 400 for invalid arguments, 404 for unknown products, and 503 for unavailable catalogue storage. Batch JSON is limited to 32 KiB. Repeated query parameters are rejected. Numeric query parameters use decimal integer syntax. `in_stock` accepts exactly `true` or `false`.
 
 HTTP responses expose `X-Request-Id`. Application logs link HTTP and operation IDs, tool name, duration, result category/count, dataset version, and safe error codes. They omit raw queries, bodies, credentials, and tool outputs. MCP HTTP 200 does not imply tool success. SDK failures before callback execution retain SDK diagnostics.
+
+## Hosted access
+
+The hosted demo requires an unexpired invited bearer credential for discovery and every tool. Missing, expired, or revoked credentials return HTTP 401 before tool execution. Tool schemas remain shared with local MCP and REST. Ownership checks still apply to each cart, checkout, and order. A platform 429 gives Retry-After guidance. Retry uncertain writes with the original action key and arguments. See [deployment](./deployment.md) for the separate buyer-review and signed Stripe notification flow.
