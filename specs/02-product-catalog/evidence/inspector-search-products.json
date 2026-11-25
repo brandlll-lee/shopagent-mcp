@@ -1,0 +1,200 @@
+{
+  "client": "MCP Inspector 2.16.0",
+  "method": "tools/call",
+  "tool": "search_products",
+  "isError": false,
+  "structuredContent": {
+    "ok": true,
+    "terms": {
+      "dataset_version": "obf-2026-11-25-b8fd9a3430e2-eval",
+      "digest": "b8fd9a3430e24392aaf7bc9744857f3d09096ec767aacf00c0d846f34839231f",
+      "source": "open_beauty_facts",
+      "source_url": "https://world.openbeautyfacts.org/data",
+      "license": "ODbL-1.0",
+      "attribution": "Contains data from Open Beauty Facts, available under the Open Database License.",
+      "offer_source": "simulated",
+      "currency": "SGD",
+      "money_unit": "cents"
+    },
+    "products": [
+      {
+        "source_type": "open_beauty_facts",
+        "product_id": "p-15282709",
+        "variant_id": "v-15282709",
+        "sku": "OBF-15282709",
+        "slug": "pack-15282709",
+        "name": "Charcoal Elements Fortifying Shampoo",
+        "brands": ["Unilever", "Dove"],
+        "category": "shampoo",
+        "purpose": "hair_washing",
+        "package_text": "355 mL",
+        "quantity": {
+          "per_unit": 355,
+          "pack_count": 1,
+          "total": 355,
+          "basis": "ml"
+        },
+        "price": 1590,
+        "currency": "SGD",
+        "money_unit": "cents",
+        "in_stock": true,
+        "max_quantity": 10,
+        "unit_price": {
+          "amount": 448,
+          "per": 100,
+          "basis": "ml"
+        },
+        "delivery": {
+          "min_working_days": 3,
+          "max_working_days": 5
+        },
+        "product_url": "https://world.openbeautyfacts.org/product/15282709"
+      },
+      {
+        "source_type": "open_beauty_facts",
+        "product_id": "p-0603084459384",
+        "variant_id": "v-0603084459384",
+        "sku": "OBF-0603084459384",
+        "slug": "pack-0603084459384",
+        "name": "Garnier Whole Blends - Coconut & Cocoa Butter Smoothing Shampoo",
+        "brands": ["L'Or\u00e9al", "L'Oreal Consumer products", "Garnier"],
+        "category": "shampoo",
+        "purpose": "hair_washing",
+        "package_text": "370mL",
+        "quantity": {
+          "per_unit": 370,
+          "pack_count": 1,
+          "total": 370,
+          "basis": "ml"
+        },
+        "price": 790,
+        "currency": "SGD",
+        "money_unit": "cents",
+        "in_stock": true,
+        "max_quantity": 6,
+        "unit_price": {
+          "amount": 214,
+          "per": 100,
+          "basis": "ml"
+        },
+        "delivery": {
+          "min_working_days": 2,
+          "max_working_days": 4
+        },
+        "product_url": "https://world.openbeautyfacts.org/product/0603084459384"
+      },
+      {
+        "source_type": "open_beauty_facts",
+        "product_id": "p-0603084560691",
+        "variant_id": "v-0603084560691",
+        "sku": "OBF-0603084560691",
+        "slug": "pack-0603084560691",
+        "name": "Honey Treasures",
+        "brands": ["L'Or\u00e9al", "L'Oreal Consumer products", "Garnier"],
+        "category": "shampoo",
+        "purpose": "hair_washing",
+        "package_text": "828mL",
+        "quantity": {
+          "per_unit": 828,
+          "pack_count": 1,
+          "total": 828,
+          "basis": "ml"
+        },
+        "price": 1190,
+        "currency": "SGD",
+        "money_unit": "cents",
+        "in_stock": true,
+        "max_quantity": 8,
+        "unit_price": {
+          "amount": 144,
+          "per": 100,
+          "basis": "ml"
+        },
+        "delivery": {
+          "min_working_days": 1,
+          "max_working_days": 3
+        },
+        "product_url": "https://world.openbeautyfacts.org/product/0603084560691"
+      },
+      {
+        "source_type": "open_beauty_facts",
+        "product_id": "p-0603084459490",
+        "variant_id": "v-0603084459490",
+        "sku": "OBF-0603084459490",
+        "slug": "pack-0603084459490",
+        "name": "Honey Treasures",
+        "brands": ["L'Or\u00e9al", "L'Oreal Consumer products", "Garnier"],
+        "category": "shampoo",
+        "purpose": "hair_washing",
+        "package_text": "370 ml",
+        "quantity": {
+          "per_unit": 370,
+          "pack_count": 1,
+          "total": 370,
+          "basis": "ml"
+        },
+        "price": 990,
+        "currency": "SGD",
+        "money_unit": "cents",
+        "in_stock": true,
+        "max_quantity": 7,
+        "unit_price": {
+          "amount": 268,
+          "per": 100,
+          "basis": "ml"
+        },
+        "delivery": {
+          "min_working_days": 3,
+          "max_working_days": 4
+        },
+        "product_url": "https://world.openbeautyfacts.org/product/0603084459490"
+      },
+      {
+        "source_type": "open_beauty_facts",
+        "product_id": "p-12719594",
+        "variant_id": "v-12719594",
+        "sku": "OBF-12719594",
+        "slug": "pack-12719594",
+        "name": "ultra doux dans silicone eau de coco et aloe vera",
+        "brands": ["L'Or\u00e9al", "L'Oreal Consumer products", "Garnier"],
+        "category": "shampoo",
+        "purpose": "hair_washing",
+        "package_text": "250 ml",
+        "quantity": {
+          "per_unit": 250,
+          "pack_count": 1,
+          "total": 250,
+          "basis": "ml"
+        },
+        "price": 1390,
+        "currency": "SGD",
+        "money_unit": "cents",
+        "in_stock": true,
+        "max_quantity": 9,
+        "unit_price": {
+          "amount": 556,
+          "per": 100,
+          "basis": "ml"
+        },
+        "delivery": {
+          "min_working_days": 2,
+          "max_working_days": 3
+        },
+        "product_url": "https://world.openbeautyfacts.org/product/12719594"
+      }
+    ],
+    "interpreted_query": {
+      "terms": ["shampoo"],
+      "match": "all"
+    },
+    "effective_filters": {
+      "q": "shampoo",
+      "in_stock": true,
+      "sort": "relevance",
+      "page": 1,
+      "limit": 5
+    },
+    "page": 1,
+    "next_page": null
+  }
+}

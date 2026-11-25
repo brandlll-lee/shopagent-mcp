@@ -1,0 +1,37 @@
+{
+  "implementation_revision": "1cf2356f210a8b38276197a869f3527330ed800a",
+  "cycles": [
+    {
+      "slice": "quantity normalization",
+      "red_log": ".local/tdd-normalize-red.txt",
+      "red": "Missing normalize module; target behavior absent.",
+      "green_log": ".local/tdd-normalize-green.txt",
+      "green": "Worked examples pass for ml, g, pieces, and multipacks."
+    },
+    {
+      "slice": "real D1 catalogue search",
+      "red_log": ".local/tdd-catalog-red.txt",
+      "red": "Missing searchProducts service.",
+      "green_log": ".local/tdd-catalog-green.txt",
+      "green": "Source-backed search returns the two expected in-stock packages below SGD 10."
+    },
+    {
+      "slice": "detail and batch reads",
+      "red_log": ".local/tdd-detail-red.txt",
+      "red": "Missing getProduct and searchProductsBatch entry points.",
+      "green_log": ".local/tdd-detail-green.txt",
+      "green": "Detail identity and ordered batch results pass."
+    },
+    {
+      "slice": "MCP and REST adapters",
+      "red_log": ".local/tdd-adapters-red.txt",
+      "red": "Bootstrap discovery and calls do not provide catalogue tools.",
+      "green_log": ".local/tdd-adapters-green.txt",
+      "green": "Official-client discovery, real tool calls, and REST equivalence pass."
+    }
+  ],
+  "final_typescript_tests": 38,
+  "final_scorer_tests": 4,
+  "local_check": "PASS",
+  "worker_build": "PASS"
+}

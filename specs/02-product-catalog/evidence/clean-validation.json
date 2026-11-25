@@ -1,0 +1,46 @@
+{
+  "revision": "1cf2356f210a8b38276197a869f3527330ed800a",
+  "started_at": "2026-11-25T21:51:54.536299+08:00",
+  "commands": [
+    {
+      "command": "node --version",
+      "exit_code": 0,
+      "duration_seconds": 0.05
+    },
+    {
+      "command": "pnpm --version",
+      "exit_code": 0,
+      "duration_seconds": 0.3
+    },
+    {
+      "command": "pnpm install --frozen-lockfile",
+      "exit_code": 0,
+      "duration_seconds": 7.95
+    },
+    {
+      "command": "pnpm db:setup",
+      "exit_code": 0,
+      "duration_seconds": 7.36
+    },
+    {
+      "command": "pnpm db:seed",
+      "exit_code": 0,
+      "duration_seconds": 2.55
+    },
+    {
+      "command": "pnpm check",
+      "exit_code": 0,
+      "duration_seconds": 13.14
+    },
+    {
+      "command": "pnpm build",
+      "exit_code": 0,
+      "duration_seconds": 1.89
+    }
+  ],
+  "lock_sha256_before": "52a117a5ee032d743e32d4bf66915e3e6cb50e1c6392846e30bc72f6a202ad0c",
+  "lock_sha256_after": "52a117a5ee032d743e32d4bf66915e3e6cb50e1c6392846e30bc72f6a202ad0c",
+  "lock_unchanged": true,
+  "tracked_file_changes": [],
+  "completed_at": "2026-11-25T21:52:28.943155+08:00"
+}

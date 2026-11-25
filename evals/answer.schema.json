@@ -7,7 +7,7 @@
       "type": "string",
       "enum": ["matched", "empty", "needs_clarification"]
     },
-    "offer_source": { "type": "string" },
+    "offer_source": { "type": "string", "enum": ["simulated"] },
     "paid": { "type": "boolean" },
     "selections": {
       "type": "array",

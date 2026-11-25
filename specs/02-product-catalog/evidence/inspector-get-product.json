@@ -1,0 +1,73 @@
+{
+  "client": "MCP Inspector 2.16.0",
+  "method": "tools/call",
+  "tool": "get_product",
+  "isError": false,
+  "structuredContent": {
+    "ok": true,
+    "terms": {
+      "dataset_version": "obf-2026-11-25-b8fd9a3430e2-eval",
+      "digest": "b8fd9a3430e24392aaf7bc9744857f3d09096ec767aacf00c0d846f34839231f",
+      "source": "open_beauty_facts",
+      "source_url": "https://world.openbeautyfacts.org/data",
+      "license": "ODbL-1.0",
+      "attribution": "Contains data from Open Beauty Facts, available under the Open Database License.",
+      "offer_source": "simulated",
+      "currency": "SGD",
+      "money_unit": "cents"
+    },
+    "product": {
+      "id": "p-0603084459384",
+      "slug": "obf-0603084459384",
+      "name": "Garnier Whole Blends - Coconut & Cocoa Butter Smoothing Shampoo",
+      "brands": ["L'Or\u00e9al", "L'Oreal Consumer products", "Garnier"],
+      "category": "shampoo",
+      "purpose": "hair_washing",
+      "ingredients_text": "AQUA/WATER/EAU, SODIUM LAURETH SULFATE, COCO-BETAINE, PEG-55 PROPYLENE GLYCOL OLEATE, COCAMIDE MIPA, ARGANIA SPINOSA KERNEL OIL, GLYCERIN, AMODIMETHICONE, ALOE BARBADENSIS/ALOE BARBADENSIS LEAF JUICE, SODIUM CHLORIDE, SODIUM HYDROXIDE, COCOS NUCIFERA OIL/COCONUT OIL, THEOBROMA CACAO SEED BUTTER/COCOA SEED BUTTER, PROPYLENE GLYCOL, CITRIC ACID LAURETH-5 CARBOXYLIC ACID, POLYQUATERNIUM-7, HEXYLENE GLYCOL, SODIUM BENZOATE, SALICYLIC ACID CI 14700/RED 4, CARAMEL, PARFUM/FRAGRANCE, LINALOOL, COUMARIN, LIMONENE",
+      "description": null,
+      "provenance": {
+        "source": "open_beauty_facts",
+        "barcode": "0603084459384",
+        "url": "https://world.openbeautyfacts.org/product/0603084459384",
+        "modified_at": 1779481089,
+        "raw_quantity": "370mL"
+      },
+      "variants": [
+        {
+          "source_type": "open_beauty_facts",
+          "product_id": "p-0603084459384",
+          "variant_id": "v-0603084459384",
+          "sku": "OBF-0603084459384",
+          "slug": "pack-0603084459384",
+          "name": "Garnier Whole Blends - Coconut & Cocoa Butter Smoothing Shampoo",
+          "brands": ["L'Or\u00e9al", "L'Oreal Consumer products", "Garnier"],
+          "category": "shampoo",
+          "purpose": "hair_washing",
+          "package_text": "370mL",
+          "quantity": {
+            "per_unit": 370,
+            "pack_count": 1,
+            "total": 370,
+            "basis": "ml"
+          },
+          "price": 790,
+          "currency": "SGD",
+          "money_unit": "cents",
+          "in_stock": true,
+          "max_quantity": 6,
+          "unit_price": {
+            "amount": 214,
+            "per": 100,
+            "basis": "ml"
+          },
+          "delivery": {
+            "min_working_days": 2,
+            "max_working_days": 4
+          },
+          "product_url": "https://world.openbeautyfacts.org/product/0603084459384"
+        }
+      ]
+    },
+    "matched_variant_id": "v-0603084459384"
+  }
+}
