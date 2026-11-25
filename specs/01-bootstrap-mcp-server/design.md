@@ -37,16 +37,16 @@ tools: []
 
 已采用的固定版本如下。完整传递依赖见 `pnpm-lock.yaml`。
 
-| 依赖 | 版本 |
-| --- | --- |
-| Node.js / pnpm | 22.23.4 / 10.20.0 |
-| MCP Server / Client SDK | 2.4.0 / 2.4.0 |
-| MCP Inspector | 2.16.0 |
-| Wrangler | 4.168.0 |
-| TypeScript | 7.0.2 |
-| Vitest / Cloudflare Vitest plugin | 5.1.1 / 1.9.2 |
-| Biome | 2.6.9 |
-| Zod | 4.6.7 |
+| 依赖                              | 版本              |
+| --------------------------------- | ----------------- |
+| Node.js / pnpm                    | 22.23.4 / 10.20.0 |
+| MCP Server / Client SDK           | 2.4.0 / 2.4.0     |
+| MCP Inspector                     | 2.16.0            |
+| Wrangler                          | 4.168.0           |
+| TypeScript                        | 7.0.2             |
+| Vitest / Cloudflare Vitest plugin | 5.1.1 / 1.9.2     |
+| Biome                             | 2.6.9             |
+| Zod                               | 4.6.7             |
 
 版本来自 npm 已发布包及其引擎和 peer dependency 元数据。本地冻结安装、类型检查与测试核验兼容性。Inspector 的 Node.js 要求决定本项目的补丁版本。
 

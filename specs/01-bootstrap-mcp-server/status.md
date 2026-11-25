@@ -1,12 +1,12 @@
 # Spec 01 Status
 
-| 字段 | 当前值 |
-| --- | --- |
-| Status | In Progress |
-| Updated | 2026-11-25 |
-| PR | 尚未建立 |
-| Implementation revision | 尚无实现提交 |
-| Blockers | 真实 Actions 运行需要 GitHub 远程仓库；本地实施已批准 |
+| 字段                    | 当前值                                                |
+| ----------------------- | ----------------------------------------------------- |
+| Status                  | In Progress                                           |
+| Updated                 | 2026-11-25                                            |
+| PR                      | 尚未建立                                              |
+| Implementation revision | 尚无实现提交                                          |
+| Blockers                | 真实 Actions 运行需要 GitHub 远程仓库；本地实施已批准 |
 
 需求与验收见 [spec.md](./spec.md)。技术方案见 [design.md](./design.md)。
 
@@ -31,27 +31,27 @@
 
 当前只编写了草案文档。以下是实现阶段需要执行的检查。
 
-| 验收项 | 内容 | 当前结果 | 证据 |
-| --- | --- | --- | --- |
-| AC-001 | 干净冻结安装 | NOT RUN | 尚未实现 |
-| AC-002 | 本地启动、停止、再次启动 | NOT RUN | 尚未实现 |
-| AC-003 | MCP 初始化与身份 | NOT RUN | 尚未实现 |
-| AC-004 | ping 与空工具列表 | NOT RUN | 尚未实现 |
-| AC-005 | 未知工具 | NOT RUN | 尚未实现 |
-| AC-006 | 并发请求隔离 | NOT RUN | 尚未实现 |
-| AC-007 | 错误 JSON 与恢复 | NOT RUN | 尚未实现 |
-| AC-008 | 非法协议请求与未知方法 | NOT RUN | 尚未实现 |
-| AC-009 | 未知路径 | NOT RUN | 尚未实现 |
-| AC-010 | Origin 校验 | NOT RUN | 尚未实现 |
-| AC-011 | Host 校验 | NOT RUN | 尚未实现 |
-| AC-012 | 密钥与忽略规则 | NOT RUN | 尚未实现 |
-| AC-013 | HTTP 日志字段与脱敏 | NOT RUN | 尚未实现 |
-| AC-014 | 统一检查 | NOT RUN | 尚未实现 |
-| AC-015 | Worker dry-run 打包 | NOT RUN | 尚未实现 |
-| AC-016 | GitHub Actions | NOT RUN | 远程仓库尚未建立 |
-| AC-017 | MCP Inspector 连接 | NOT RUN | 尚未实现 |
-| AC-018 | Codex 连接 | NOT RUN | 尚未实现 |
-| AC-019 | Spec、实现提交与 PR 对应 | NOT RUN | 尚无实现提交或 PR |
+| 验收项 | 内容                     | 当前结果 | 证据              |
+| ------ | ------------------------ | -------- | ----------------- |
+| AC-001 | 干净冻结安装             | NOT RUN  | 尚未实现          |
+| AC-002 | 本地启动、停止、再次启动 | NOT RUN  | 尚未实现          |
+| AC-003 | MCP 初始化与身份         | NOT RUN  | 尚未实现          |
+| AC-004 | ping 与空工具列表        | NOT RUN  | 尚未实现          |
+| AC-005 | 未知工具                 | NOT RUN  | 尚未实现          |
+| AC-006 | 并发请求隔离             | NOT RUN  | 尚未实现          |
+| AC-007 | 错误 JSON 与恢复         | NOT RUN  | 尚未实现          |
+| AC-008 | 非法协议请求与未知方法   | NOT RUN  | 尚未实现          |
+| AC-009 | 未知路径                 | NOT RUN  | 尚未实现          |
+| AC-010 | Origin 校验              | NOT RUN  | 尚未实现          |
+| AC-011 | Host 校验                | NOT RUN  | 尚未实现          |
+| AC-012 | 密钥与忽略规则           | NOT RUN  | 尚未实现          |
+| AC-013 | HTTP 日志字段与脱敏      | NOT RUN  | 尚未实现          |
+| AC-014 | 统一检查                 | NOT RUN  | 尚未实现          |
+| AC-015 | Worker dry-run 打包      | NOT RUN  | 尚未实现          |
+| AC-016 | GitHub Actions           | NOT RUN  | 远程仓库尚未建立  |
+| AC-017 | MCP Inspector 连接       | NOT RUN  | 尚未实现          |
+| AC-018 | Codex 连接               | NOT RUN  | 尚未实现          |
+| AC-019 | Spec、实现提交与 PR 对应 | NOT RUN  | 尚无实现提交或 PR |
 
 模型任务 Evals 本次不适用。原因见 Spec 的 EDD 部分。
 
