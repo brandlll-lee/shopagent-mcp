@@ -1,16 +1,22 @@
 # ShopAgent MCP Specifications
 
-查阅日期：2026-11-25。
+Reference date: 2026-11-25.
 
-本项目采用 SDD、TDD 和 EDD。本文定义项目约定。参考资料中的工具各有自己的文件格式。
+This project uses SDD, TDD, and EDD. This document defines the project conventions. Write all specification documents in English.
 
-## 目录与编号
+## Direct delivery to main
 
-每项重大 PR 对应一份 Spec。开始该项实现前创建目录。
+This project has one developer. Commit and push approved changes directly to `main`. Use English Conventional Commit titles and detailed English bodies. Reference the relevant Spec in each major implementation commit.
 
-目录使用递增编号和清晰的英文 kebab-case 名称。编号从 `01` 开始。编号至少两位。已分配编号保持稳定。Spec 编号与 GitHub PR 编号独立。
+Run the required local checks before pushing. Check the real GitHub Actions result after pushing. Update the Spec status with the checked revision and evidence.
 
-以下目录仅演示命名方式：
+## Directories and numbering
+
+Create one Spec directory for each major change before implementation starts.
+
+Use an increasing number and a clear English kebab-case name. Start at `01`. Use at least two digits. Keep assigned numbers stable. Spec numbers identify changes, not GitHub items.
+
+The following tree shows the naming convention:
 
 ```text
 specs/
@@ -23,96 +29,96 @@ specs/
     └── status.md
 ```
 
-重大变更包括新增能力、修改工具契约、修改业务规则，以及涉及数据模型、权限或支付的变更。属于同一项需求的后续提交继续更新原 Spec。独立的重大需求使用新编号。
+Major changes include new capabilities, tool contract changes, business rule changes, and changes to data models, permissions, or payments. Continue to use the same Spec for follow-up commits within that change. Use a new number for an independent major change.
 
-## spec.md：需求与验收
+## spec.md: requirements and acceptance
 
-每份文档包含：
+Each specification contains:
 
-1. **目标与背景**：说明用户、问题和预期结果。
-2. **交付范围**：列出本次交付的能力和明确的边界。
-3. **需求**：使用 `REQ-001` 等稳定编号。每项需求描述一项可观察行为。
-4. **接口与业务约束**：说明相关输入、输出、状态、权限和错误。只记录本次涉及的约束。
-5. **验收场景**：使用 `AC-001` 等稳定编号。描述前置条件、触发动作和预期结果。引用对应需求。
-6. **验证方案**：将验收场景对应到测试、评测或人工核验。明确通过条件。
-7. **待解决问题与依赖**：记录会影响交付的实际问题。
+1. **Goal and context:** identify the user, problem, and expected outcome.
+2. **Scope:** list the capabilities and boundaries of this change.
+3. **Requirements:** use stable IDs such as `REQ-001`. Each requirement describes observable behavior.
+4. **Interface and business constraints:** define the relevant inputs, outputs, states, permissions, and errors.
+5. **Acceptance scenarios:** use stable IDs such as `AC-001`. Describe the precondition, action, and expected result. Reference the related requirements.
+6. **Verification plan:** map scenarios to tests, evaluations, or manual checks. Define the pass conditions.
+7. **Open issues and dependencies:** record actual issues that affect delivery.
 
-需求写系统应当表现出的行为。实现细节单列在技术方案中。
+Requirements describe system behavior. Put implementation details in the technical design.
 
-存在跨模块设计、重要数据变更或复杂外部集成时，增加 `design.md`。该文件记录实现方案和必要的设计依据。
+Add `design.md` for changes across modules, important data changes, or complex external integrations. Record the implementation plan and the necessary design basis there.
 
-验收场景示例：
+Example acceptance scenario:
 
 ```markdown
-### REQ-001：重复支付通知保持订单状态一致
+### REQ-001: Keep order state consistent for duplicate payment events
 
-系统必须识别已处理的支付事件。
+The system must identify payment events that it has already processed.
 
-### AC-001：重复接收同一支付事件
+### AC-001: Receive the same payment event twice
 
-- 对应需求：REQ-001。
-- GIVEN：一个有效支付事件已处理成功。
-- WHEN：系统再次收到同一个事件。
-- THEN：订单保持已付款，业务写入只执行一次。
-- 验证方式：Webhook 集成测试检查响应与数据库状态。
+- Requirement: REQ-001.
+- GIVEN: The system has processed a valid payment event.
+- WHEN: The system receives that event again.
+- THEN: The order stays paid, and the business write occurs once.
+- Verification: A webhook integration test checks the response and database state.
 ```
 
-## status.md：当前进度与证据
+## status.md: progress and evidence
 
-状态文档维护以下信息：
+Maintain the following fields:
 
-| 字段         | 内容                                       |
-| ------------ | ------------------------------------------ |
-| Status       | 当前状态                                   |
-| Updated      | 最近更新时间                               |
-| PR           | 已建立的 PR 链接                           |
-| Blockers     | 当前阻塞与解除条件                         |
-| Tasks        | 按依赖排序的任务清单。每项任务说明完成条件 |
-| Verification | 已执行的检查、命令、结果和对应提交         |
+| Field                   | Content                                                     |
+| ----------------------- | ----------------------------------------------------------- |
+| Status                  | Current delivery state                                      |
+| Updated                 | Date of the latest update                                   |
+| Implementation revision | Checked implementation commit                               |
+| Blockers                | Current blockers and the conditions to clear them           |
+| Tasks                   | Tasks in dependency order, each with a completion condition |
+| Verification            | Actual checks, commands, results, and commit references     |
 
-采用以下状态：
+Use these states:
 
-| 状态        | 判定条件                                   |
-| ----------- | ------------------------------------------ |
-| Draft       | 需求正在整理                               |
-| Ready       | 交付范围和验收条件明确，实施所需问题已解决 |
-| In Progress | 正在执行任务或处理验收缺口                 |
-| In Review   | 实现和必要验证已完成，PR 正在评审          |
-| Done        | PR 已合并，验收条件满足，验证证据完整      |
+| State       | Condition                                                                                      |
+| ----------- | ---------------------------------------------------------------------------------------------- |
+| Draft       | Requirements are being prepared.                                                               |
+| Ready       | Scope and acceptance conditions are clear. Implementation dependencies are resolved.           |
+| In Progress | Implementation or acceptance work is in progress.                                              |
+| In Review   | Implementation and required checks are ready for a final review.                               |
+| Done        | Changes are on `main`. Acceptance conditions pass, hosted CI passes, and evidence is complete. |
 
-阻塞原因记录在 `Blockers`。任务进度只在 `status.md` 维护。任务较多时，将任务清单移至 `tasks.md`，并从状态文档链接到它。
+Record blockers in `Blockers`. Maintain task progress only in `status.md`. If the task list becomes large, move it to `tasks.md` and link to it.
 
-测试结果使用 `PASS`、`FAIL` 或 `NOT RUN`。评测报告记录模型、数据集、工具契约或代码版本。未执行的检查保持 `NOT RUN`。
+Use `PASS`, `FAIL`, and `NOT RUN` for check results. Evaluation reports record the model, dataset, tool contract, and code revision as applicable. Keep checks that have not run marked `NOT RUN`.
 
-## SDD、TDD、EDD 执行流程
+## SDD, TDD, and EDD workflow
 
-1. 阅读本约定，以及本次修改涉及的既有 Spec 和代码。
-2. 创建编号目录。先写 `spec.md` 和 `status.md`。
-3. 明确验收条件。必要时编写技术方案。检查需求、方案与任务是否一致。
-4. 对业务逻辑先写测试。确认测试因目标行为缺失而失败，再实现并运行测试。
-5. 对影响 Agent 使用的变更，先定义评测任务、评分方法和通过条件，再比较实现结果。
-6. 检查代码、测试、文档是否满足全部验收条件。记录验证证据，修复范围内的缺口。
-7. 在 PR 中链接 Spec。合并后更新状态。
+1. Read this guide and the affected specifications and code.
+2. Create the numbered directory. Write `spec.md` and `status.md` first.
+3. Define acceptance conditions. Add a technical design when needed. Check that the requirements, design, and tasks agree.
+4. Write business behavior tests first. Confirm that they fail because the target behavior is missing. Then implement and run them.
+5. For changes that affect agent use, define evaluation tasks, scoring, and pass conditions before comparing results.
+6. Check the code, tests, and documents against all acceptance conditions. Record evidence and resolve gaps within scope.
+7. Commit and push to `main`. Check hosted CI. Update the status with the delivery result and evidence.
 
-SDD 确定交付行为。TDD 验证确定性代码。EDD 验证 Agent 使用工具完成任务的表现。
+SDD defines delivery behavior. TDD verifies deterministic code. EDD verifies how an agent uses tools to complete tasks.
 
-文档或初始化变更按交付物核验。Agent 评测按变更影响执行。评测检查工具调用与可观察结果；涉及订单或支付时，检查数据库最终状态。
+Verify documentation and bootstrap changes through their deliverables. Run agent evaluations according to the affected behavior. Check tool calls and observable results. For orders and payments, also check the final database state.
 
-完成条件以 Spec 的验收标准和实际验证结果为准。达到条件后结束本次工作。
+Completion depends on the Spec and actual verification results. Stop when those conditions are met.
 
-## 需求演进
+## Requirement changes
 
-实现期间发现需求变化时，先同步本次 Spec，再同步方案、任务和验证。
+When requirements change during implementation, update the Spec first. Then update the design, tasks, and verification.
 
-已交付能力发生独立的重大变化时，创建新 Spec。引用受影响的旧 Spec 条款，明确新的有效行为。旧目录保留其交付上下文。
+For an independent major change to a delivered capability, create a new Spec. Reference the affected requirements and define the new behavior. Keep older directories as delivery context.
 
-## 官方资料与调研结论
+## Official references and research findings
 
-以下资料支持需求、设计、任务和交付验证的分离。两位编号、`status.md` 和上述状态枚举属于本项目约定。
+These references support the separation of requirements, design, tasks, and verification. Two-digit numbering, `status.md`, and the state names are project conventions.
 
-- [GitHub Spec Kit Quickstart](https://github.github.com/spec-kit/quickstart.html)：当前简化流程为 specify、plan、tasks、implement、converge。实现后再次核验完整性。
-- [Spec Kit：Evolving specifications](https://github.com/github/spec-kit/blob/main/docs/how-to/evolving-specs.md)：需求变化应同步相关产物。代码用于验证意图；代码本身不能替代需求。
-- [OpenSpec：spec-driven schema](https://openspec.dev/docs/schemas/spec-driven)：区分变更动机、行为规范、技术设计和任务。每项需求应有可验证的场景。
-- [Kiro：Requirements-First](https://kiro.dev/docs/specs/feature-specs/requirements-first/)：先明确需求和验收条件，再生成设计与任务。使用事件和预期行为描述需求。
+- [GitHub Spec Kit Quickstart](https://github.github.com/spec-kit/quickstart.html): the streamlined workflow uses specify, plan, tasks, implement, and converge. Check completeness after implementation.
+- [Spec Kit: Evolving specifications](https://github.com/github/spec-kit/blob/main/docs/how-to/evolving-specs.md): update related artifacts when requirements change. Code verifies intent but does not replace requirements.
+- [OpenSpec: spec-driven schema](https://openspec.dev/docs/schemas/spec-driven): separate the reason for a change, behavior specifications, design, and tasks. Each requirement needs a testable scenario.
+- [Kiro: Requirements-First](https://kiro.dev/docs/specs/feature-specs/requirements-first/): define requirements and acceptance conditions before design and tasks. Describe events and expected behavior.
 
-本项目使用上述原则建立轻量流程。当前目录格式不声明与这些工具的 CLI 格式兼容。
+This project applies these principles through a lightweight workflow. Its directory format does not claim compatibility with those tools' CLI formats.

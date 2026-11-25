@@ -61,7 +61,7 @@ Inspector 网页界面和隔离 Codex 验证方法见[客户端说明](./docs/cl
 | `pnpm build`                                      | 使用 Wrangler dry-run 打包 Worker。 |
 | `pnpm inspect --web --config docs/inspector.json` | 打开 Inspector 网页界面。           |
 
-CI 在 pull request 和 `main` 分支 push 时执行冻结安装、`pnpm check` 与 `pnpm build`。
+CI 在 `main` 分支 push 时执行冻结安装、`pnpm check` 与 `pnpm build`。
 
 ## 项目结构
 
@@ -83,4 +83,4 @@ SDK 处理器使用服务器工厂。本应用不存储 MCP 会话状态。应�
 
 ## 交付流程
 
-重大变更先创建编号 [Spec](./specs/README.md)。测试验证确定性行为。首个业务工具 Spec 开始执行 Agent 任务评测。当前基础服务不提供购物任务评分。
+重大变更先创建编号英文 [Spec](./specs/README.md)。已批准的变更直接提交到 `main`。测试验证确定性行为。首个业务工具 Spec 开始执行 Agent 任务评测。当前基础服务不提供购物任务评分。

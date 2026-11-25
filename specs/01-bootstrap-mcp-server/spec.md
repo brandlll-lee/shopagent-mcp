@@ -1,212 +1,211 @@
 # Spec 01: Bootstrap MCP Server
 
-## 1. 目标与背景
+## 1. Goal and context
 
-ShopAgent MCP 为外部 AI 客户端提供购物工具。Claude、Codex 或 Cursor 承担 Agent 运行时。本项目运行 MCP Server。
+ShopAgent MCP provides shopping tools to external AI clients. Claude, Codex, or Cursor provides the agent runtime. This project runs the MCP server.
 
-当前项目只有 Spec 约定。尚无应用代码、依赖、启动命令或自动化检查。
+This Spec establishes the application code, dependencies, startup commands, and automated checks.
 
-本次交付一个可本地运行的 Cloudflare Worker MCP 服务。开发者可以从干净检出安装依赖、启动服务、连接客户端和执行检查。
+Deliver a Cloudflare Worker MCP service that runs locally. A developer must be able to install dependencies from a clean checkout, start the service, connect a client, and run checks.
 
-本次的成功结果是“客户端能够连接真实 MCP 服务”。购物能力在后续 Spec 中交付。
+Success means that a client connects to a real MCP service. Later specifications deliver shopping capabilities.
 
-## 2. 交付范围
+## 2. Delivery scope
 
-| 编号 | 交付内容                                               |
-| ---- | ------------------------------------------------------ |
-| D-01 | TypeScript、Cloudflare Workers 和官方 MCP SDK 项目基础 |
-| D-02 | 固定的运行环境、包管理器和依赖锁文件                   |
-| D-03 | 本地 `/mcp` HTTP 端点                                  |
-| D-04 | MCP 握手、服务信息、存活检查和工具列表                 |
-| D-05 | 基于服务器工厂的请求隔离                               |
-| D-06 | 协议错误、路由错误与 HTTP 来源检查                     |
-| D-07 | 最小 HTTP 请求日志                                     |
-| D-08 | 格式检查、静态检查、类型检查和自动化测试               |
-| D-09 | Worker 打包检查和 PR CI                                |
-| D-10 | README、客户端连接说明及实际验证证据                   |
+| ID   | Deliverable                                                                      |
+| ---- | -------------------------------------------------------------------------------- |
+| D-01 | Project foundation with TypeScript, Cloudflare Workers, and the official MCP SDK |
+| D-02 | Fixed runtime and package manager versions, with a dependency lockfile           |
+| D-03 | Local `/mcp` HTTP endpoint                                                       |
+| D-04 | MCP initialization, server information, ping, and tool listing                   |
+| D-05 | Request isolation through a server factory                                       |
+| D-06 | Protocol errors, route errors, and HTTP source checks                            |
+| D-07 | Minimal HTTP request logs                                                        |
+| D-08 | Format, static, type, and automated test checks                                  |
+| D-09 | Worker bundle checks and main-branch CI                                          |
+| D-10 | READMEs, client connection instructions, and actual verification evidence        |
 
-### 本次范围边界
+### Scope boundary
 
-本次工具列表为空。不注册 `hello`、`echo` 或虚构购物工具。
+The tool list is empty. Do not register `hello`, `echo`, or invented shopping tools.
 
-商品数据、商品工具、D1、购物车、账户、订单、Stripe、Resend、`/mcp/catalog`、业务 Trace、模型任务评测和公网部署分别在涉及这些能力的后续 Spec 中定义。
+Later specifications define product data, product tools, D1, carts, accounts, orders, Stripe, Resend, `/mcp/catalog`, business traces, model task evaluations, and public deployment.
 
-本次连接验证使用本地客户端。本次开发与验收不需要 Cloudflare API Token、支付密钥、邮件密钥或模型 API Key。
+Use local clients for connection checks. Local server development and automated checks need no Cloudflare API token, payment key, email key, or model API key. Codex validation uses an existing client account and its model usage.
 
-## 3. 功能与工程需求
+## 3. Functional and engineering requirements
 
-### REQ-001：可复现的开发环境
+### REQ-001: Reproducible development environment
 
-项目必须记录 Node.js 和 pnpm 的受支持版本。项目必须提交锁文件。依赖安装必须支持冻结锁文件。具体版本在实现时核对官方已发布版本并记录。
+Record the supported Node.js and pnpm versions. Commit the lockfile. Support frozen dependency installation. Check and record the selected published versions during implementation.
 
-本次采用 Node.js 22.23.4 和 pnpm 10.20.0。MCP Inspector 2.16.0 要求此 Node.js 补丁版本。
+Use Node.js 22.23.4 and pnpm 10.20.0. MCP Inspector 2.16.0 requires this Node.js patch version.
 
-### REQ-002：可独立运行的 Worker
+### REQ-002: Standalone Worker
 
-开发者必须能使用 README 中的命令启动本地 Worker。默认地址为 `http://localhost:8787/mcp`。开发者必须能正常停止进程并再次启动。
+A developer must be able to start the local Worker with the README commands. The default endpoint is `http://localhost:8787/mcp`. The process must stop normally and start again.
 
-### REQ-003：标准 MCP 端点
+### REQ-003: Standard MCP endpoint
 
-服务必须通过 `/mcp` 提供官方 SDK 支持的 Streamable HTTP 交互。服务必须处理目标客户端所需的初始化流程。
+Provide Streamable HTTP interactions at `/mcp` through the official SDK. Handle the initialization flow required by the target clients.
 
-服务名为 `shopagent-mcp`。服务版本必须与项目包版本一致。服务说明必须准确说明当前工具集。
+The server name is `shopagent-mcp`. The server version must match the package version. Server instructions must accurately describe the current tools.
 
-实现时必须记录 SDK 版本、支持的协议版本和测试客户端版本。客户端协议差异以实际连接结果为准。
+Record the SDK version, supported protocol versions, and tested client versions. Use actual connection results to document client protocol differences.
 
-### REQ-004：准确的工具能力声明
+### REQ-004: Accurate tool capability declaration
 
-服务必须支持 `tools/list`。其结果必须为 `tools: []`。客户端请求未知工具时，服务必须返回 SDK 定义的协议错误。
+Support `tools/list`. Its result must be `tools: []`. Return an SDK-defined protocol error when a client requests an unknown tool.
 
-服务必须只声明实际支持的能力。
+Declare only capabilities that the server supports.
 
-### REQ-005：请求隔离
+### REQ-005: Request isolation
 
-服务必须通过工厂创建 MCP Server。独立请求不得复用具有请求状态的同一个服务器实例。
+Create MCP servers through a factory. Independent requests must not reuse one server instance that holds request state.
 
-应用不得依赖内存中的 MCP 会话来恢复后续请求。若 SDK 使用兼容机制，必须在设计与连接说明中记录其边界。
+Do not depend on an in-memory MCP session to restore subsequent requests. If the SDK uses a compatibility path, document its boundary in the design and client instructions.
 
-### REQ-006：错误与路由行为
+### REQ-006: Error and route behavior
 
-未知路径必须返回 HTTP 404。`/mcp` 上的错误 JSON、非法 JSON-RPC 请求和未知协议方法必须由 SDK 协议处理流程拒绝。
+Return HTTP 404 for unknown paths. Let the SDK protocol handler reject malformed JSON, invalid JSON-RPC requests, and unknown protocol methods at `/mcp`.
 
-协议错误不得导致 Worker 退出。错误响应必须保留 SDK 规定的关联 ID 与错误结构。HTTP 状态码与 JSON-RPC 错误码分别核验。
+Protocol errors must not terminate the Worker. Error responses must preserve the correlation IDs and error structure required by the SDK. Check HTTP status codes and JSON-RPC error codes separately.
 
-### REQ-007：HTTP 信任边界
+### REQ-007: HTTP trust boundary
 
-端点必须启用选定 SDK 或 Cloudflare MCP 处理器提供的 Origin 和 Host 校验。
+Enable the Origin and Host validation functions from the selected SDK or Cloudflare MCP handler.
 
-带允许的本地 Origin 的请求必须可用。恶意 Origin 必须被拒绝。无 Origin 的合法命令行客户端必须可以连接。
+Accept requests with an allowed local Origin. Reject malicious Origins. Allow valid CLI clients that omit Origin.
 
-本地允许值在连接说明中记录。密钥和本地环境文件必须通过 `.gitignore` 排除。
+Record allowed local values in the client instructions. Exclude secrets and local environment files through `.gitignore`.
 
-### REQ-008：最小 HTTP 请求日志
+### REQ-008: Minimal HTTP request logs
 
-每个到达应用路由的请求必须产生一条应用完成日志。日志必须包含请求 ID、方法、路径、HTTP 状态和耗时。
+Each request that reaches the application route must produce one application completion log. Include the request ID, method, path, HTTP status, and duration.
 
-日志只记录路径部分。应用日志不得记录请求正文、查询字符串、Authorization、Cookie 或环境密钥。已知失败使用稳定的错误分类。
+Record only the pathname. Do not log request bodies, query strings, Authorization, Cookie, or environment secrets. Use stable error categories for known failures.
 
-此日志只说明 HTTP 请求结果。HTTP 200 不等同于 JSON-RPC 成功、工具成功或业务成功。
+The log describes the HTTP result only. HTTP 200 does not prove JSON-RPC success, tool success, or business success.
 
-### REQ-009：统一检查入口
+### REQ-009: Unified check commands
 
-项目必须提供以下命令。README 必须说明各命令的作用。
+Provide these commands. Explain each command in the README.
 
-| 命令                             | 用途                                   |
-| -------------------------------- | -------------------------------------- |
-| `pnpm install --frozen-lockfile` | 按锁文件安装依赖                       |
-| `pnpm dev`                       | 启动本地 Worker                        |
-| `pnpm format:check`              | 检查格式                               |
-| `pnpm lint`                      | 执行静态检查                           |
-| `pnpm typecheck`                 | 检查 TypeScript 类型和 Worker 绑定类型 |
-| `pnpm test`                      | 单次运行自动化测试                     |
-| `pnpm check`                     | 顺序执行格式、静态、类型和测试检查     |
-| `pnpm build`                     | 执行 Worker dry-run 打包，不上传部署   |
+| Command                          | Purpose                                                |
+| -------------------------------- | ------------------------------------------------------ |
+| `pnpm install --frozen-lockfile` | Install dependencies from the lockfile.                |
+| `pnpm dev`                       | Start the local Worker.                                |
+| `pnpm format:check`              | Check file format.                                     |
+| `pnpm lint`                      | Run static checks.                                     |
+| `pnpm typecheck`                 | Check TypeScript and Worker binding types.             |
+| `pnpm test`                      | Run automated tests once.                              |
+| `pnpm check`                     | Run format, static, type, and test checks in sequence. |
+| `pnpm build`                     | Bundle the Worker with dry-run. Do not upload it.      |
 
-### REQ-010：协议集成测试
+### REQ-010: Protocol integration tests
 
-测试必须通过真实 Worker HTTP 边界和官方 MCP Client SDK 执行连接与工具列表请求。
+Use the official MCP Client SDK through the real Worker HTTP boundary for connection and tool list requests.
 
-自动化测试必须覆盖初始化、服务信息、存活检查、空工具列表、请求隔离、错误恢复、路由和来源校验。测试必须释放服务器、连接和后台资源。
+Cover initialization, server information, ping, the empty tool list, request isolation, error recovery, routing, and HTTP source validation. Release servers, connections, and background resources after tests.
 
-### REQ-011：持续集成
+### REQ-011: Continuous integration
 
-GitHub Actions 工作流必须在 PR 和默认分支 push 时执行冻结安装、`pnpm check` 与 `pnpm build`。
+Run frozen installation, `pnpm check`, and `pnpm build` in GitHub Actions on pushes to `main`.
 
-CI 必须使用与项目声明一致的环境。检查失败必须产生非零退出码。本次 CI 必须在没有业务密钥或云部署凭证的情况下运行。
+Use the same environment versions as the project. A failed check must return a nonzero exit code. CI must run without business secrets or cloud deployment credentials.
 
-### REQ-012：可复核的开发与连接文档
+### REQ-012: Verifiable development and client documentation
 
-英文 `README.md` 与中文 `README.zh-CN.md` 必须保持章节、命令和能力事实一致。README 必须说明项目职责、当前能力、环境要求、安装启动、检查命令和停止方法。
+Keep the sections, commands, and capability facts consistent between English `README.md` and Chinese `README.zh-CN.md`. Explain the project role, current capabilities, environment requirements, installation, startup, check commands, and shutdown.
 
-连接说明必须给出本地 URL、MCP Inspector 使用方法，以及一个实际验证过的外部客户端配置或命令。
+Client instructions must provide the local URL, Inspector usage, and an actual verified external client configuration or command.
 
-外部客户端验收默认使用 Codex。记录其实际版本和连接方式。其他客户端只有在实际验证后才能标为已验证。
+Use Codex for external client acceptance. Record its actual version and connection method. Mark other clients as verified only after testing them.
 
-Codex 验证必须使用独立进程和单次配置。跳过用户配置，核验实际启用的服务器。验证前后比较用户配置摘要。不得写入日常 MCP 配置或持久化项目配置。登录和模型用量仍使用现有账号。
+Run Codex validation in a separate process with per-run settings. Skip the user configuration. Check which servers are active. Compare the user configuration hash before and after validation. Do not write to the daily MCP configuration or create persistent project configuration. Use the existing account for login and model usage.
 
-### REQ-013：Spec 与交付证据一致
+### REQ-013: Consistent Spec and delivery evidence
 
-实现任务、检查结果和 PR 链接必须维护在 `status.md`。未运行项目必须标为 `NOT RUN`。实际检查结果必须对应到被检查的代码版本。
+Maintain implementation tasks, check results, commit references, and CI links in `status.md`. Mark checks that have not run as `NOT RUN`. Match actual results to the checked code revision.
 
-本次不报告购物任务成功率、模型成本或模型评测分数。
+Do not report shopping success rates, model costs, or model evaluation scores for this Spec.
 
-## 4. 接口契约
+## 4. Interface contracts
 
-| 接口                  | 输入                                 | 成功结果                 | 失败行为                  |
-| --------------------- | ------------------------------------ | ------------------------ | ------------------------- |
-| `/mcp`                | SDK 支持的 MCP HTTP 请求及所需请求头 | SDK 规定的 MCP 响应      | SDK 协议或 HTTP 错误      |
-| 初始化                | 官方客户端提供的版本与能力           | 服务身份、版本和真实能力 | 不兼容版本按 SDK 行为处理 |
-| `ping`                | 合法存活检查请求                     | SDK 定义的成功响应       | 非法请求按协议拒绝        |
-| `tools/list`          | 合法列表请求                         | `tools: []`              | 非法请求按协议拒绝        |
-| `tools/call` 未知名称 | 合法协议封装中的未知工具             | 无                       | SDK 定义的工具查找错误    |
-| 其他路径              | 任意请求                             | 无                       | HTTP 404                  |
+| Interface                         | Input                                           | Success result                                    | Failure behavior                       |
+| --------------------------------- | ----------------------------------------------- | ------------------------------------------------- | -------------------------------------- |
+| `/mcp`                            | Supported MCP HTTP request and required headers | SDK-defined MCP response                          | SDK protocol or HTTP error             |
+| Initialization                    | Client version and capabilities                 | Server identity, version, and actual capabilities | SDK behavior for incompatible versions |
+| `ping`                            | Valid ping request                              | SDK-defined success response                      | Protocol rejection for invalid input   |
+| `tools/list`                      | Valid list request                              | `tools: []`                                       | Protocol rejection for invalid input   |
+| `tools/call` with an unknown name | Valid protocol request for an unknown tool      | None                                              | SDK-defined tool lookup error          |
+| Other paths                       | Any request                                     | None                                              | HTTP 404                               |
 
-以上表格定义可观察行为。具体 SDK API、处理器和配置放在 `design.md`。禁止另写一套 JSON-RPC 分发实现。
+This table defines observable behavior. Put SDK APIs, handlers, and configuration in `design.md`. Use the SDK's JSON-RPC dispatcher.
 
-## 5. 验收场景与验证方式
+## 5. Acceptance scenarios and verification
 
-| 场景   | 对应需求         | 前置条件与动作                                        | 必须观察到的结果                                         | 验证方式               |
-| ------ | ---------------- | ----------------------------------------------------- | -------------------------------------------------------- | ---------------------- |
-| AC-001 | REQ-001          | 在干净检出中按声明环境执行冻结安装                    | 安装成功，锁文件保持一致                                 | 干净安装记录、CI       |
-| AC-002 | REQ-002          | 执行 `pnpm dev`，停止后再次启动                       | 两次启动均可连接，进程可正常停止                         | 本地检查               |
-| AC-003 | REQ-003          | 官方 Client SDK 连接 `/mcp`                           | 握手成功，服务名称和版本准确                             | Worker HTTP 集成测试   |
-| AC-004 | REQ-003、REQ-004 | 已连接客户端发送 `ping` 和 `tools/list`               | 存活检查成功，工具列表为空                               | Worker HTTP 集成测试   |
-| AC-005 | REQ-004          | 客户端请求一个未知工具                                | 返回协议错误，连接或后续请求仍可用                       | Worker HTTP 集成测试   |
-| AC-006 | REQ-005          | 两个独立客户端并发连接并重复请求工具列表              | 两者均得到正确结果，无请求状态串用或实例绑定错误         | Worker HTTP 集成测试   |
-| AC-007 | REQ-006          | 对 `/mcp` 发送错误 JSON                               | 按 SDK 返回 HTTP 或解析错误，随后合法连接成功            | HTTP 集成测试          |
-| AC-008 | REQ-006          | 发送非法 JSON-RPC 请求和未知方法                      | 对每类请求返回规定错误，保留适用的请求关联 ID            | HTTP 集成测试          |
-| AC-009 | REQ-006          | 请求一个未知路径                                      | HTTP 404，应用继续处理合法请求                           | HTTP 集成测试          |
-| AC-010 | REQ-007          | 分别发送本地允许 Origin、恶意 Origin 和无 Origin 请求 | 合法请求可用，恶意 Origin 得到拒绝                       | HTTP 集成测试          |
-| AC-011 | REQ-007          | 分别发送允许 Host 与不允许 Host 请求                  | 允许值可用，不允许值被拒绝                               | 处理器或 HTTP 集成测试 |
-| AC-012 | REQ-007          | 检查 Git 忽略规则与待提交文件                         | 本地环境文件被忽略，待提交文件中无真实密钥               | Git 检查               |
-| AC-013 | REQ-008          | 发送成功、错误及带测试凭据标记的请求，捕获应用日志    | 每条完成日志字段齐全，测试凭据、正文和查询内容未进入日志 | 日志行为测试           |
-| AC-014 | REQ-009、REQ-010 | 运行 `pnpm check`                                     | 所有检查通过，测试进程正常退出                           | 命令记录               |
-| AC-015 | REQ-009          | 运行 `pnpm build`                                     | Worker 打包成功，未执行上传部署                          | dry-run 记录           |
-| AC-016 | REQ-011          | 在 PR 上运行 CI                                       | 冻结安装、检查和打包均成功，不要求云或模型密钥           | 实际 Actions 记录      |
-| AC-017 | REQ-012          | 按文档使用 MCP Inspector 连接本地服务                 | 握手成功，可查询空工具列表                               | 人工连接记录           |
-| AC-018 | REQ-012          | 按文档使用 Codex 连接本地服务                         | 客户端确认服务连接；能力发现结果与空列表一致             | 客户端实际记录         |
-| AC-019 | REQ-013          | 审查 Spec、状态、提交和 PR                            | 全部验收项有真实结果，版本一致，链接可定位               | 文档核验               |
+| ID     | Requirements     | Preconditions and action                                                       | Required result                                                                   | Verification                     |
+| ------ | ---------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- | -------------------------------- |
+| AC-001 | REQ-001          | Run frozen installation in a clean checkout with the declared environment.     | Installation succeeds. The lockfile stays unchanged.                              | Clean installation record and CI |
+| AC-002 | REQ-002          | Run `pnpm dev`, stop it, and start it again.                                   | Both instances accept connections and stop normally.                              | Local check                      |
+| AC-003 | REQ-003          | Connect the official Client SDK to `/mcp`.                                     | Initialization succeeds with the correct server name and version.                 | Worker HTTP integration test     |
+| AC-004 | REQ-003, REQ-004 | Send `ping` and `tools/list` from a connected client.                          | Ping succeeds. The tool list is empty.                                            | Worker HTTP integration test     |
+| AC-005 | REQ-004          | Request an unknown tool.                                                       | A protocol error is returned. Subsequent requests remain usable.                  | Worker HTTP integration test     |
+| AC-006 | REQ-005          | Connect two independent clients concurrently. Repeat tool list requests.       | Both receive correct results. Request state stays isolated.                       | Worker HTTP integration test     |
+| AC-007 | REQ-006          | Send malformed JSON to `/mcp`.                                                 | The SDK returns an HTTP or parse error. A subsequent valid connection succeeds.   | HTTP integration test            |
+| AC-008 | REQ-006          | Send an invalid JSON-RPC request and an unknown method.                        | Each returns the required error with the applicable correlation ID.               | HTTP integration test            |
+| AC-009 | REQ-006          | Request an unknown path.                                                       | HTTP 404 is returned. Valid requests remain usable.                               | HTTP integration test            |
+| AC-010 | REQ-007          | Send requests with an allowed local Origin, a malicious Origin, and no Origin. | Valid requests succeed. The malicious Origin is rejected.                         | HTTP integration test            |
+| AC-011 | REQ-007          | Send requests with allowed and disallowed Host values.                         | Allowed hosts succeed. Disallowed hosts are rejected.                             | Handler or HTTP integration test |
+| AC-012 | REQ-007          | Check Git ignore rules and staged files.                                       | Local environment files are ignored. Staged files contain no real secrets.        | Git checks                       |
+| AC-013 | REQ-008          | Capture logs for successful, failed, and credential-marker requests.           | Completion fields are present. Credential, body, and query markers are absent.    | Log behavior tests               |
+| AC-014 | REQ-009, REQ-010 | Run `pnpm check`.                                                              | All checks pass. The test process exits normally.                                 | Command record                   |
+| AC-015 | REQ-009          | Run `pnpm build`.                                                              | Bundling succeeds. No upload occurs.                                              | Dry-run record                   |
+| AC-016 | REQ-011          | Run hosted CI for a push to `main`.                                            | Frozen installation, checks, and bundling succeed without cloud or model secrets. | Actual Actions record            |
+| AC-017 | REQ-012          | Connect Inspector by following the documentation.                              | Initialization succeeds. The client can query the empty tool list.                | Actual client record             |
+| AC-018 | REQ-012          | Connect Codex by following the documentation.                                  | The server connects. Capability discovery agrees with the empty tool list.        | Actual client record             |
+| AC-019 | REQ-013          | Review the Spec, status, commits, and CI evidence.                             | Every acceptance item has a real result and a traceable code revision.            | Document check                   |
 
-## 6. SDD、TDD 与 EDD
+## 6. SDD, TDD, and EDD
 
 ### SDD
 
-先审查本 Spec。实现必须对应本次需求。实现期间改变范围时，同步更新需求、设计与状态。
+Review this Spec before implementation. Match the implementation to these requirements. Update the requirements, design, and status when the approved scope changes.
 
 ### TDD
 
-对路由、请求日志和输入信任边界，先编写能暴露目标行为缺失的测试，再实现。
+For routing, request logs, and input trust boundaries, write tests that expose missing behavior before implementation.
 
-对 SDK 提供的协议行为，通过官方客户端执行集成测试。测试使用真实处理器。依赖安装和基础配置按命令结果核验。
+For SDK protocol behavior, use integration tests with the official client and real handler. Verify dependency installation and base configuration through command results.
 
 ### EDD
 
-本次以协议和客户端连接验收为准。当前尚无可供模型选择的业务工具，因此本 Spec 不执行模型任务评分。
+Use protocol and client connection acceptance for this bootstrap. There are no business tools for a model to select, so this Spec has no model task score.
 
-首个业务工具的 Spec 必须在实现前定义自然语言任务、期望结果、评分方法和通过条件。连接成功不能用来证明购物任务成功。
+Before implementing the first business tool, define natural-language tasks, expected results, scoring, and pass conditions in its Spec. A successful connection does not prove successful shopping.
 
-## 7. 依赖与待审查事项
+## 7. Dependencies and delivery decisions
 
-### 已知依赖
+### Dependencies
 
-- 本地可用的 Node.js 与 pnpm。
-- 已发布且互相兼容的 Cloudflare Workers 工具链、MCP SDK 和处理器。
-- MCP Inspector 与本地 Codex 客户端。
-- 执行真实 CI 时可用的 GitHub 仓库及 Actions。
+- Local Node.js and pnpm.
+- Compatible published Cloudflare Workers tools, MCP SDKs, and handlers.
+- MCP Inspector and a local Codex client.
+- A GitHub repository with Actions for hosted CI.
 
-### 已批准的实施决定
+### Approved delivery decisions
 
-2026-11-25，用户批准完整实施本 Spec，并批准先使用本地 Git commit 交付。
+- Deliver the MCP connection foundation with an empty tool list.
+- Provide English and Chinese READMEs.
+- Write specification documents in English.
+- Validate Codex with isolated per-run settings.
+- Use English Conventional Commit titles and detailed English bodies.
+- Commit approved changes directly to `main` and verify hosted CI.
+- Public cloud deployment belongs to a later Spec.
 
-- 本次以 MCP 连接基础为边界，工具列表为空。
-- README 提供中英双语版本。
-- Codex 使用隔离的单次配置验证。
-- 本地提交使用 Conventional Commits 英文标题与详细正文。
-- GitHub Actions 配置与本地检查本次交付。真实 Actions 运行在远程仓库建立后补验。AC-016 在此之前保持 NOT RUN。
-- 本次不创建远程仓库，不部署云服务。
+## 8. Completion conditions
 
-## 8. 完成条件
+All acceptance conditions must pass. Record actual evidence in `status.md`. Keep unverified client or Actions checks marked `NOT RUN`. Keep the Spec incomplete while required verification is missing.
 
-全部 AC 项必须满足。实际检查证据必须写入状态文档。若外部客户端或 Actions 尚未验证，相关项保持 `NOT RUN`，本 Spec 保持未完成。
-
-代码与必要验证完成后进入 `In Review`。PR 合并后进入 `Done`。
+Set the Spec to `Done` when the approved changes are on `main`, required hosted CI passes, and the evidence is complete.

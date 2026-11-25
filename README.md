@@ -61,7 +61,7 @@ See [client instructions](./docs/clients.md) for the Inspector web UI and isolat
 | `pnpm build`                                      | Bundle the Worker with Wrangler dry-run.    |
 | `pnpm inspect --web --config docs/inspector.json` | Open the Inspector web UI.                  |
 
-The CI workflow runs frozen installation, `pnpm check`, and `pnpm build` on pull requests and pushes to `main`.
+The CI workflow runs frozen installation, `pnpm check`, and `pnpm build` on pushes to `main`.
 
 ## Project structure
 
@@ -83,4 +83,4 @@ The SDK handler uses a fresh server factory. This application does not store MCP
 
 ## Delivery process
 
-Major changes start in a numbered [specification](./specs/README.md). Tests verify deterministic behavior. Agent task evaluations start with the first business tool specification. The current bootstrap has no shopping task score.
+Major changes start in a numbered English [specification](./specs/README.md). Approved changes use direct commits to `main`. Tests verify deterministic behavior. Agent task evaluations start with the first business tool specification. The current bootstrap has no shopping task score.

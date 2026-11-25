@@ -1,56 +1,57 @@
 # Spec 01 Status
 
-| 字段                    | 当前值                                                     |
-| ----------------------- | ---------------------------------------------------------- |
-| Status                  | In Review                                                  |
-| Updated                 | 2026-11-25                                                 |
-| PR                      | [#1](https://github.com/brandlll-lee/shopagent-mcp/pull/1) |
-| Implementation revision | `1dee3e222cef01f9e48fce507f2cf6f57997fea5`                 |
-| Blockers                | 无。PR 等待审查。                                          |
+| Field                   | Current value                              |
+| ----------------------- | ------------------------------------------ |
+| Status                  | Done                                       |
+| Updated                 | 2026-11-25                                 |
+| Delivery branch         | `main`                                     |
+| Implementation revision | `1dee3e222cef01f9e48fce507f2cf6f57997fea5` |
+| Acceptance integration  | `ec18cf5fc2c04b74b801c4acf3adb9bdbe8ca423` |
+| Blockers                | None                                       |
 
-需求见 [spec.md](./spec.md)。技术方案见 [design.md](./design.md)。完整本地检查记录见 [evidence/verification.md](./evidence/verification.md)。
+Requirements: [spec.md](./spec.md). Technical design: [design.md](./design.md). Verification details: [evidence/verification.md](./evidence/verification.md).
 
-本地提交已推送到远程 `main`。push CI 与 PR CI 均已通过。全部验收项已有证据。本 Spec 进入 `In Review`。PR 合并后可进入 `Done`。
+The implementation and acceptance records are on `main`. Hosted CI and client checks pass. [PR #1](https://github.com/brandlll-lee/shopagent-mcp/pull/1) is merged. Approved follow-up changes use direct commits to `main`.
 
 ## Tasks
 
-- [x] T-01：核对已发布依赖及环境兼容性。已记录固定版本和实际客户端协议。
-- [x] T-02：初始化本地 Git 与 Node.js 项目。已提交锁文件、环境版本及忽略规则。
-- [x] T-03：配置 TypeScript、Wrangler、Biome 和 Workers 测试环境。
-- [x] T-04：先运行路由、日志与来源测试。已观察目标行为缺失造成的失败。
-- [x] T-05：实现 Worker 路由与白名单字段 HTTP 日志。
-- [x] T-06：实现 MCP Server 工厂与官方 HTTP 处理器。初始化、ping 与空工具列表通过。
-- [x] T-07：完成错误恢复、并发隔离、Host 与 Origin 检查。
-- [x] T-08：配置统一检查与 dry-run 入口。干净检出中两者均通过。
-- [x] T-09：完成中英 README 与客户端说明。
-- [x] T-10：实际连接 Inspector 与隔离 Codex。已保存截图和协议证据。
-- [x] T-11：Actions 配置及 actionlint 校验已完成。真实 push 与 PR 检查均已通过。
-- [x] T-12：本地与远端验收记录已补齐。Spec、代码版本及 PR 均可定位。
+- [x] T-01: Check published dependency versions and compatibility. Record fixed versions and actual client protocols.
+- [x] T-02: Initialize Git and the Node.js project. Commit the lockfile, environment versions, and ignore rules.
+- [x] T-03: Configure TypeScript, Wrangler, Biome, and the Workers test environment.
+- [x] T-04: Run routing, log, and HTTP source tests first. Observe failures caused by missing target behavior.
+- [x] T-05: Implement Worker routing and HTTP logs with an explicit field allowlist.
+- [x] T-06: Implement the MCP server factory and official HTTP handler. Pass initialization, ping, and empty tool list checks.
+- [x] T-07: Verify error recovery, concurrent client isolation, Host checks, and Origin checks.
+- [x] T-08: Configure unified checks and dry-run bundling. Pass both in a clean checkout.
+- [x] T-09: Complete English and Chinese READMEs and client instructions.
+- [x] T-10: Connect Inspector and isolated Codex. Save screenshots and protocol evidence.
+- [x] T-11: Configure Actions and validate the workflow with actionlint. Verify real hosted CI runs.
+- [x] T-12: Complete local and hosted evidence. Link the Spec, checked commits, and delivery records.
 
 ## Verification
 
-检查日期：2026-11-25。代码版本：`1dee3e2`。各项详情、操作和命令见[验证报告](./evidence/verification.md)。
+Verification date: 2026-11-25. Application revision: `1dee3e2`. Commands and results are in the [verification report](./evidence/verification.md).
 
-| 验收项 | 内容                     | 当前结果 | 证据                                                                                                                        |
-| ------ | ------------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------- |
-| AC-001 | 干净冻结安装             | PASS     | [干净检出报告](./evidence/clean-validation.json)，锁文件未改变                                                              |
-| AC-002 | 本地启停与再次启动       | PASS     | [本地操作记录](./evidence/verification.md#本地启停)                                                                         |
-| AC-003 | MCP 初始化与身份         | PASS     | 官方客户端测试；[Codex 协议](./evidence/codex-connection.json)                                                              |
-| AC-004 | ping 与空工具列表        | PASS     | 官方客户端测试；[Inspector CLI](./evidence/inspector-cli.json)                                                              |
-| AC-005 | 未知工具                 | PASS     | 官方客户端测试，错误码 `-32602`，后续列表请求成功                                                                           |
-| AC-006 | 并发请求隔离             | PASS     | 两个客户端并发请求，关闭一个后另一个仍可 ping                                                                               |
-| AC-007 | 错误 JSON 与恢复         | PASS     | HTTP 400，`-32700`，随后合法连接成功                                                                                        |
-| AC-008 | 非法协议请求与未知方法   | PASS     | 非法请求 `-32600`；未知方法 `-32601`，保留 ID                                                                               |
-| AC-009 | 未知路径                 | PASS     | 路由测试返回 HTTP 404                                                                                                       |
-| AC-010 | Origin 校验              | PASS     | 本地及无 Origin 请求成功；恶意来源 HTTP 403                                                                                 |
-| AC-011 | Host 校验                | PASS     | 本地主机成功；恶意主机 HTTP 403                                                                                             |
-| AC-012 | 密钥与忽略规则           | PASS     | 忽略规则检查及提交文件扫描                                                                                                  |
-| AC-013 | 日志字段与脱敏           | PASS     | 成功与失败日志测试；凭据、正文、查询标记均未进入日志                                                                        |
-| AC-014 | 统一检查                 | PASS     | [干净检出命令输出](./evidence/clean-validation.txt)，13 项测试通过                                                          |
-| AC-015 | Worker dry-run 打包      | PASS     | [干净检出命令输出](./evidence/clean-validation.txt)，退出码 0                                                               |
-| AC-016 | GitHub Actions 真实运行  | PASS     | [PR CI](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45610398365)，冻结安装、检查与打包成功                   |
-| AC-017 | MCP Inspector 连接       | PASS     | [连接截图](./evidence/inspector-tools.png)与 [CLI 结果](./evidence/inspector-cli.json)                                      |
-| AC-018 | Codex 连接               | PASS     | [协议记录](./evidence/codex-connection.json)，用户配置摘要相同                                                              |
-| AC-019 | Spec、实现提交与 PR 对应 | PASS     | [PR #1](https://github.com/brandlll-lee/shopagent-mcp/pull/1)与 [CI 证据](./evidence/github-pr-ci.json)，对应提交 `10f19da` |
+| ID     | Check                                | Result | Evidence                                                                                                                                                                     |
+| ------ | ------------------------------------ | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AC-001 | Clean frozen installation            | PASS   | [Clean checkout report](./evidence/clean-validation.json). The lockfile stayed unchanged.                                                                                    |
+| AC-002 | Local startup, shutdown, and restart | PASS   | [Local operation record](./evidence/verification.md#local-startup-and-shutdown)                                                                                              |
+| AC-003 | MCP initialization and identity      | PASS   | Official client test and [Codex transcript](./evidence/codex-connection.json)                                                                                                |
+| AC-004 | Ping and empty tool list             | PASS   | Official client test and [Inspector CLI result](./evidence/inspector-cli.json)                                                                                               |
+| AC-005 | Unknown tool                         | PASS   | Client test returns `-32602`. A subsequent list request succeeds.                                                                                                            |
+| AC-006 | Concurrent request isolation         | PASS   | Two clients request concurrently. One can still ping after the other closes.                                                                                                 |
+| AC-007 | Malformed JSON and recovery          | PASS   | HTTP 400 with `-32700`. A subsequent valid connection succeeds.                                                                                                              |
+| AC-008 | Invalid request and unknown method   | PASS   | Errors `-32600` and `-32601`. The unknown method response preserves its ID.                                                                                                  |
+| AC-009 | Unknown path                         | PASS   | Route test returns HTTP 404.                                                                                                                                                 |
+| AC-010 | Origin validation                    | PASS   | Local and CLI requests succeed. A malicious Origin receives HTTP 403.                                                                                                        |
+| AC-011 | Host validation                      | PASS   | A local host succeeds. A malicious host receives HTTP 403.                                                                                                                   |
+| AC-012 | Secrets and ignore rules             | PASS   | Git ignore checks and tracked file scans                                                                                                                                     |
+| AC-013 | Log fields and sensitive data        | PASS   | Success and failure tests pass. Credential, body, and query markers stay out of logs.                                                                                        |
+| AC-014 | Unified checks                       | PASS   | [Clean checkout output](./evidence/clean-validation.txt). All 13 tests pass.                                                                                                 |
+| AC-015 | Worker dry-run bundle                | PASS   | [Clean checkout output](./evidence/clean-validation.txt). Exit code 0.                                                                                                       |
+| AC-016 | Hosted GitHub Actions                | PASS   | [Main push CI](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45610085379). Installation, checks, and bundling pass.                                             |
+| AC-017 | Inspector connection                 | PASS   | [Screenshot](./evidence/inspector-tools.png) and [CLI result](./evidence/inspector-cli.json)                                                                                 |
+| AC-018 | Codex connection                     | PASS   | [Protocol transcript](./evidence/codex-connection.json). User configuration hashes match.                                                                                    |
+| AC-019 | Spec, commits, and delivery evidence | PASS   | [Merged PR #1](https://github.com/brandlll-lee/shopagent-mcp/pull/1), [push CI evidence](./evidence/github-push-ci.json), and [PR CI evidence](./evidence/github-pr-ci.json) |
 
-模型任务 Evals 本次不适用。当前工具列表为空。首个业务工具 Spec 必须先定义任务、评分方法及通过条件。
+Model task evaluations do not apply to this bootstrap. The tool list is empty. Define tasks, scoring, and pass conditions in the first business tool Spec.
