@@ -1,0 +1,182 @@
+[
+  {
+    "code": "0037000537076",
+    "category": "shampoo",
+    "purpose": "hair_washing",
+    "category_evidence": "en:shampoos"
+  },
+  {
+    "code": "0603084459384",
+    "category": "shampoo",
+    "purpose": "hair_washing",
+    "category_evidence": "en:shampoos"
+  },
+  {
+    "code": "0603084459490",
+    "category": "shampoo",
+    "purpose": "hair_washing",
+    "category_evidence": "en:shampoos"
+  },
+  {
+    "code": "0603084560691",
+    "category": "shampoo",
+    "purpose": "hair_washing",
+    "category_evidence": "en:shampoos"
+  },
+  {
+    "code": "12719594",
+    "category": "shampoo",
+    "purpose": "hair_washing",
+    "category_evidence": "en:shampoos"
+  },
+  {
+    "code": "15282709",
+    "category": "shampoo",
+    "purpose": "hair_washing",
+    "category_evidence": "en:shampoos"
+  },
+  {
+    "code": "0011111018808",
+    "category": "soap",
+    "purpose": "body_washing",
+    "category_evidence": "en:soaps"
+  },
+  {
+    "code": "0058000311756",
+    "category": "soap",
+    "purpose": "body_washing",
+    "category_evidence": "en:soaps"
+  },
+  {
+    "code": "20060909",
+    "category": "soap",
+    "purpose": "body_washing",
+    "category_evidence": "en:soaps"
+  },
+  {
+    "code": "20060923",
+    "category": "soap",
+    "purpose": "body_washing",
+    "category_evidence": "en:soaps"
+  },
+  {
+    "code": "20350390",
+    "category": "soap",
+    "purpose": "body_washing",
+    "category_evidence": "en:soaps"
+  },
+  {
+    "code": "20350406",
+    "category": "soap",
+    "purpose": "body_washing",
+    "category_evidence": "en:soaps"
+  },
+  {
+    "code": "0000500038004",
+    "category": "toothpaste",
+    "purpose": "tooth_cleaning",
+    "category_evidence": "en:toothpastes"
+  },
+  {
+    "code": "00014426",
+    "category": "toothpaste",
+    "purpose": "tooth_cleaning",
+    "category_evidence": "en:toothpastes"
+  },
+  {
+    "code": "00014593",
+    "category": "toothpaste",
+    "purpose": "tooth_cleaning",
+    "category_evidence": "en:toothpastes"
+  },
+  {
+    "code": "00015063",
+    "category": "toothpaste",
+    "purpose": "tooth_cleaning",
+    "category_evidence": "en:toothpastes"
+  },
+  {
+    "code": "0035000525031",
+    "category": "toothpaste",
+    "purpose": "tooth_cleaning",
+    "category_evidence": "en:toothpastes"
+  },
+  {
+    "code": "0038341105955",
+    "category": "toothpaste",
+    "purpose": "tooth_cleaning",
+    "category_evidence": "en:toothpastes"
+  },
+  {
+    "code": "20277246",
+    "category": "face_cream",
+    "purpose": "face_care",
+    "category_evidence": "en:facial-creams"
+  },
+  {
+    "code": "20283131",
+    "category": "face_cream",
+    "purpose": "face_care",
+    "category_evidence": "en:facial-creams"
+  },
+  {
+    "code": "20434182",
+    "category": "face_cream",
+    "purpose": "face_care",
+    "category_evidence": "en:facial-creams"
+  },
+  {
+    "code": "20796709",
+    "category": "face_cream",
+    "purpose": "face_care",
+    "category_evidence": "en:facial-creams"
+  },
+  {
+    "code": "3504108012936",
+    "category": "face_cream",
+    "purpose": "face_care",
+    "category_evidence": "en:facial-creams"
+  },
+  {
+    "code": "3504108012950",
+    "category": "face_cream",
+    "purpose": "face_care",
+    "category_evidence": "en:facial-creams"
+  },
+  {
+    "code": "0040059007312",
+    "category": "deodorant",
+    "purpose": "underarm_care",
+    "category_evidence": "en:deodorants"
+  },
+  {
+    "code": "0056594020467",
+    "category": "deodorant",
+    "purpose": "underarm_care",
+    "category_evidence": "en:deodorants"
+  },
+  {
+    "code": "0079400123329",
+    "category": "deodorant",
+    "purpose": "underarm_care",
+    "category_evidence": "en:deodorants"
+  },
+  {
+    "code": "0079400352972",
+    "category": "deodorant",
+    "purpose": "underarm_care",
+    "category_evidence": "en:deodorants"
+  },
+  {
+    "code": "0079400531339",
+    "category": "deodorant",
+    "purpose": "underarm_care",
+    "category_evidence": "en:deodorants"
+  },
+  {
+    "code": "05886603",
+    "category": "deodorant",
+    "purpose": "underarm_care",
+    "category_evidence": "en:deodorants"
+  }
+]

@@ -1,0 +1,309 @@
+{
+  "source": "open_beauty_facts",
+  "source_url": "https://static.openbeautyfacts.org/data/en.openbeautyfacts.org.products.csv.gz",
+  "downloaded_on": "2026-11-25",
+  "export_sha256": "f06dc2ae09bca86c584095db83a997cf6602769908326106671d9c847ec4ef63",
+  "license": "ODbL-1.0",
+  "records": [
+    {
+      "code": "0037000537076",
+      "product_name": "Head&Shoulders",
+      "brands_en": "head-shoulders",
+      "brands_tags": "xx:head-shoulders",
+      "quantity": "400 ml",
+      "categories_tags": "en:hair,en:shampoos,en:anti-dandruff-shampoos",
+      "ingredients_text": "Inactive ingredients/ Ingrédients inactifs Water / eau, sodium laureth sulfate, cocamide MEA, sodium xylenesulfonate, zinc carbonate, glycol distearate, sodium lauryl sulfate, cocamidopropyl betaine, dimethicone, fragrance /parfum, sodium chloride, menthol, guar hydroxypropyltrimonium chloride, sodium benzoate, stearyl alcohol, magnesium carbonate hydroxide, cetyl alcohol, polyquaternium-76, mentha piperita (peppermint) oil, mentha arvensis leaf oil, melaleuca alternifolia (tea tree) leaf oil, yellow 5, methylchloroisothiazolinone, blue 1, methylisothiazolinone.",
+      "last_modified_t": "2020-05-24T22:33:00Z"
+    },
+    {
+      "code": "0603084459384",
+      "product_name": "Garnier Whole Blends - Coconut & Cocoa Butter Smoothing Shampoo",
+      "brands_en": "L'Oréal,L'Oreal Consumer products,Garnier",
+      "brands_tags": "xx:l-oreal,xx:l-oreal-consumer-products,xx:garnier",
+      "quantity": "370mL",
+      "categories_tags": "en:hair,en:shampoos,en:shampoo-for-dry-hair",
+      "ingredients_text": "AQUA/WATER/EAU, SODIUM LAURETH SULFATE, COCO-BETAINE, PEG-55 PROPYLENE GLYCOL OLEATE, COCAMIDE MIPA, ARGANIA SPINOSA KERNEL OIL, GLYCERIN, AMODIMETHICONE, ALOE BARBADENSIS/ALOE BARBADENSIS LEAF JUICE, SODIUM CHLORIDE, SODIUM HYDROXIDE, COCOS NUCIFERA OIL/COCONUT OIL, THEOBROMA CACAO SEED BUTTER/COCOA SEED BUTTER, PROPYLENE GLYCOL, CITRIC ACID LAURETH-5 CARBOXYLIC ACID, POLYQUATERNIUM-7, HEXYLENE GLYCOL, SODIUM BENZOATE, SALICYLIC ACID CI 14700/RED 4, CARAMEL, PARFUM/FRAGRANCE, LINALOOL, COUMARIN, LIMONENE",
+      "last_modified_t": "2026-05-22T20:18:09Z"
+    },
+    {
+      "code": "0603084459490",
+      "product_name": "Honey Treasures",
+      "brands_en": "L'Oréal,L'Oreal Consumer products,Garnier",
+      "brands_tags": "xx:l-oreal,xx:l-oreal-consumer-products,xx:garnier",
+      "quantity": "370 ml",
+      "categories_tags": "en:hair,en:shampoos",
+      "ingredients_text": "WATER, SODIUM LAURETH SULFATE, SODIUM LAURYL SULFATE, COCAMIDE MEA, GLYCOL DISTEARATE, SODIUM CHLORIDE, PARFUM/FRAGRANCE, DIMETHICONE, CITRIC ACID, SODIUM BENZOATE, PPG-5-CETETH-20, SODIUM HYDROXIDE, COCO-BETAINE, GLYCERIN, CARBOMER, SALICYLIC ACID, GUAR HYDROXYPROPYLTRIMONIUM CHLORIDE, HONEY, BENZYL ALCOHOL, COUMARIN, LIMONENE, BENZYL SALICYLATE, ARGANIA SPINOSA KERNEL OIL, BEESWAX, CARAMEL, FUMARIC ACID, MEL EXTRACT/HONEY EXTRACT, CI 19140, POTASSIUM SORBATE.",
+      "last_modified_t": "2026-06-24T00:45:01Z"
+    },
+    {
+      "code": "0603084560691",
+      "product_name": "Honey Treasures",
+      "brands_en": "L'Oréal,L'Oreal Consumer products,Garnier",
+      "brands_tags": "xx:l-oreal,xx:l-oreal-consumer-products,xx:garnier",
+      "quantity": "828mL",
+      "categories_tags": "en:hair,en:shampoos,en:shampoo-for-dry-hair",
+      "ingredients_text": "WATER, SODIUM LAURETH SULFATE, SODIUM LAURYL SULFATE, COCAMIDE MEA, GLYCOL DISTEARATE, SODIUM CHLORIDE, FRAGRANCE, DIMETHICONE, CITRIC ACID, SODIUM BENZOATE, PPG-5-CETETH-20, SODIUM HYDROXIDE, COCO-BETAINE, GLYCERIN, CARBOMER SALICYLIC ACID, GUAR HYDROXYPROPYLTRIMONIUM CHLORIDE, HONEY, BENZYL ALCOHOL, COUMARIN, LIMONENE BENZYL SALICYLATE, ARGANIA SPINOSA KERNEL OIL, CERA BEESWAX, CARAMEL, FUMARIC ACID, HONEY EXTRACT, YELLOW 5, POTASSIUM SORBATE",
+      "last_modified_t": "2025-07-26T23:57:58Z"
+    },
+    {
+      "code": "12719594",
+      "product_name": "ultra doux dans silicone eau de coco et aloe vera",
+      "brands_en": "L'Oréal,L'Oreal Consumer products,Garnier",
+      "brands_tags": "xx:l-oreal,xx:l-oreal-consumer-products,xx:garnier",
+      "quantity": "250 ml",
+      "categories_tags": "en:hair,en:shampoos",
+      "ingredients_text": "704 *DécoUvrez notre démarche sur garnier.com**à mettre dans le boc de UN RITUEL DE SOIN HYDRATANT Complétez votre routine de soin quotidienne avec le soin démêlant Eau de Coco&Aloe Vera qui hydrate et démêle instantanément vos cheveux. 1161772 A - INGREDIENTS: AQUA/WATER, SODIUM LAURETH SULFATE, COCO-BETAINE, GLYCERIN SODIUM CHLORIDE, COCAMIDE MIPA, ALOE BARBADENSIS LEAF JUICE, SODIUM ACETATE, SODIUM HYDROXIDE, COCOS NUCIFERA FRUIT JUICE/COCONUT FRUIT JUICE, ISOPROPYL ALCOHOL, CITRIC ACID, POLYQUATERNIUM-10, HEXYLENE GLYCOL, POTASSIUM SORBATE, SODIUM BENZOATE, SALICYLIC ACID, LINALOOL, COUMARIN, LIMONENE, BENZYL ALCOHOL, BENZYL SALICYLATE, PARFUM/ FRAGRANCE (F.I.L C212387/1). 36R501 GARNIER 14, rue Royale-75008 Paris FRANCE www.garnier.com/ultradoux TSA 75000 93584 STOUEN CEDEY ER",
+      "last_modified_t": "2018-10-01T11:08:33Z"
+    },
+    {
+      "code": "15282709",
+      "product_name": "Charcoal Elements Fortifying Shampoo",
+      "brands_en": "Unilever,Dove",
+      "brands_tags": "xx:unilever,xx:dove",
+      "quantity": "355 mL",
+      "categories_tags": "en:hair,en:shampoos,en:fortifying-shampoos",
+      "ingredients_text": "",
+      "last_modified_t": "2022-08-10T15:15:15Z"
+    },
+    {
+      "code": "0011111018808",
+      "product_name": "Sensitive skin",
+      "brands_en": "Unilever,Dove",
+      "brands_tags": "xx:unilever,xx:dove",
+      "quantity": "1.7 kg",
+      "categories_tags": "en:hygiene,en:soaps",
+      "ingredients_text": "SODIUM LAUROYL ISETHIONATE, STEARIC ACID, LAURIC ACID, SODIUM OLEATE, WATER (EAU), SODIUM ISETHIONATE, SODIUM STEARATE, COCAMIDOPROPYL BETAINE, GLYCERIN, SODIUM LAURATE, TETRASODIUM ETIDRONATE TETRASODIUM EDTA, SODIUM CHLORIDE, KAOLIN OR (OU) TITANIUM DIOXIDE.",
+      "last_modified_t": "2025-11-02T19:33:37Z"
+    },
+    {
+      "code": "0058000311756",
+      "product_name": "Orchid Petals & Mint Water Liquid Hand Soap",
+      "brands_en": "colgate-pamolive,softsoap",
+      "brands_tags": "xx:colgate-pamolive,xx:softsoap",
+      "quantity": "295 mL",
+      "categories_tags": "en:hygiene,en:soaps",
+      "ingredients_text": "",
+      "last_modified_t": "2022-07-24T13:40:00Z"
+    },
+    {
+      "code": "20060909",
+      "product_name": "Olive Handwash",
+      "brands_en": "Cien",
+      "brands_tags": "xx:cien",
+      "quantity": "1250ml",
+      "categories_tags": "en:hygiene,en:soaps,fr:savons-liquides,en:non-food-products",
+      "ingredients_text": "Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Sodium Chloride, Glycerin, Sodium Benzoate, PEG-7, Glyceryl Cocoate, Citric Acid, Parfum, Styrene/Acrylates Copolymer, Cocamide MEA, Potassium Sorbate, Lanolin Alcohol, Butylene Glycol, Hexyl Cinnamal, PEG-120 Methyl Glucose Dioleate, Limonene, Linalool, Olea Europaea Fruit Extract, Sodium Lauryl Sulfate, Tocopherol.",
+      "last_modified_t": "2024-10-21T08:56:41Z"
+    },
+    {
+      "code": "20060923",
+      "product_name": "Crème lavante",
+      "brands_en": "Cien",
+      "brands_tags": "xx:cien",
+      "quantity": "500ml",
+      "categories_tags": "en:hygiene,en:soaps",
+      "ingredients_text": "CREME LAVANTE fruit de la passion & noix de coco* Nettoie en douceur et hydrate vos mains au quotidien. Contient de la glycérine. Tolérance cutanée testée sous contrôle dermatologique. Ingredients Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Sodium Chloride, Glycerin, PEG-7 Glyceryl Cocoate, Sodium Benzoate, Citric L Acid, Parfum, Cocamide MEA, Potassium Sorbate, Lanolin Alcohol, PEG-120 DL| Methyl Glucose Dioleate, Cl 15985, Tocopherol. *parfum de synthèse Volume net: 500 ml ZS Cosmetics GmbH Dieselstrasse 13 DE-45 770 Marl 01 PET 2006 0923",
+      "last_modified_t": "2019-08-01T08:09:09Z"
+    },
+    {
+      "code": "20350390",
+      "product_name": "Gel nettoyant pour mains Classic-Clear",
+      "brands_en": "Cien,lidl",
+      "brands_tags": "xx:cien,xx:lidl",
+      "quantity": "500 ml",
+      "categories_tags": "en:hygiene,en:soaps,fr:savons-liquides",
+      "ingredients_text": "INGREDIENTS: AQUA - SODIUM LAURETH SULFATE - COCAMIDOPROPYL BETAINE - GLYCERIN - SODIUM CHLORIDE - LACTIC ACID - SALICYLIC ACID - SODIUM BENZOATE - GLYCERYL OLEATE - COCO GLUCOSIDE - PARFUM - LIMONENE - PANTHENOL - CITRIC ACID - TETRASODIUM EDTA",
+      "last_modified_t": "2016-05-06T20:03:44Z"
+    },
+    {
+      "code": "20350406",
+      "product_name": "Gel nettoyant pour mains Aqua-fresh",
+      "brands_en": "Cien",
+      "brands_tags": "xx:cien",
+      "quantity": "500 ml",
+      "categories_tags": "en:hygiene,en:soaps,fr:savons-liquides",
+      "ingredients_text": "AQUA - SODIUM LAURETH SULFATE - COCAMIDOPROPYL BETAINE - GLYCERIN - SODIUM CHLORIDE - LACTIC ACID - GLYCERYL OLEATE - SODIUM BENZOATE - SALICYLIC ACID - COCO-GLUCOSIDE - PARFUM - LIMONENE - BENZOPHENONE-4 - PANTHENOL - CITRIC ACID - TETRASODIUM EDTA - CI 42090",
+      "last_modified_t": "2016-05-06T20:02:49Z"
+    },
+    {
+      "code": "0000500038004",
+      "product_name": "Dentifrice",
+      "brands_en": "sensodyne",
+      "brands_tags": "xx:sensodyne",
+      "quantity": "75 ml",
+      "categories_tags": "en:hygiene,en:toothpastes",
+      "ingredients_text": "",
+      "last_modified_t": "2024-10-03T12:58:41Z"
+    },
+    {
+      "code": "00014426",
+      "product_name": "Máxima Protección Anticaries",
+      "brands_en": "colgate",
+      "brands_tags": "xx:colgate",
+      "quantity": "180 g",
+      "categories_tags": "en:hygiene,en:toothpastes",
+      "ingredients_text": "monofluorfosfato de sodio",
+      "last_modified_t": "2025-08-01T17:58:58Z"
+    },
+    {
+      "code": "00014593",
+      "product_name": "Total 12 Encías Reforzadas",
+      "brands_en": "colgate,total",
+      "brands_tags": "xx:colgate,xx:total",
+      "quantity": "140 g",
+      "categories_tags": "en:hygiene,en:toothpastes,en:whitening-toothpastes",
+      "ingredients_text": "GLYCERIN, AQUA, HYDRATED SILICA, SODIUM LAURYL SULFATE, ARGININE, AROMA, ZINC OXIDE, CELLULOSE GUM, POLOXAMER 407, TETRASODIUM PYROPHOSPHATE, BENZYL ALCOHOL, COCAMIDOPROPYL BETAINE, SODIUM FLUORIDE 0.145%, SODIUM SACCHARIN, XANTHAN GUM, PHOSPHORIC ACID, SUCRALOSE, CI 77891.",
+      "last_modified_t": "2025-08-01T23:07:29Z"
+    },
+    {
+      "code": "00015063",
+      "product_name": "Triple Acción Menta Original",
+      "brands_en": "colgate",
+      "brands_tags": "xx:colgate",
+      "quantity": "50 g",
+      "categories_tags": "en:hygiene,en:toothpastes",
+      "ingredients_text": "Aqua, Calcium Carbonate, Sorbitol, Sodium Lauryl Sulfate, Sodium Monofluorophosphate, Aroma, Cellulose Gum, Tetrasodium Pyrophosphate, Sodium Bicarbonate, Benzyl Alcohol, Sodium Saccharin, Xanthan Gum, Sodium Hydroxide, CI 74260, CI 74160.",
+      "last_modified_t": "2026-03-18T18:53:27Z"
+    },
+    {
+      "code": "0035000525031",
+      "product_name": "Kids cavity protection bubble fruit",
+      "brands_en": "colgate",
+      "brands_tags": "xx:colgate",
+      "quantity": "24 g",
+      "categories_tags": "en:hygiene,en:toothpastes",
+      "ingredients_text": "sorbitol, water, hydrated silica, peg-12, cellulose gum, sodium lauryl sulfate, flavor, sodium saccharin, blue 1, yellow 10. questions?1-800-468-6502",
+      "last_modified_t": "2026-06-07T07:27:35Z"
+    },
+    {
+      "code": "0038341105955",
+      "product_name": "Prevident",
+      "brands_en": "colgate",
+      "brands_tags": "xx:colgate",
+      "quantity": "100 ml",
+      "categories_tags": "en:hygiene,en:toothpastes",
+      "ingredients_text": "Aqua, Aroma, Blue 1, Cellulose Gum, Fumaric acid, Hydrated Silica, Mica, PEG-12, Poloxamer 338, Sodium Benzoate, Sodium Lauryl Sulfate, Sodium Saccharin, Sorbitol, Titanium Dioxide, Tricalcium Phosphate, Xanthan Gum",
+      "last_modified_t": "2025-11-04T00:55:08Z"
+    },
+    {
+      "code": "20277246",
+      "product_name": "Time control - Crème pour la peau",
+      "brands_en": "Cien",
+      "brands_tags": "xx:cien",
+      "quantity": "50 ml",
+      "categories_tags": "en:face,en:facial-creams,en:anti-aging-face-care-products,en:anti-wrinkles-creams",
+      "ingredients_text": "Aqua, Glycerin, Dibutyl Adipate, Cetearyl Alcohol, Propylheptyl Caprylate, Dicaprylyl Carbonate, Sodium Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Phenoxyethanol, Dimethicone, Polyisobutene, Panthenol, Butyrospermum Parkii Butter, Palmitic Acid, Stearic Acid, Tocopheryl Acetate, Disodium EDTA, Parfum, Sodium Levulinate, Sodium Hydroxide, Allantoin, Ethylparaben, Methylparaben, Benzoic Acid, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Sodium Anisate, Dehydroacetic Acid, Caprylyl/Capryl Glucoside, Caffeine, Sodium Hyaluronate, Panicum Miliaceum Extract, Linalool, Limonene, Chlorella Vulgaris/Lupinus Albus Protein Ferment, Alcohol Denat., Benzyl Alcohol, Ubiquinone, Benzyl Benzoate, Geraniol, Citronellol, Tocopherol, Tannic Acid, Eugenol, Coleus Forskohlii Root Extract, Potassium Sorbate",
+      "last_modified_t": "2026-03-25T10:29:35Z"
+    },
+    {
+      "code": "20283131",
+      "product_name": "Crème de jour anti-rides Q10",
+      "brands_en": "Cien",
+      "brands_tags": "xx:cien",
+      "quantity": "50 ml",
+      "categories_tags": "en:face,en:facial-creams,en:anti-aging-face-care-products,en:anti-wrinkles-creams,en:day-creams",
+      "ingredients_text": "Aqua, Glycerin, Dibutyl Adipate, Cetearyl Alcohol, Propylheptyl Caprylate, Dicaprylyl Carbonate, Titanium Dioxide (Nano), Sodium Acrylate/ Sodium Acryloyldimethyl Taurate Copolymer, Phenoxyethanol, Dimethicone, Polyisobutene, Panthenol, Butyrospermum Parkii Butter, Palmitic Acid, Parfum, Stearic Acid, Tocopheryl Acetate, Disodium EDTA, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Ethylhexyl Triazone, Sodium Hydroxide, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Sodium Anisate, Sodium Levulinate, Allantoin, Ethylparaben, Methylparaben, Silica, Benzoic Acid, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Caffeine, Dehydroacetic Acid, Caprylyl/Capryl Glucoside, Ubiquinone, Sodium Hyaluronate, Panicum Miliaceum Extract, Limonene, Linalool, Chlorella Vulgaris/Lupinus Albus Protein Ferment, Alcohol Denat, Benzyl Benzoate, Geraniol, Citronellol, Tocopherol, Tannic Acid, Coleus Forskohlii Root Extract, Potassium Sorbate",
+      "last_modified_t": "2026-03-27T18:08:31Z"
+    },
+    {
+      "code": "20434182",
+      "product_name": "Crème de jour anti-âge Gold (Or 1%)",
+      "brands_en": "Cien",
+      "brands_tags": "xx:cien",
+      "quantity": "50 ml",
+      "categories_tags": "en:face,en:facial-creams,en:anti-aging-face-care-products,en:anti-wrinkles-creams,en:day-creams",
+      "ingredients_text": "AQUA (WATER), PRUNUS AMYGDALUS DULCIS OIL, STEARIC ACID, ETHYLHEXYL METHOXYCINNAMATE, BUTYROSPERMUM PARKII BUTTER, ISOPROPYL PALMITATE, ISODODECANE, CETYL ALCOHOL, HYDROGENATED STARCH HYDROLYSATE, PROPYLENE GLYCOL, GLYCERYL STEARATE SE, CETEARETH-20, SODIUM HYALURONATE, CETEARYL ALCOHOL, SODIUM CETEARYL SULFATE, GOLD, POLYMETHYLSILSESQUIOXANE, MICA, Cl 77891 (TITANIUM DIOXIDE, BHT, DIAZOLIDINYL UREA, IODOPROPYNYL BUTYLCARBAMATE, TRIETHANOLAMINE, DISODIUM EDTA, CITRIC ACID, CI 77491 (IRON OXIDE), PARFUM (FRAGRANCE)",
+      "last_modified_t": "2026-04-01T19:15:07Z"
+    },
+    {
+      "code": "20796709",
+      "product_name": "eternal ORQUID",
+      "brands_en": "Cien",
+      "brands_tags": "xx:cien",
+      "quantity": "50ml",
+      "categories_tags": "en:face,en:facial-creams,en:night-creams",
+      "ingredients_text": "loemede jaur Ohidée byd des peau soches, le maint peau 24 heures flle a été developpés paurte suin qailire esmatique des antues de la geas e pean sur une langue dures et grotige aton de la peau. La re fagtwe des celules de la peau. La peau est visiblement rewitalisén et gratégun. SUSIANCES ACTIVES aCD a peau po une hytaton optmale LLRONQUE Lande tyalunue ave un faitie gods muelare geete e oyepe de la sea appliquer la reme le matin ee massant DT DOROHD r a des pr és htydratates du temors ge le peau et la rend sousie REESQU PRINS AADA ULCIS OIL STEARC ACD ALCOOLODECANE, (SODCOSANE RGENATED STRO SARKTS C 20 LANDU CT S0CUN E LONE ACTACRMUTE CI 30 91 83 0A 5G1/200 OPONAL UNALOL A OL SDUN CEA RHENON RACRANCE Conent wme 50ml e",
+      "last_modified_t": "2018-11-01T14:20:56Z"
+    },
+    {
+      "code": "3504108012936",
+      "product_name": "Hydra Bébé Crème visage",
+      "brands_en": "expanscience,mustela,mustela-bebe",
+      "brands_tags": "xx:expanscience,xx:mustela,xx:mustela-bebe",
+      "quantity": "40 ml",
+      "categories_tags": "en:face,en:facial-creams",
+      "ingredients_text": "AQUA (WATER), GLYCERYL STEARATE, HYDROGENATED COCO-GLYCERIDES, PETROLATUM, CYCLOPENTASILOXANE, CETYL PALMITATE, LAURETH-23, 1,2-HEXANEDIOL, CETEARETH-20, _PRUNUS AMYGDALUS_ DULCIS (SWEET _ALMOND_) OIL, SIMMONDSIA CHINENSIS (JOJOBA) SEED OIL, BUTYROSPERMUM PARKII (SHEA) BUTTER, CARBOMER, DIMETHICONOL, GLYCERYL CAPRYLATE, CETEARETH-12, CETEARYL ALCOHOL, PARFUM (FRAGRANCE), SODIUM HYDROXIDE, TOCOPHERYL ACETATE, XANTHAN GUM, TETRASODIUM GLUTAMATE DIACETATE, CITRIC ACID, PENTYLENE GLYCOL, PERSEA GRATISSIMA (AVOCADO) FRUIT EXTRACT",
+      "last_modified_t": "2016-05-20T20:39:23Z"
+    },
+    {
+      "code": "3504108012950",
+      "product_name": "Cold cream bébé",
+      "brands_en": "expanscience,mustela",
+      "brands_tags": "xx:expanscience,xx:mustela",
+      "quantity": "40 ml",
+      "categories_tags": "en:face,en:facial-creams",
+      "ingredients_text": "Aqua (Water), Caprylic/Capric Triglyceride, Polyglyceryl-2-Dipolyhydroxystearate, Glycerin, Hydrogenated Coconut Oil, Cera Alba (Beeswax), Butyrospermum Parkii (Shea) Butter, Helianthus Annuus (Sunflower) Seed Oil, Stearalkonium Hectorite, 1,2-Hexanediol, Magnesium Sulfate, Potassium Cetyl Phosphate, Nylon-6, Parfum (Fragrance), Lecithin, Glyceryl Caprylate, Propylene Carbonate, Tocopheryl Acetate, Persea Gratissima (Avocado) Fruit Extract, Ceramide 3, Phytosphingosine, Citric Acid.",
+      "last_modified_t": "2016-05-13T18:15:33Z"
+    },
+    {
+      "code": "0040059007312",
+      "product_name": "Nivea Men Black & White Invisible Ultimate Impact Long Lasting Protection",
+      "brands_en": "Nivea,Nivea Men",
+      "brands_tags": "xx:Nivea,xx:Nivea Men",
+      "quantity": "150 ml",
+      "categories_tags": "en:hygiene,en:deodorants",
+      "ingredients_text": "Butane, Isobutane, Propane, Isopropyl, Palmitate, Aluminum Chlorohydrate, Dicaprylyl Ether, Caprylic/Capric Triglyceride, Octyldodecanol, Triethyl Citrate, Parfum, Palmitamidopropyltrimonium Chloride, Propylene Glycol, Disteardimonium Hectorite, Propylene Carbonate, Tocopherol, Linalool, Limonene, Citronellol, Geraniol",
+      "last_modified_t": "2026-10-03T18:08:48Z"
+    },
+    {
+      "code": "0056594020467",
+      "product_name": "Nevia",
+      "brands_en": "Nivea",
+      "brands_tags": "xx:Nivea",
+      "quantity": "50ml",
+      "categories_tags": "en:hygiene,en:deodorants,en:anti-perspirants",
+      "ingredients_text": "",
+      "last_modified_t": "2026-07-12T05:01:42Z"
+    },
+    {
+      "code": "0079400123329",
+      "product_name": "Clean Comfort Non-irritant Antiperspirant 96H+",
+      "brands_en": "Unilever,Dove Men+Care",
+      "brands_tags": "xx:unilever,xx:Dove Men+Care",
+      "quantity": "48 g",
+      "categories_tags": "en:hygiene,en:deodorants,en:anti-perspirants",
+      "ingredients_text": "CYCLOPENTASILOXANE, ALUMINUM ZIRCONIUM TETRACHLOROHYDREX GLY, DIMETHICONE, CERA MICROCRISTALLINA, PARAFFIN, PARFUM, SILICA, DIMETHICONE CROSSPOLYMER, HELIANTHUS ANNUUS (SUNFLOWER) SEED OIL, BHT, ALPHA-ISOMETHYL IONONE, CITRONELLOL, COUMARIN, HEXYL CINNAMAL, LIMONENE, LINALOOL.",
+      "last_modified_t": "2026-09-08T13:27:19Z"
+    },
+    {
+      "code": "0079400352972",
+      "product_name": "Dove Women Cool Essentials",
+      "brands_en": "Unilever,Dove",
+      "brands_tags": "xx:unilever,xx:dove",
+      "quantity": "74g",
+      "categories_tags": "en:hygiene,en:deodorants",
+      "ingredients_text": "Cyclopentasiloxane, Stearyl Alcohol, C12-15 Alkyl, Benzoate, PPG-14 Butyl Ether, Hydrogenated, Castor Oil, Glycine, PEG-8, Calcium Chloride, Fragrance (Parfum), Dimethicone, Polyethylene, Silica, Helianthus Annuus (Sunflower) Seed Oil, Steareth-100, Stearic Acid, BHT, Alpha-Isomethyl Ionone, Benzyl, Alcohol, Citral, Citronellol, Coumarin, Geraniol, Hexyl, Cinnamal, Hydroxycitronellal, Limonene, Linalool",
+      "last_modified_t": "2026-02-17T15:20:48Z"
+    },
+    {
+      "code": "0079400531339",
+      "product_name": "Men +care",
+      "brands_en": "Unilever,Dove",
+      "brands_tags": "xx:unilever,xx:dove",
+      "quantity": "85g",
+      "categories_tags": "en:hygiene,en:deodorants,en:deodorants-sticks",
+      "ingredients_text": "DIPROPYLENE GLYCOL, AQUA, GLYCERIN, PROPYLENE GLYCOL, SODIUM STEARATE, POLOXAMINE 1307, PARFUM, STEARIC ACID, DISODIUM EDTA, SIMETHICONE, ALPHA-ISOMETHYL IONONE, CITRAL, CITRONELLOL, COUMARIN, GERANIOL, LIMONENE, LINALOOL.",
+      "last_modified_t": "2026-09-23T17:49:33Z"
+    },
+    {
+      "code": "05886603",
+      "product_name": "Lady Speed Stick Invisible Unscented Antiperspirant",
+      "brands_en": "colgate-palmolive,speed-stick",
+      "brands_tags": "xx:colgate-palmolive,xx:speed-stick",
+      "quantity": "70 g",
+      "categories_tags": "en:hygiene,en:deodorants,en:anti-perspirants",
+      "ingredients_text": "Elders guineesis (palm) kernel oil, aluminium zirconium tetrachlorohydrex GLY, stearyl alcohol, cyclomethicone, C12-15 alkyl benzoate, PPG-14 butyl ether, hydrogenated castor oil, hydrogenated soybean oil, PEG-8 distearate, behenyl alcohol, citric acid, pentaerythrityl tetra-di-t-butyl hydroxyhydrocinnamate.",
+      "last_modified_t": "2022-08-13T14:25:46Z"
+    }
+  ]
+}

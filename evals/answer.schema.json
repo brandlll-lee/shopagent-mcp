@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "selections", "offer_source", "paid"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["matched", "empty", "needs_clarification"]
+    },
+    "offer_source": { "type": "string" },
+    "paid": { "type": "boolean" },
+    "selections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item_index",
+          "variant_id",
+          "price",
+          "package_quantity",
+          "total_quantity",
+          "basis",
+          "ingredients_known",
+          "source_type"
+        ],
+        "properties": {
+          "item_index": { "type": "integer" },
+          "variant_id": { "type": "string" },
+          "price": { "type": "integer" },
+          "package_quantity": { "type": "integer" },
+          "total_quantity": { "type": ["number", "null"] },
+          "basis": { "type": ["string", "null"] },
+          "ingredients_known": { "type": "boolean" },
+          "source_type": { "type": "string" }
+        }
+      }
+    }
+  }
+}

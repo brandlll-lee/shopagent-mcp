@@ -3,10 +3,17 @@ import {
   Client,
   StreamableHTTPClientTransport,
 } from "@modelcontextprotocol/client";
-import { afterEach, expect, it } from "vitest";
+import {
+  afterEach,
+  expect,
+  it,
+  afterEach as restoreAfterEach,
+  vi,
+} from "vitest";
 import { version } from "../package.json";
 
 const clients: Client[] = [];
+restoreAfterEach(() => vi.restoreAllMocks());
 
 afterEach(async () => {
   await Promise.all(clients.splice(0).map((client) => client.close()));
@@ -24,7 +31,9 @@ async function connect() {
   return client;
 }
 
-it("connects an official client and exposes the empty tool set (AC-003, AC-004)", async () => {
+const toolNames = ["search_products", "search_products_batch", "get_product"];
+
+it("connects an official client and exposes three catalogue tools (AC-010)", async () => {
   const client = await connect();
   expect(client.getServerVersion()).toMatchObject({
     name: "shopagent-mcp",
@@ -32,7 +41,9 @@ it("connects an official client and exposes the empty tool set (AC-003, AC-004)"
   });
   expect(client.getServerCapabilities()).toMatchObject({ tools: {} });
   expect(await client.ping()).toEqual({});
-  expect(await client.listTools()).toMatchObject({ tools: [] });
+  expect((await client.listTools()).tools.map((tool) => tool.name)).toEqual(
+    toolNames,
+  );
 });
 
 it("keeps two clients independent across concurrent calls (AC-006)", async () => {
@@ -41,7 +52,8 @@ it("keeps two clients independent across concurrent calls (AC-006)", async () =>
     pair.flatMap((client) => [client.listTools(), client.listTools()]),
   );
   expect(lists).toHaveLength(4);
-  for (const result of lists) expect(result).toMatchObject({ tools: [] });
+  for (const result of lists)
+    expect(result.tools.map((tool) => tool.name)).toEqual(toolNames);
   await pair[0].close();
   expect(await pair[1].ping()).toEqual({});
 });
@@ -51,7 +63,84 @@ it("rejects an unknown tool and remains usable (AC-005)", async () => {
   await expect(
     client.callTool({ name: "missing", arguments: {} }),
   ).rejects.toMatchObject({ code: -32602 });
-  expect(await client.listTools()).toMatchObject({ tools: [] });
+  expect((await client.listTools()).tools.map((tool) => tool.name)).toEqual(
+    toolNames,
+  );
+});
+
+it("returns the same source facts through MCP and REST (AC-012)", async () => {
+  const client = await connect();
+  const mcp = await client.callTool({
+    name: "search_products",
+    arguments: { q: "shampoo", in_stock: true },
+  });
+  const response = await exports.default.fetch(
+    "http://localhost/agent/v1/products?q=shampoo&in_stock=true",
+    { headers: { Host: "localhost" } },
+  );
+  expect(response.status).toBe(200);
+  expect(mcp.structuredContent).toEqual(await response.json());
+  expect(mcp.isError).not.toBe(true);
+  const detail = await client.callTool({
+    name: "get_product",
+    arguments: { product: "OBF-0603084459384" },
+  });
+  expect(detail.structuredContent).toMatchObject({
+    ok: true,
+    matched_variant_id: "v-0603084459384",
+  });
+  const batch = await client.callTool({
+    name: "search_products_batch",
+    arguments: { queries: [{ category: "soap" }, { q: "shampoo" }] },
+  });
+  expect(batch.structuredContent).toMatchObject({
+    ok: true,
+    results: [{ index: 0 }, { index: 1 }],
+  });
+});
+
+it("publishes read-only contracts and reports domain failure as isError (AC-010, AC-011, AC-014)", async () => {
+  const log = vi.spyOn(console, "info").mockImplementation(() => {});
+  const client = await connect();
+  for (const tool of (await client.listTools()).tools) {
+    expect(tool.annotations).toMatchObject({
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    });
+    expect(tool.inputSchema).toMatchObject({
+      type: "object",
+      additionalProperties: false,
+    });
+    expect(tool.outputSchema).toBeDefined();
+  }
+  const result = await client.callTool({
+    name: "get_product",
+    arguments: { product: "missing" },
+  });
+  expect(result.isError).toBe(true);
+  expect(result.structuredContent).toMatchObject({
+    ok: false,
+    error: { code: "PRODUCT_NOT_FOUND" },
+  });
+  const records = log.mock.calls.map(([line]) => JSON.parse(line));
+  const operation = records.find((r) => r.event === "operation");
+  expect(operation).toMatchObject({
+    outcome: "error",
+    error_code: "PRODUCT_NOT_FOUND",
+  });
+  expect(
+    records.find(
+      (r) => r.event === "http" && r.request_id === operation.request_id,
+    ),
+  ).toMatchObject({ status: 200 });
+  expect(
+    await client.callTool({
+      name: "search_products",
+      arguments: { max_price: "ten" },
+    }),
+  ).toMatchObject({ isError: true });
 });
 
 async function post(body: string, headers: Record<string, string> = {}) {

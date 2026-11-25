@@ -1,0 +1,217 @@
+{
+  "source": "simulated",
+  "currency": "SGD",
+  "money_unit": "cents",
+  "offers": [
+    {
+      "code": "0037000537076",
+      "price": 590,
+      "stock": 0,
+      "delivery_min_days": 1,
+      "delivery_max_days": 2
+    },
+    {
+      "code": "0603084459384",
+      "price": 790,
+      "stock": 6,
+      "delivery_min_days": 2,
+      "delivery_max_days": 4
+    },
+    {
+      "code": "0603084459490",
+      "price": 990,
+      "stock": 7,
+      "delivery_min_days": 3,
+      "delivery_max_days": 4
+    },
+    {
+      "code": "0603084560691",
+      "price": 1190,
+      "stock": 8,
+      "delivery_min_days": 1,
+      "delivery_max_days": 3
+    },
+    {
+      "code": "12719594",
+      "price": 1390,
+      "stock": 9,
+      "delivery_min_days": 2,
+      "delivery_max_days": 3
+    },
+    {
+      "code": "15282709",
+      "price": 1590,
+      "stock": 10,
+      "delivery_min_days": 3,
+      "delivery_max_days": 5
+    },
+    {
+      "code": "0011111018808",
+      "price": 640,
+      "stock": 11,
+      "delivery_min_days": 1,
+      "delivery_max_days": 2
+    },
+    {
+      "code": "0058000311756",
+      "price": 840,
+      "stock": 0,
+      "delivery_min_days": 2,
+      "delivery_max_days": 4
+    },
+    {
+      "code": "20060909",
+      "price": 1040,
+      "stock": 13,
+      "delivery_min_days": 3,
+      "delivery_max_days": 4
+    },
+    {
+      "code": "20060923",
+      "price": 1240,
+      "stock": 5,
+      "delivery_min_days": 1,
+      "delivery_max_days": 3
+    },
+    {
+      "code": "20350390",
+      "price": 1440,
+      "stock": 6,
+      "delivery_min_days": 2,
+      "delivery_max_days": 3
+    },
+    {
+      "code": "20350406",
+      "price": 1640,
+      "stock": 7,
+      "delivery_min_days": 3,
+      "delivery_max_days": 5
+    },
+    {
+      "code": "0000500038004",
+      "price": 690,
+      "stock": 8,
+      "delivery_min_days": 1,
+      "delivery_max_days": 2
+    },
+    {
+      "code": "00014426",
+      "price": 890,
+      "stock": 9,
+      "delivery_min_days": 2,
+      "delivery_max_days": 4
+    },
+    {
+      "code": "00014593",
+      "price": 1090,
+      "stock": 0,
+      "delivery_min_days": 3,
+      "delivery_max_days": 4
+    },
+    {
+      "code": "00015063",
+      "price": 1290,
+      "stock": 11,
+      "delivery_min_days": 1,
+      "delivery_max_days": 3
+    },
+    {
+      "code": "0035000525031",
+      "price": 1490,
+      "stock": 12,
+      "delivery_min_days": 2,
+      "delivery_max_days": 3
+    },
+    {
+      "code": "0038341105955",
+      "price": 1690,
+      "stock": 13,
+      "delivery_min_days": 3,
+      "delivery_max_days": 5
+    },
+    {
+      "code": "20277246",
+      "price": 740,
+      "stock": 5,
+      "delivery_min_days": 1,
+      "delivery_max_days": 2
+    },
+    {
+      "code": "20283131",
+      "price": 940,
+      "stock": 6,
+      "delivery_min_days": 2,
+      "delivery_max_days": 4
+    },
+    {
+      "code": "20434182",
+      "price": 1140,
+      "stock": 7,
+      "delivery_min_days": 3,
+      "delivery_max_days": 4
+    },
+    {
+      "code": "20796709",
+      "price": 1340,
+      "stock": 0,
+      "delivery_min_days": 1,
+      "delivery_max_days": 3
+    },
+    {
+      "code": "3504108012936",
+      "price": 1540,
+      "stock": 9,
+      "delivery_min_days": 2,
+      "delivery_max_days": 3
+    },
+    {
+      "code": "3504108012950",
+      "price": 1740,
+      "stock": 10,
+      "delivery_min_days": 3,
+      "delivery_max_days": 5
+    },
+    {
+      "code": "0040059007312",
+      "price": 790,
+      "stock": 11,
+      "delivery_min_days": 1,
+      "delivery_max_days": 2
+    },
+    {
+      "code": "0056594020467",
+      "price": 990,
+      "stock": 12,
+      "delivery_min_days": 2,
+      "delivery_max_days": 4
+    },
+    {
+      "code": "0079400123329",
+      "price": 1190,
+      "stock": 13,
+      "delivery_min_days": 3,
+      "delivery_max_days": 4
+    },
+    {
+      "code": "0079400352972",
+      "price": 1390,
+      "stock": 5,
+      "delivery_min_days": 1,
+      "delivery_max_days": 3
+    },
+    {
+      "code": "0079400531339",
+      "price": 1590,
+      "stock": 0,
+      "delivery_min_days": 2,
+      "delivery_max_days": 3
+    },
+    {
+      "code": "05886603",
+      "price": 1790,
+      "stock": 7,
+      "delivery_min_days": null,
+      "delivery_max_days": null
+    }
+  ]
+}

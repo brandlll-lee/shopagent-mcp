@@ -2,85 +2,92 @@
 
 [English](./README.md)
 
-为 AI 购物提供能力的 MCP Server。Codex 等外部客户端提供 Agent 运行时。本项目提供服务端。
+本地商品搜索 MCP Server。Codex 等外部客户端提供 Agent 运行时。本项目提供商品工具、对应 REST 接口、本地 D1 数据库和调用追踪。
 
-## 当前状态
+## 商品数据
 
-Spec 01 提供本地 Cloudflare Worker 和 MCP HTTP 端点。支持初始化、`ping` 和 `tools/list`。工具列表为空。购物工具由后续 Spec 交付。
+目录包含来自 Open Beauty Facts 的 30 条真实包装记录。目前为 30 个商品、30 个规格，涵盖洗发水、香皂、牙膏、面霜和除味产品。保留来源名称、品牌、容量、成分和条码。**价格、库存和配送时间均为模拟数据。** 商品链接用于查阅来源，不是付款链接。
 
-MCP Inspector 和 Codex 已实际连接本地服务。GitHub Actions 已在 `main` 上通过，包括冻结安装、13 项测试、类型检查和 Worker 打包。结果见 [CI 运行](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45610085379)与[验收记录](./specs/01-bootstrap-mcp-server/status.md)。
-
-## 环境要求
-
-- Node.js **22.23.4**。版本记录在 `.node-version`。
-- pnpm **10.20.0**。版本记录在 `package.json`。
-
-本地服务开发和自动化检查不需要 Cloudflare 账号或 API 凭证。Codex 验证使用已有客户端账号，可能消耗模型用量。
+包含 [Open Beauty Facts](https://world.openbeautyfacts.org/) 数据，按 [Open Database License](https://opendatacommons.org/licenses/odbl/1.0/) 提供。详见[数据来源与许可](./data/README.md)。数据规范化和服务端搜索不使用 LLM。
 
 ## 快速开始
 
-在项目目录执行：
+需要 Node.js **22.23.4**、pnpm **10.20.0**。评测检查和可选的数据导入需要 Python **3.11+**。本地开发和确定性检查不需要 Cloudflare 账号或 API 凭证。
 
 ```sh
 pnpm install --frozen-lockfile
+pnpm db:setup
 pnpm dev
 ```
 
-端点为 **http://127.0.0.1:8787/mcp**。按 `x` 或 `Ctrl+C` 停止 Wrangler。再次执行 `pnpm dev` 即可重启。
+MCP 地址为 **http://127.0.0.1:8787/mcp**。服务监听本机回环地址。本地 D1 数据保存在 `.wrangler/`，正常重启会保留。`db:setup` 建表并导入固定目录，重复执行不会新增重复记录。
 
-请使用 MCP 客户端连接。用普通网页打开端点不会执行 MCP 初始化。
+## 工具和接口
+
+| MCP 工具                | REST 接口                         | 功能                                 |
+| ----------------------- | --------------------------------- | ------------------------------------ |
+| `search_products`       | `GET /agent/v1/products`          | 过滤、排序和分页查询规格。           |
+| `search_products_batch` | `POST /agent/v1/products/batch`   | 一次搜索 1–10 个购物清单项目。       |
+| `get_product`           | `GET /agent/v1/products/:product` | 查询详情、规格、来源成分和溯源资料。 |
+
+MCP 和 REST 共用业务函数。价格使用整数新币分，表示一个销售包装的价格。单位价格按每 100 ml、100 g 或适合比较的件数计算。缺失信息保持未知。工具不会预留库存、创建订单或收款。
+
+```json
+{
+  "q": "shampoo",
+  "in_stock": true,
+  "max_price": 1600,
+  "max_delivery_days": 4,
+  "sort": "unit_price",
+  "unit_basis": "ml"
+}
+```
+
+关键词使用 FTS5、单词前缀和明确的别名规则。全词未匹配时可回退到部分词匹配，并在结果中说明。价格、库存等硬条件不会放宽。支持相关性、包装价格和可比较的单位价格排序。目录版本不变时，分页顺序保持稳定。详见[英文工具说明](./docs/tools.md)。
 
 ## 连接客户端
 
-在第二个终端执行：
+在另一个终端执行：
 
 ```sh
 pnpm inspect --cli http://127.0.0.1:8787/mcp --method tools/list --quiet
 ```
 
-预期结果：
+结果应列出上述三个工具。[客户端说明](./docs/clients.md)包含 Inspector 调用方法和隔离 Codex 验证方法。隔离验证不会修改日常 MCP 配置。
 
-```json
-{ "tools": [] }
+## 验证
+
+```sh
+pnpm check
+pnpm build
 ```
 
-Inspector 网页界面和隔离 Codex 验证方法见[客户端说明](./docs/clients.md)。
+`check` 执行格式、静态检查、类型检查、真实本地 D1 与 HTTP 测试，以及评测评分器测试。`build` 使用 Wrangler dry-run 打包。推送 `main` 后，CI 执行冻结安装、检查和构建。
 
-## 开发检查
-
-| 命令                                              | 用途                                |
-| ------------------------------------------------- | ----------------------------------- |
-| `pnpm install --frozen-lockfile`                  | 按锁文件安装依赖。                  |
-| `pnpm dev`                                        | 启动本地 Worker。                   |
-| `pnpm format:check`                               | 检查文件格式。                      |
-| `pnpm lint`                                       | 执行静态检查。                      |
-| `pnpm types`                                      | 生成 Worker 运行时和绑定类型。      |
-| `pnpm typecheck`                                  | 生成 Worker 类型并检查 TypeScript。 |
-| `pnpm test`                                       | 单次运行 Worker HTTP 测试。         |
-| `pnpm check`                                      | 执行格式、静态、类型和测试检查。    |
-| `pnpm build`                                      | 使用 Wrangler dry-run 打包 Worker。 |
-| `pnpm inspect --web --config docs/inspector.json` | 打开 Inspector 网页界面。           |
-
-CI 在 `main` 分支 push 时执行冻结安装、`pnpm check` 与 `pnpm build`。
+Agent 评测包含 12 个固定自然语言任务，每个任务运行 3 次。隔离 Codex 进程连接真实本地 MCP，自动核对规格 ID、价格、包装数量、过滤条件、未知资料和恶意商品文字处理。保存实际调用证据。详见[评测说明](./evals/README.md)和 [Spec 02 状态](./specs/02-product-catalog/status.md)。
 
 ## 项目结构
 
 ```text
-src/index.ts                    Worker 路由、HTTP 校验与请求日志
-src/mcp/server.ts               MCP Server 工厂
-src/index.test.ts               路由、来源和日志测试
-tests/mcp.integration.test.ts   官方客户端与协议测试
-docs/                          客户端说明
-specs/                         需求、状态和证据
-.github/workflows/ci.yml        CI 检查
+src/catalog/    契约、规范化、D1 业务函数、REST 和调用日志
+src/mcp/        三个 MCP 工具
+src/index.ts    HTTP 路由、来源检查和请求日志
+data/           真实数据子集、人工核对映射和模拟销售条件
+migrations/     D1 SQL 迁移脚本
+scripts/        数据导入、种子生成和隔离评测
+tests/          D1、REST、MCP HTTP 和协议测试
+evals/          固定任务、测试商品、输出格式和评分器
+docs/           工具和客户端说明
+specs/          英文需求、设计、状态和证据
+.github/        主分支 CI
 ```
 
-## 本地 HTTP 边界
+## 本地服务边界
 
-Worker 监听 `127.0.0.1`。SDK 校验允许主机名 `localhost`、`127.0.0.1` 和 `[::1]`。带 Origin 的请求必须使用允许的主机名。命令行客户端可不带 Origin。这些检查不提供用户身份认证。
+Host 和 Origin 检查允许 `localhost`、`127.0.0.1` 和 `[::1]`。命令行客户端可以省略 Origin。这些检查不是用户身份认证。本版交付本地服务，公网部署属于后续 Spec。
 
-SDK 处理器使用服务器工厂。本应用不存储 MCP 会话状态。应用日志包含请求 ID、方法、路径、状态和耗时。请求正文、查询字符串和凭证头不会进入应用日志。HTTP 200 仍可能包含 JSON-RPC 错误。
+HTTP 请求与业务调用通过 ID 关联。应用日志记录耗时、结果和数据版本，不记录原始查询、正文、凭证或完整工具输出。MCP 的 HTTP 200 仍可能包含工具失败。本应用不存储 MCP 会话状态。
 
-## 交付流程
+## 交付方式
 
-重大变更先创建编号英文 [Spec](./specs/README.md)。已批准的变更直接提交到 `main`。测试验证确定性行为。首个业务工具 Spec 开始执行 Agent 任务评测。当前基础服务不提供购物任务评分。
+重大变更先写编号英文 [Spec](./specs/README.md)。已批准的变更使用 Conventional Commits 直接提交 `main`。SDD 确定范围，TDD 验证业务，EDD 验证外部 Agent 使用工具的结果。

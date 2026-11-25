@@ -1,55 +1,45 @@
 # Local MCP clients
 
-Start the Worker with `pnpm dev`. Keep that terminal open. The endpoint is `http://127.0.0.1:8787/mcp`.
+Run `pnpm db:setup`, then `pnpm dev`. Keep the Worker running. Endpoint: `http://127.0.0.1:8787/mcp`.
 
 ## MCP Inspector
 
 Validated version: **2.16.0**.
 
-For a CLI check:
-
 ```sh
 pnpm inspect --cli http://127.0.0.1:8787/mcp --method tools/list --quiet
+pnpm inspect --cli http://127.0.0.1:8787/mcp --method tools/call --tool-name search_products --tool-arg q=shampoo --quiet
+pnpm inspect --cli http://127.0.0.1:8787/mcp --method tools/call --tool-name get_product --tool-arg product=OBF-0603084459384 --quiet
 ```
 
-The result is `{"tools":[]}`.
+Discovery returns `search_products`, `search_products_batch`, and `get_product`. Results include structured facts and equivalent text content. Prices, stock, and delivery are simulated.
 
-For the web UI:
+For the UI:
 
 ```sh
 pnpm inspect --web --config docs/inspector.json
 ```
 
-Open the local URL printed by Inspector. Keep its access token private. Enable the `shopagent` connection. The UI must show a connected server and an empty tool list. Stop Inspector with `Ctrl+C`.
-
-The checked UI negotiated MCP `2025-11-25`. See the [screenshot](../specs/01-bootstrap-mcp-server/evidence/inspector-tools.png).
+Open the local URL printed by Inspector. Keep its access token private. Connect `shopagent` and inspect or call the three tools. Stop Inspector with `Ctrl+C`.
 
 ## Codex
 
-Validated version: **codex-cli 0.172.0**.
+Validated version: **codex-cli 0.172.0**. Use per-process settings. Do not run `codex mcp add` for verification.
 
-Use a separate process with a per-run server configuration. Do not run `codex mcp add` for this check.
-
-In PowerShell, with an existing standard Codex login:
+With a standard existing Codex login, in PowerShell:
 
 ```powershell
 codex exec --ignore-user-config --ephemeral --sandbox read-only --json `
   -c 'mcp_servers={shopagent={url="http://127.0.0.1:8787/mcp"}}' `
-  'Report whether any shopping tools are available. Do not use shell, files, browser, or delegation.'
+  'Use shopagent to find an in-stock shampoo below SGD 10. Do not use shell, files, browser, or delegation. State that sales conditions are simulated.'
 ```
 
-`--ignore-user-config` omits user settings. A custom model provider must be passed through per-run settings. The validation on this machine used the existing provider through process-only settings and an environment credential. It did not save provider credentials in the project.
+`--ignore-user-config` omits normal settings. A custom model provider needs explicit per-process settings. The [evaluation runner](../scripts/run-evals.py) handles the existing provider without saving credentials. It records genuine requests and results through a temporary loopback forwarder. See [evaluation instructions](../evals/README.md).
 
-Compare the SHA-256 of the active `config.toml` before and after the check. Its location is `$CODEX_HOME/config.toml` when `CODEX_HOME` is set. Otherwise it is `$HOME/.codex/config.toml`. Leave that file unchanged. Keep raw client logs in the ignored `.local/` directory.
+Compare SHA-256 of the active `config.toml` before and after verification. Its directory is `CODEX_HOME` when set, otherwise the user's `.codex` directory. Leave this file unchanged. Raw client logs belong under ignored `.local/`. A model's final sentence alone is not connection evidence.
 
-The recorded run used a temporary loopback forwarder on port `8788`. It forwarded requests to the real Worker on `8787`. It recorded only protocol fields. The transcript proves `initialize`, `notifications/initialized`, and `tools/list`. The server returned `shopagent-mcp` version `0.1.0` and `tools: []`. The client negotiated MCP `2025-06-18`.
+## Protocol and local boundary
 
-See the [sanitized transcript](../specs/01-bootstrap-mcp-server/evidence/codex-connection.json). A model's final sentence alone is not connection evidence. An empty tool list gives Codex no shopping tool to invoke.
+Official server/client SDK: **2.4.0**. Tests cover official Client connections, independent concurrent clients, stateless older-era initialization, malformed JSON, unknown methods, unknown tools, real tool calls, and REST/MCP consistency. Application code stores no MCP session state.
 
-## Protocol and lifecycle
-
-The official server and client SDK versions are **2.4.0**. The current client discovery flow and a `2025-11-25` initialization request are covered by automated tests. The SDK handler supplies the compatible transport path for older clients. The application stores no MCP session state. The tested `2025-11-25` response has no `Mcp-Session-Id` header.
-
-Allowed local hostnames are `localhost`, `127.0.0.1`, and `[::1]`. SDK guards reject other Host and Origin hostnames. Clients can omit Origin. The development listener binds to `127.0.0.1`.
-
-Only Inspector and Codex have been checked manually. Automated tests use the official Client SDK through the Worker HTTP entry point.
+Allowed hostnames are `localhost`, `127.0.0.1`, and `[::1]`. SDK guards reject other Host and Origin hostnames. CLI clients can omit Origin. The development listener binds to loopback. These checks are not user authentication. Only Inspector and Codex have been manually checked.
