@@ -49,3 +49,7 @@ The output schema makes the fixed demo notice explicit. It does not force a corr
 | AC-018         | Bilingual READMEs and English documents delivered; hosted CI recorded in status.md.             |
 
 Source product facts reproduced in evidence retain the data licence described in [data/README.md](../../../data/README.md). Merchant prices, stock, and delivery are simulated. The server remains local. Checkout and public deployment are outside this specification.
+
+## Hosted CI
+
+PASS: [GitHub Actions run 45629616563](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45629616563), main revision d00a88e7f0a00b4bf617d7d06a4272c0c52f1e25. Frozen dependency installation, complete source/protocol/scorer checks, and Worker build succeeded. The machine-readable job record is [hosted-ci.json](./hosted-ci.json).

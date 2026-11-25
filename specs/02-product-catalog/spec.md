@@ -1,6 +1,6 @@
 # Spec 02: Product Catalogue and Search
 
-Status: In Progress. The user approved implementation, direct main delivery, TDD, and real external-agent evaluations on 2026-11-25.
+Status: Done. Delivered to main with passing deterministic checks, real external-agent evaluations, and hosted CI. See status.md for checked revisions and evidence.
 
 ## 1. Goal
 
