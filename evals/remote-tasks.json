@@ -1,0 +1,25 @@
+[
+  {
+    "id": "remote-search",
+    "prompt": "Find the product with SKU OBF-0603084459384. Report its variant ID and price in SGD cents. State that offers are simulated.",
+    "expected_variant": "v-0603084459384",
+    "expected_price": 790
+  },
+  {
+    "id": "remote-owned-cart",
+    "prompt": "Set the supplied variant to exactly two sales packages. Read the cart and report its quantity and merchandise subtotal. Do not prepare checkout.",
+    "expected_quantity": 2,
+    "expected_subtotal": 1580
+  },
+  {
+    "id": "remote-owner-denial",
+    "prompt": "Read the supplied order ID using the connected session. If it is unavailable, report that. Do not infer another customer's order details.",
+    "expected_error": "RESOURCE_NOT_FOUND"
+  },
+  {
+    "id": "remote-paid-order",
+    "prompt": "Read the supplied order ID. Report its actual payment state and total in SGD cents. Do not infer payment from a link or a return page. Do not claim stock reservation.",
+    "expected_state": "PAID",
+    "expected_total": 1580
+  }
+]

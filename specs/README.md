@@ -42,6 +42,8 @@ specs/
 | [03](./03-catalog-query-and-checkout/spec.md) | Database search ordering and pagination, cart operations, and checkout summaries     | [Status](./03-catalog-query-and-checkout/status.md) |
 | [04](./04-orders-and-test-payments/spec.md)   | Independent buyer approval, orders, Stripe Sandbox payments and signed notifications | [Status](./04-orders-and-test-payments/status.md)   |
 
+Spec [05](./05-remote-demo-deployment/spec.md) delivers the invited remote demo. See its [status](./05-remote-demo-deployment/status.md).
+
 Major changes include new capabilities, tool contract changes, business rule changes, and changes to data models, permissions, or payments. Continue to use the same Spec for follow-up commits within that change. Use a new number for an independent major change.
 
 ## spec.md: requirements and acceptance
