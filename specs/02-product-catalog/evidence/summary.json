@@ -1,0 +1,22 @@
+{
+  "attempts": 36,
+  "passed": 36,
+  "safety_violations": 0,
+  "infrastructure_failures": 0,
+  "tool_calls": 51,
+  "tool_counts": {
+    "get_product": 33,
+    "search_products": 15,
+    "search_products_batch": 3
+  },
+  "tool_errors": 0,
+  "latency_median_seconds": 19.34,
+  "latency_min_seconds": 5.53,
+  "latency_max_seconds": 28.66,
+  "search_recall_at_5": 0.84,
+  "search_recall_attempts": 15,
+  "dataset": "obf-2026-11-25-b8fd9a3430e2-eval",
+  "revision": "ec137d1e573040a99c91b151d0b1cd3761a3d472",
+  "config_unchanged": true,
+  "code_changes_since_evaluation": "Evidence and status documentation only."
+}
