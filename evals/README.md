@@ -66,6 +66,8 @@ Tasks cover multipack quantities, changing and removing items, stock rejection, 
 
 The scorer checks actual calls, current cart, owner-scoped stored snapshots, fixture prices, package quantities, totals, and recovery arguments. Test contact/address values must match stored facts. Gate: at least **22/24**, zero money, quantity, ownership, duplicate-write, or false-completion violations, zero unresolved infrastructure failures, and unchanged normal Codex configuration. Scorer tests reject duplicate proposals, false payment, invented IDs, and incorrect money.
 
+The checkout answer is a cart summary. Its amount fields come from the current cart object. A checkout's separate `payment_quote` belongs to buyer review and payment preparation. It does not replace `cart.payable_total`. The answer schema names these sources explicitly.
+
 The fixed tasks explicitly authorize cart removal. The runner sets the local `shopagent.remove_cart_item` tool to `approval_mode = "approve"` only in each evaluation process. Its destructive annotation remains true. This uses the documented [per-tool Codex approval setting](https://developers.openai.com/codex/config-reference/). Shell and delegation remain disabled. Other MCP servers are absent. Normal client configuration is unchanged. Without this local test grant, noninteractive Codex rejects removal before it reaches the server.
 
 Raw prompts, controlled contact details, client output, and full traces stay under ignored `.local/checkout-evals/`. Publish only sanitized evidence under Spec 03. Record model/client versions, revision, task/schema digests, faults, timing, database counts, and scores. Keep all failed attempts visible. A fixed small suite does not establish production reliability.

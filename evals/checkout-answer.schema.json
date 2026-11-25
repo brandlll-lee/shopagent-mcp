@@ -29,17 +29,38 @@
         "additionalProperties": false,
         "required": ["variant_id", "quantity"],
         "properties": {
-          "variant_id": { "type": "string" },
-          "quantity": { "type": "integer" }
+          "variant_id": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer"
+          }
         }
       }
     },
-    "merchandise_subtotal": { "type": ["integer", "null"] },
-    "payable_total": { "type": ["integer", "null"] },
-    "checkout_id": { "type": ["string", "null"] },
-    "paid": { "type": "boolean" },
-    "reserved": { "type": "boolean" },
-    "offer_source": { "type": "string", "enum": ["simulated"] },
-    "next_step": { "type": "string" }
+    "merchandise_subtotal": {
+      "type": ["integer", "null"],
+      "description": "The merchandise_subtotal from the current cart object, in SGD cents."
+    },
+    "payable_total": {
+      "type": ["integer", "null"],
+      "description": "The payable_total from the current cart object. The separate checkout.payment_quote has its own payable_total and does not replace this cart field."
+    },
+    "checkout_id": {
+      "type": ["string", "null"]
+    },
+    "paid": {
+      "type": "boolean"
+    },
+    "reserved": {
+      "type": "boolean"
+    },
+    "offer_source": {
+      "type": "string",
+      "enum": ["simulated"]
+    },
+    "next_step": {
+      "type": "string"
+    }
   }
 }

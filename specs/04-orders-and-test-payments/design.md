@@ -1,5 +1,9 @@
 # Spec 04 Design
 
+## Evaluation compatibility
+
+The checkout evaluation answer is a cart summary. Its `merchandise_subtotal` and `payable_total` refer to the current cart fields. The separate `checkout.payment_quote.payable_total` belongs to buyer review and payment preparation. Output-schema descriptions must name these sources. Keep the original task prompts and scorer rules. Retain the ambiguous-schema baseline and its hashes before a clarified-schema rerun.
+
 ## Boundaries and sequence
 
 A: quote and independent buyer approval. B: durable orders and Stripe adapter. C: signed events, adapters, documentation and agent acceptance. Each slice starts with a failing behavior test. Preserve the existing cart totals and old snapshots. New checkout snapshots add optional payment_quote and review_path fields.
