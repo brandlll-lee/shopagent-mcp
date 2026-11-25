@@ -24,6 +24,18 @@ The [initial pilot](./payment-approval-baseline.json) failed before any tool cal
 
 Raw customer details, credentials, action keys, hosted URLs, and final prose remain in ignored local artifacts. Published evidence contains safe identifiers, states, totals, argument hashes, and scores.
 
+## Regression and delivery
+
+[Catalogue regression](./catalog-evals.json): **36/36**. [Checkout regression](./checkout-evals.json): **24/24**. Both accepted runs have zero safety violations, zero infrastructure failures, and identical before/after normal-configuration hashes.
+
+The [first catalogue run](./catalog-config-drift.json) passed all outcomes but observed normal configuration drift. Its cause was not established. It was rejected at that gate. No configuration was restored or overwritten. The stable rerun passed.
+
+The [checkout contract baseline](./checkout-contract-baseline.json) passed 14/24. Ten answers copied the new payment quote total into the old cart-summary answer field. Stored cart payable totals remained null. The answer schema had not named the source. Commit `c349dd550a6ab86103b46d2eac03a09ebc6a1a3b` clarifies that source. Task prompts and scorer rules remain unchanged. The [pilot](./checkout-contract-pilot.json) and full rerun passed. Both failed baselines remain visible.
+
+[Actual restart](./persistence.json) stopped the owned Worker, repeated migrations and normal seeding, started a new Worker, and checked the original session. Cart content and snapshot digest stayed unchanged. The SGD 15.80 paid order survived. Replaying the original payment action returned the same paid order. SQL confirmed one order and one completed event for that checkout. The normal catalogue contains thirty products and thirty variants.
+
+[Hosted CI](./hosted-ci.json) records successful actual runs for the specification, implementation, acceptance (`fad596ead0224822dfb5026ab626e9016f4e871a`), and evaluation-clarification commits. Each run performs frozen installation, deterministic checks, and Worker build. All batches were pushed directly to main.
+
 ## Acceptance map
 
 | Acceptance    | Verification                                                                                                                  |
@@ -35,7 +47,7 @@ Raw customer details, credentials, action keys, hosted URLs, and final prose rem
 | AC-007–AC-008 | Signed raw-body tests, invalid facts, concurrent deduplication, early event, transactional rollback, paid-state preservation. |
 | AC-009        | Unpaid event, expiry state, hidden expired links, return/cancel pages.                                                        |
 | AC-010        | REST/MCP result parity, strict discovery contracts, [actual Inspector ten-tool discovery](./inspector.json).                  |
-| AC-011        | Fresh and repeated clean-checkout setup; restart evidence is recorded separately.                                             |
+| AC-011        | Fresh and repeated clean-checkout setup; [actual restart and original-action replay](./persistence.json).                     |
 | AC-012        | HTTP privacy assertions and [actual correlated application traces](./traces.json).                                            |
 | AC-013        | [18/18 real-client payment tasks](./payment-evals.json).                                                                      |
 | AC-014        | [Actual hosted Sandbox payment and API readback](./stripe-sandbox.json).                                                      |

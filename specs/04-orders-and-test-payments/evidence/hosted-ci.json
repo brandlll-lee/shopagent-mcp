@@ -1,0 +1,33 @@
+{
+  "runs": [
+    {
+      "conclusion": "success",
+      "databaseId": 45690297511,
+      "headSha": "c349dd550a6ab86103b46d2eac03a09ebc6a1a3b",
+      "status": "completed",
+      "url": "https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45690297511"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 45688690173,
+      "headSha": "fad596ead0224822dfb5026ab626e9016f4e871a",
+      "status": "completed",
+      "url": "https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45688690173"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 45687571351,
+      "headSha": "2fbed17d417719d7a5d00f3a80bd03d505ec02bd",
+      "status": "completed",
+      "url": "https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45687571351"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 45684163456,
+      "headSha": "cba915f687a4bd7da0cc26c1175ddf53e8281433",
+      "status": "completed",
+      "url": "https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45684163456"
+    }
+  ],
+  "all_passed": true
+}

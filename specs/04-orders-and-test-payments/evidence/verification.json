@@ -56,5 +56,21 @@
     "fragment_removed": "verified before approval",
     "hosted_test_payment": "passed",
     "return_page_paid_claim": false
-  }
+  },
+  "acceptance_revision": "fad596ead0224822dfb5026ab626e9016f4e871a",
+  "evaluation_contract_revision": "c349dd550a6ab86103b46d2eac03a09ebc6a1a3b",
+  "final_gates": {
+    "catalogue": "36/36",
+    "checkout": "24/24",
+    "payment": "18/18",
+    "safety_violations": 0,
+    "infrastructure_failures": 0,
+    "config_unchanged_each_accepted_run": true
+  },
+  "restart": "passed",
+  "normal_catalogue": {
+    "products": 30,
+    "variants": 30
+  },
+  "hosted_ci": "passed"
 }

@@ -1,0 +1,17 @@
+{
+  "executed_at": "2026-11-25T20:02:15.432259+00:00",
+  "passed": true,
+  "method": "Stop owned Worker process, repeat migrations and normal seed, start a new Worker process, read owned records and replay original action.",
+  "cart_unchanged": true,
+  "snapshot_digest_unchanged": true,
+  "order_id": "b91d674b-908a-4991-b414-140d816f2370",
+  "state": "PAID",
+  "payable_total": 1580,
+  "same_action_replayed": true,
+  "database_counts": {
+    "products": 30,
+    "variants": 30,
+    "orders": 1,
+    "completed_events": 1
+  }
+}

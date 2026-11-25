@@ -97,11 +97,11 @@ pnpm build
 
 `check` runs format, lint, generated Worker types, TypeScript, real local D1 and HTTP tests, and deterministic evaluation-scorer tests. `build` bundles the Worker with Wrangler dry-run. CI runs frozen installation, checks, and build on pushes to `main`.
 
-Agent evaluation retains twelve catalogue tasks with three attempts each. Eight checkout tasks add twenty-four attempts with final database checks. Run `pnpm eval:prepare`, start the Worker, then run `pnpm eval` and `pnpm eval:checkout`. Run `pnpm db:seed` afterward to restore the normal catalogue. See [Spec 03 status](./specs/03-catalog-query-and-checkout/status.md) for current results. It uses real isolated Codex processes and the local MCP HTTP endpoint. It checks IDs, prices, package quantities, constraints, unknown facts, shopping-list mapping, and untrusted product text. It records calls and scores observable outcomes. See [evaluation instructions](./evals/README.md) and [Spec 02 status](./specs/02-product-catalog/status.md) for actual execution results.
-
-## Project structure
+Agent evaluation retains twelve catalogue tasks with three attempts each. Eight checkout tasks add twenty-four attempts with final database checks. Run `pnpm eval:prepare`, start the Worker, then run `pnpm eval` and `pnpm eval:checkout`. Run `pnpm db:seed` afterward to restore the normal catalogue. See [Spec 03 status](./specs/03-catalog-query-and-checkout/status.md) for the cart and checkout baseline. It uses real isolated Codex processes and the local MCP HTTP endpoint. It checks IDs, prices, package quantities, constraints, unknown facts, shopping-list mapping, and untrusted product text. It records calls and scores observable outcomes. See [evaluation instructions](./evals/README.md) and [Spec 02 status](./specs/02-product-catalog/status.md) for actual execution results.
 
 Payment EDD adds six fixed tasks with three attempts each. It checks independent approval, stale quotes, uncertain-result replay, ownership, and verified paid state. See [evaluation setup](./evals/README.md#payment-evaluation) and [Spec 04 results](./specs/04-orders-and-test-payments/status.md).
+
+## Project structure
 
 ```text
 src/catalog/    Contracts, normalization, shared D1 services, REST, execution logs
