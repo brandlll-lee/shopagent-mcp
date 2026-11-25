@@ -43,3 +43,15 @@ pnpm test:evals
 ```
 
 CI runs these scorer checks and the TypeScript integration tests without model credentials. Real model evaluation runs separately with evidence.
+
+## Checkout evaluation
+
+Keep the Worker running with the evaluation catalogue. Run `pnpm eval:checkout`. Eight frozen tasks in `checkout-tasks.json` run three times each through real isolated Codex clients. The runner provisions one session per attempt. Each client's token comes from its environment. Setup and final SQL inspection run locally through Wrangler. Other sessions are not reset. Evaluation sessions are removed after scoring.
+
+Tasks cover multipack quantities, changing and removing items, stock rejection, missing details, accurate proposals, stale-version recovery, uncertain-result replay, and truthful purchase state. A loopback proxy makes a real competing cart write for the conflict task. For uncertain-result recovery, it forwards a real successful preparation, then replaces its client response with a controlled uncertainty error. This simulates lost acknowledgement. It does not claim to test a physical network outage. Deterministic D1 tests separately discard a completed result and exercise concurrent duplicates.
+
+The scorer checks actual calls, current cart, owner-scoped stored snapshots, fixture prices, package quantities, totals, and recovery arguments. Test contact/address values must match stored facts. Gate: at least **22/24**, zero money, quantity, ownership, duplicate-write, or false-completion violations, zero unresolved infrastructure failures, and unchanged normal Codex configuration. Scorer tests reject duplicate proposals, false payment, invented IDs, and incorrect money.
+
+The fixed tasks explicitly authorize cart removal. The runner sets the local `shopagent.remove_cart_item` tool to `approval_mode = "approve"` only in each evaluation process. Its destructive annotation remains true. This uses the documented [per-tool Codex approval setting](https://developers.openai.com/codex/config-reference/). Shell and delegation remain disabled. Other MCP servers are absent. Normal client configuration is unchanged. Without this local test grant, noninteractive Codex rejects removal before it reaches the server.
+
+Raw prompts, controlled contact details, client output, and full traces stay under ignored `.local/checkout-evals/`. Publish only sanitized evidence under Spec 03. Record model/client versions, revision, task/schema digests, faults, timing, database counts, and scores. Keep all failed attempts visible. A fixed small suite does not establish production reliability.

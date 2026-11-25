@@ -1,0 +1,35 @@
+{
+  "cycles": [
+    {
+      "slice": "session ownership",
+      "red": "Session module missing",
+      "green": "Opaque bearer resolution, fresh cart and digest assertions pass"
+    },
+    {
+      "slice": "absolute cart writes",
+      "red": "Two tests fail for missing write operations",
+      "green": "Absolute assignments, concurrent version conflict, quantity and money limits pass"
+    },
+    {
+      "slice": "checkout proposal",
+      "red": "Checkout module missing",
+      "green": "Details validation, snapshot and ownership checks pass"
+    },
+    {
+      "slice": "idempotent preparation",
+      "red": "Concurrent duplicate preparation fails",
+      "green": "Unique snapshot, replay before version rejection, key mismatch and stale facts pass"
+    },
+    {
+      "slice": "MCP and REST",
+      "red": "Two HTTP tests fail before routes/tools exist",
+      "green": "Shared state, structured failures, bounded body and privacy tests pass"
+    },
+    {
+      "slice": "checkout scorer",
+      "red": "Scorer import missing",
+      "green": "Four scoring tests pass"
+    }
+  ],
+  "deterministic": "54 TypeScript tests and eight scorer tests pass. Worker build passes. Agent gates and real restart remain pending."
+}

@@ -37,11 +37,11 @@ Provision a local session with a random bearer secret. Store its digest in D1. T
 
 Resolve the session from each HTTP request. Inject the resolved context into cart services and the MCP server factory. Tool inputs do not contain owner credentials. Guard every cart and checkout lookup by that context. Catalogue reads stay available under the current local boundary.
 
-Persist session, cart, cart-item, checkout, and idempotency records. One cart belongs to one session. Cart items use a cart-and-variant uniqueness constraint. A checkout belongs to that session and references its source cart version. A replay key has a session-and-key-digest uniqueness constraint and a canonical request fingerprint.
+Persist sessions, carts, cart items, and checkout records. Each checkout row stores its snapshot, replay-key digest, and canonical request fingerprint atomically. Its session-and-key-digest uniqueness constraint settles duplicate preparation. One cart belongs to one session. Cart items use a cart-and-variant uniqueness constraint. A checkout belongs to that session and references its source cart version.
 
 Use conditional writes and atomic D1 batches for mutations. Do not keep a write lock only in Worker memory. A pre-read may supply validation facts, but the database write must still enforce the expected version. If dependent writes cannot complete under that condition, roll back the operation. Tests must prove that failed mutations leave no partial items or snapshots.
 
-Cart reads join current catalogue facts. Checkout snapshots preserve the facts returned at preparation. A relevant facts digest and the source cart version determine summary validity. Store no paid or confirmed state in this Spec.
+Cart reads join current catalogue facts. A D1 batch reads version and ordered item facts together. Writes compare those exact facts and the expected version in SQL. Cart mutation batches use a random mutation marker to gate dependent item writes. A failed dependent write rolls back the version change. Checkout snapshots preserve preparation facts. The stored ordered facts and source cart version determine summary validity. Store no paid or confirmed state in this Spec.
 
 ## Tool behavior and state
 

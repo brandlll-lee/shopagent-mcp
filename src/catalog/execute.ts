@@ -1,14 +1,15 @@
-import type { Failure } from "./contracts";
-
 export async function execute<
   T extends
     | {
         ok: true;
-        terms: { dataset_version: string };
+        terms?: { dataset_version: string };
         products?: unknown[];
         results?: unknown[];
+        cart?: { version: number };
+        checkout?: { id: string; cart_version: number };
+        replayed?: boolean;
       }
-    | Failure,
+    | { ok: false; error: { code: string } },
 >(requestId: string, name: string, operation: () => Promise<T>): Promise<T> {
   const started = performance.now();
   const callId = crypto.randomUUID();
@@ -23,7 +24,19 @@ export async function execute<
       outcome: result.ok ? "success" : "error",
       ...(result.ok
         ? {
-            dataset_version: result.terms.dataset_version,
+            ...(result.terms
+              ? { dataset_version: result.terms.dataset_version }
+              : {}),
+            ...(result.cart ? { cart_version: result.cart.version } : {}),
+            ...(result.checkout
+              ? {
+                  checkout_id: result.checkout.id,
+                  cart_version: result.checkout.cart_version,
+                }
+              : {}),
+            ...(result.replayed !== undefined
+              ? { replayed: result.replayed }
+              : {}),
             result_count:
               result.products?.length ?? result.results?.length ?? 1,
           }

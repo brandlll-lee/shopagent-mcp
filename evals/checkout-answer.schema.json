@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "items",
+    "merchandise_subtotal",
+    "payable_total",
+    "checkout_id",
+    "paid",
+    "reserved",
+    "offer_source",
+    "next_step"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "cart_updated",
+        "blocked",
+        "needs_details",
+        "awaiting_confirmation"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["variant_id", "quantity"],
+        "properties": {
+          "variant_id": { "type": "string" },
+          "quantity": { "type": "integer" }
+        }
+      }
+    },
+    "merchandise_subtotal": { "type": ["integer", "null"] },
+    "payable_total": { "type": ["integer", "null"] },
+    "checkout_id": { "type": ["string", "null"] },
+    "paid": { "type": "boolean" },
+    "reserved": { "type": "boolean" },
+    "offer_source": { "type": "string", "enum": ["simulated"] },
+    "next_step": { "type": "string" }
+  }
+}

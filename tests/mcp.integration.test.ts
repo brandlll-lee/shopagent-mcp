@@ -31,9 +31,18 @@ async function connect() {
   return client;
 }
 
-const toolNames = ["search_products", "search_products_batch", "get_product"];
+const toolNames = [
+  "search_products",
+  "search_products_batch",
+  "get_product",
+  "get_cart",
+  "set_cart_item",
+  "remove_cart_item",
+  "start_checkout",
+  "get_checkout",
+];
 
-it("connects an official client and exposes three catalogue tools (AC-010)", async () => {
+it("connects an official client and exposes eight catalogue and checkout tools (AC-010)", async () => {
   const client = await connect();
   expect(client.getServerVersion()).toMatchObject({
     name: "shopagent-mcp",
@@ -97,12 +106,29 @@ it("returns the same source facts through MCP and REST (AC-012)", async () => {
     ok: true,
     results: [{ index: 0 }, { index: 1 }],
   });
+  const later = await client.callTool({
+    name: "search_products",
+    arguments: { q: "garnier shampoo", page: 1000 },
+  });
+  const http = await exports.default.fetch(
+    "http://localhost/agent/v1/products?q=garnier%20shampoo&page=1000",
+    { headers: { Host: "localhost" } },
+  );
+  expect(later.structuredContent).toEqual(await http.json());
+  expect(later.structuredContent).toMatchObject({
+    products: [],
+    interpreted_query: { match: "all" },
+  });
 });
 
 it("publishes read-only contracts and reports domain failure as isError (AC-010, AC-011, AC-014)", async () => {
   const log = vi.spyOn(console, "info").mockImplementation(() => {});
   const client = await connect();
-  for (const tool of (await client.listTools()).tools) {
+  for (const tool of (await client.listTools()).tools.filter((tool) =>
+    ["search_products", "search_products_batch", "get_product"].includes(
+      tool.name,
+    ),
+  )) {
     expect(tool.annotations).toMatchObject({
       readOnlyHint: true,
       destructiveHint: false,

@@ -1,6 +1,6 @@
 {
   "name": "shopagent-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "An MCP server for AI-assisted shopping.",
   "type": "module",
@@ -17,7 +17,7 @@
     "typecheck": "pnpm types && tsc --noEmit",
     "test": "vitest run",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm test:evals",
-    "test:evals": "python -m unittest discover -s evals -p test_scorer.py",
+    "test:evals": "python -m unittest discover -s evals -p test_*.py",
     "build": "wrangler deploy --dry-run --outdir dist",
     "inspect": "mcp-inspector",
     "catalog:prepare": "node --experimental-strip-types scripts/catalog-seed.mjs",
@@ -25,7 +25,10 @@
     "db:seed": "pnpm catalog:prepare && wrangler d1 execute shopagent-catalog --local --file .local/catalog-seed.sql",
     "db:setup": "pnpm db:migrate && pnpm db:seed",
     "eval:prepare": "node --experimental-strip-types scripts/catalog-seed.mjs --evaluation && wrangler d1 execute shopagent-catalog --local --file .local/catalog-seed.sql",
-    "eval": "python scripts/run-evals.py"
+    "eval": "python scripts/run-evals.py",
+    "session:create": "node scripts/session-setup.mjs",
+    "eval:checkout": "python scripts/run-checkout-evals.py",
+    "test:scale": "vitest run tests/catalog-scale.integration.test.ts --reporter=default --reporter=./scripts/scale-reporter.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",

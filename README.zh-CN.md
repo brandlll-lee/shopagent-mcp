@@ -2,7 +2,7 @@
 
 [English](./README.md)
 
-本地商品搜索 MCP Server。Codex 等外部客户端提供 Agent 运行时。本项目提供商品工具、对应 REST 接口、本地 D1 数据库和调用追踪。
+本地购物 MCP Server，支持商品搜索、会话独立购物车和结账摘要。Codex 等外部客户端提供 Agent 运行时。MCP 与 REST 共用业务函数、本地 D1 数据库和调用追踪。
 
 ## 商品数据
 
@@ -24,13 +24,30 @@ MCP 地址为 **http://127.0.0.1:8787/mcp**。服务监听本机回环地址。�
 
 ## 工具和接口
 
-| MCP 工具                | REST 接口                         | 功能                                 |
-| ----------------------- | --------------------------------- | ------------------------------------ |
-| `search_products`       | `GET /agent/v1/products`          | 过滤、排序和分页查询规格。           |
-| `search_products_batch` | `POST /agent/v1/products/batch`   | 一次搜索 1–10 个购物清单项目。       |
-| `get_product`           | `GET /agent/v1/products/:product` | 查询详情、规格、来源成分和溯源资料。 |
+| MCP 工具                | REST 接口                                 | 功能                                 |
+| ----------------------- | ----------------------------------------- | ------------------------------------ |
+| `search_products`       | `GET /agent/v1/products`                  | 过滤、排序和分页查询规格。           |
+| `search_products_batch` | `POST /agent/v1/products/batch`           | 一次搜索 1–10 个购物清单项目。       |
+| `get_product`           | `GET /agent/v1/products/:product`         | 查询详情、规格、来源成分和溯源资料。 |
+| `get_cart`              | `GET /agent/v1/cart`                      | 查询当前会话购物车。                 |
+| `set_cart_item`         | `PUT /agent/v1/cart/items/:variant_id`    | 检查版本后设置绝对包装数量。         |
+| `remove_cart_item`      | `DELETE /agent/v1/cart/items/:variant_id` | 检查版本后移除商品。                 |
+| `start_checkout`        | `POST /agent/v1/checkouts`                | 幂等创建待用户确认的结账摘要。       |
+| `get_checkout`          | `GET /agent/v1/checkouts/:checkout_id`    | 查询本会话摘要及其有效状态。         |
 
 MCP 和 REST 共用业务函数。价格使用整数新币分，表示一个销售包装的价格。单位价格按每 100 ml、100 g 或适合比较的件数计算。缺失信息保持未知。工具不会预留库存、创建订单或收款。
+
+## 购物车与结账摘要
+
+运行 `pnpm db:setup` 后，执行 `pnpm session:create` 创建本地会话。命令仅输出一次令牌。请妥善保管，通过 `Authorization: Bearer ...` 传入 REST，或通过 MCP 客户端的环境变量配置。数据库只存令牌摘要。每个会话有独立购物车；此凭证不代表已验证真实用户身份。
+
+修改前先读取购物车版本。数量表示“设为几包”，不做累加。版本不符时重新读取。后端根据当前价格和库存校验并计算商品小计。运费、税费和最终应付金额保持 `null`。
+
+创建结账摘要需提供联系方式、地址、购物车版本及单次动作的幂等键。响应不确定时，用同一个键和相同参数重试。数据库约束确保并发重试只生成一份摘要。同一键改用不同参数会返回冲突。
+
+摘要状态为 `AWAITING_USER_CONFIRMATION`。购物车或相关商品事实变化后，有效状态变为 `STALE`。此阶段只生成购买建议，不记录用户批准、不创建订单、不预留库存、不收款。价格和库存仍为模拟数据。详见[客户端配置](./docs/clients.md)。
+
+`pnpm test:scale` 在隔离 D1 中检查 300 和 30,000 个规格。它不会替换日常开发数据库。
 
 ```json
 {
@@ -55,7 +72,7 @@ D1 在返回数据前完成排序和分页。每次候选查询最多返回 `lim
 pnpm inspect --cli http://127.0.0.1:8787/mcp --method tools/list --quiet
 ```
 
-结果应列出上述三个工具。[客户端说明](./docs/clients.md)包含 Inspector 调用方法和隔离 Codex 验证方法。隔离验证不会修改日常 MCP 配置。
+结果应列出上述八个工具。[客户端说明](./docs/clients.md)包含 Inspector 调用方法和隔离 Codex 验证方法。隔离验证不会修改日常 MCP 配置。
 
 ## 验证
 
@@ -66,13 +83,15 @@ pnpm build
 
 `check` 执行格式、静态检查、类型检查、真实本地 D1 与 HTTP 测试，以及评测评分器测试。`build` 使用 Wrangler dry-run 打包。推送 `main` 后，CI 执行冻结安装、检查和构建。
 
-Agent 评测包含 12 个固定自然语言任务，每个任务运行 3 次。隔离 Codex 进程连接真实本地 MCP，自动核对规格 ID、价格、包装数量、过滤条件、未知资料和恶意商品文字处理。保存实际调用证据。详见[评测说明](./evals/README.md)和 [Spec 02 状态](./specs/02-product-catalog/status.md)。
+商品评测保留 12 个任务，每个运行 3 次。购物车与结账新增 8 个任务，共 24 次，核对数据库结果。运行 `pnpm eval:prepare` 并启动服务后，分别执行 `pnpm eval` 与 `pnpm eval:checkout`。完成后用 `pnpm db:seed` 恢复普通目录。实际结果见 [Spec03 状态](./specs/03-catalog-query-and-checkout/status.md)。隔离 Codex 进程连接真实本地 MCP，自动核对规格 ID、价格、包装数量、过滤条件、未知资料和恶意商品文字处理。保存实际调用证据。详见[评测说明](./evals/README.md)和 [Spec 02 状态](./specs/02-product-catalog/status.md)。
 
 ## 项目结构
 
 ```text
 src/catalog/    契约、规范化、D1 业务函数、REST 和调用日志
-src/mcp/        三个 MCP 工具
+src/cart/       会话、购物车、结账摘要和重试处理
+src/http/       共用的有界 JSON 正文读取
+src/mcp/        八个 MCP 工具
 src/index.ts    HTTP 路由、来源检查和请求日志
 data/           真实数据子集、人工核对映射和模拟销售条件
 migrations/     D1 SQL 迁移脚本

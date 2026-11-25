@@ -1,11 +1,11 @@
 # Spec 03 Status
 
-| Field                   | Value                                                                                |
-| ----------------------- | ------------------------------------------------------------------------------------ |
-| Status                  | In Progress                                                                          |
-| Updated                 | 2026-11-26                                                                           |
-| Implementation revision | Not started. Current delivered baseline: `4ef599cf18cb1d7a3b4a6dfcb5170ef382b0aa40`. |
-| Blockers                | None for specification delivery. Implementation and acceptance have not started.     |
+| Field                   | Value                                                                                         |
+| ----------------------- | --------------------------------------------------------------------------------------------- |
+| Status                  | In Progress                                                                                   |
+| Updated                 | 2026-11-26                                                                                    |
+| Implementation revision | Part A: `8918975a41e2afc5b7eed138db9244386eb5afd9`. Part B: working tree, acceptance pending. |
+| Blockers                | None. Part B external-agent and persistence acceptance are in progress.                       |
 
 Scope: [spec.md](./spec.md). Technical plan: [design.md](./design.md).
 
@@ -21,17 +21,17 @@ The user approved full implementation on 2026-11-26. Part A precedes Part B. Acc
 - [x] Select and record an exact SQL-sortable unit-price representation. Completion: independent exact-arithmetic comparisons pass for supported bounds.
 - [x] Implement SQL ordering, page selection, compact projections, and required schema or seed changes. Completion: catalogue, REST, and MCP regression tests pass.
 - [x] Run scale checks and record plans, returned rows, timings, and limits. Completion: AC-001 through AC-005 pass.
-- [ ] Commit and push Part A to main. Completion: required local checks and real hosted CI pass before Part B starts.
+- [x] Commit and push Part A to main. Completion: required local checks and real hosted CI pass before Part B starts.
 
 ### Part B: cart and checkout
 
-- [ ] Define shared input/output schemas, bounded fields, safe errors, and eight frozen agent tasks. Completion: requirements map to deterministic tests and scoring rules.
-- [ ] Add session provisioning and ownership checks with failing tests first. Completion: session separation works through REST and real MCP HTTP.
-- [ ] Add durable carts and atomic versioned item operations with failing tests first. Completion: quantity, stock, totals, concurrency, and rollback checks pass.
-- [ ] Add contact validation and checkout snapshots with failing tests first. Completion: incomplete inputs create no snapshot; valid proposals contain current backend facts.
-- [ ] Add atomic replay records and validity checks with failing tests first. Completion: lost responses, concurrent retries, conflicting keys, and stale summaries pass.
-- [ ] Add five MCP tools and matching REST operations. Completion: both adapters share contracts and business outcomes; discovery lists eight tools.
-- [ ] Extend safe execution traces. Completion: linked operations are observable and protected values are absent from logs.
+- [x] Define shared input/output schemas, bounded fields, safe errors, and eight frozen agent tasks. Completion: requirements map to deterministic tests and scoring rules.
+- [x] Add session provisioning and ownership checks with failing tests first. Completion: session separation works through REST and real MCP HTTP.
+- [x] Add durable carts and atomic versioned item operations with failing tests first. Completion: quantity, stock, totals, concurrency, and rollback checks pass.
+- [x] Add contact validation and checkout snapshots with failing tests first. Completion: incomplete inputs create no snapshot; valid proposals contain current backend facts.
+- [x] Add atomic replay records and validity checks with failing tests first. Completion: lost responses, concurrent retries, conflicting keys, and stale summaries pass.
+- [x] Add five MCP tools and matching REST operations. Completion: both adapters share contracts and business outcomes; discovery lists eight tools.
+- [x] Extend safe execution traces. Completion: linked operations are observable and protected values are absent from logs.
 - [ ] Verify migrations, seed safety, fixture isolation, and Worker restart persistence. Completion: normal catalogue and durable session state remain intact.
 - [ ] Run Inspector and isolated Codex verification. Completion: sanitized evidence proves real calls and normal client configuration stays unchanged.
 - [ ] Run retained catalogue EDD and the new checkout EDD. Completion: both score gates pass with zero listed safety violations and zero unresolved infrastructure failures.
@@ -56,3 +56,11 @@ Documentation revision checks on 2026-11-26: `git diff --check`, requirement and
 | Implementation hosted CI and final acceptance           | NOT RUN | Implementation has not started                                                                                                          |
 
 AC-001 through AC-005: PASS. AC-006 through AC-018: NOT RUN. Part B and final agent evaluation remain pending.
+
+## Part A hosted delivery
+
+PASS: [GitHub Actions 45666166332](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45666166332), revision `8918975a41e2afc5b7eed138db9244386eb5afd9`. Forty-three TypeScript tests and four scorer tests passed before Part B started.
+
+## Part B deterministic checkpoint
+
+PASS: 55 TypeScript tests, eight scorer tests, format, lint, TypeScript checks, and Worker build. The first checkout run passed 21/24. Three removal tasks were rejected by the noninteractive client before server execution. See evidence/checkout-baseline.json. The evaluation client now uses the documented per-tool approval grant for the explicitly authorized local removal task. Prompts, expected state, and thresholds are unchanged. A full rerun is required.

@@ -1,3 +1,4 @@
+import { readJsonBody } from "../http/json-body";
 import { type Failure, failure } from "./contracts";
 import { execute } from "./execute";
 import { getProduct, searchProducts, searchProductsBatch } from "./service";
@@ -25,50 +26,13 @@ export async function catalogRest(
         status: 405,
         headers: { Allow: "POST" },
       });
-    if (
-      request.headers
-        .get("content-type")
-        ?.split(";")[0]
-        .trim()
-        .toLowerCase() !== "application/json"
-    )
-      return respond(
-        failure(
-          "INVALID_INPUT",
-          "A JSON body is required.",
-          "Send Content-Type: application/json.",
-        ),
-      );
-    try {
-      const reader = request.body?.getReader();
-      const parts: Uint8Array[] = [];
-      let size = 0;
-      if (reader)
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          size += value.byteLength;
-          if (size > 32768) {
-            await reader.cancel();
-            return new Response("Request body too large", { status: 413 });
-          }
-          parts.push(value);
-        }
-      const input = JSON.parse(await new Blob(parts).text());
-      return respond(
-        await execute(requestId, "search_products_batch", () =>
-          searchProductsBatch(db, input),
-        ),
-      );
-    } catch {
-      return respond(
-        failure(
-          "INVALID_INPUT",
-          "The JSON body is invalid.",
-          "Send a JSON object with a queries array.",
-        ),
-      );
-    }
+    const body = await readJsonBody(request);
+    if ("response" in body) return body.response;
+    return respond(
+      await execute(requestId, "search_products_batch", () =>
+        searchProductsBatch(db, body.input),
+      ),
+    );
   }
   if (request.method !== "GET")
     return new Response("Method not allowed", {

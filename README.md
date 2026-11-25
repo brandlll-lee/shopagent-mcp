@@ -2,7 +2,7 @@
 
 [简体中文](./README.zh-CN.md)
 
-A local MCP server for product search and comparison. Codex or another MCP client provides the agent runtime. This server provides catalogue tools, matching REST operations, local D1 storage, and correlated execution logs.
+A local MCP server for product search, session-owned carts, and checkout proposals. Codex or another MCP client provides the agent runtime. MCP and REST share business services, local D1 storage, and correlated execution logs.
 
 ## Catalogue
 
@@ -24,11 +24,16 @@ The MCP endpoint is **http://127.0.0.1:8787/mcp**. Wrangler listens on loopback.
 
 ## Tools and REST
 
-| MCP tool                | REST operation                    | Purpose                                                     |
-| ----------------------- | --------------------------------- | ----------------------------------------------------------- |
-| `search_products`       | `GET /agent/v1/products`          | Filter, rank, and page purchasable variants.                |
-| `search_products_batch` | `POST /agent/v1/products/batch`   | Search 1–10 independent shopping-list items.                |
-| `get_product`           | `GET /agent/v1/products/:product` | Read details, variants, source ingredients, and provenance. |
+| MCP tool                | REST operation                            | Purpose                                                     |
+| ----------------------- | ----------------------------------------- | ----------------------------------------------------------- |
+| `search_products`       | `GET /agent/v1/products`                  | Filter, rank, and page purchasable variants.                |
+| `search_products_batch` | `POST /agent/v1/products/batch`           | Search 1–10 independent shopping-list items.                |
+| `get_product`           | `GET /agent/v1/products/:product`         | Read details, variants, source ingredients, and provenance. |
+| `get_cart`              | `GET /agent/v1/cart`                      | Read the session cart.                                      |
+| `set_cart_item`         | `PUT /agent/v1/cart/items/:variant_id`    | Set an absolute package quantity with a version check.      |
+| `remove_cart_item`      | `DELETE /agent/v1/cart/items/:variant_id` | Remove an item with a version check.                        |
+| `start_checkout`        | `POST /agent/v1/checkouts`                | Store an idempotent proposal awaiting confirmation.         |
+| `get_checkout`          | `GET /agent/v1/checkouts/:checkout_id`    | Read an owned proposal and its validity.                    |
 
 Both adapters call the same business functions. Prices use integer SGD cents per sales package. Unit prices use cents per 100 ml, 100 g, or compatible pieces. Unknown facts remain unknown. No tool reserves stock, creates an order, or takes payment.
 
@@ -55,7 +60,19 @@ In another terminal:
 pnpm inspect --cli http://127.0.0.1:8787/mcp --method tools/list --quiet
 ```
 
-The result lists the three tools above. See [client instructions](./docs/clients.md) for Inspector calls and an isolated Codex process that preserves normal MCP configuration.
+The result lists eight tools. Catalogue reads work without a session. Cart and checkout operations require a provisioned bearer credential. See [client instructions](./docs/clients.md) for Inspector calls and isolated Codex settings that preserve normal configuration.
+
+## Cart and checkout
+
+After `pnpm db:setup`, run `pnpm session:create`. It prints a local session ID and bearer token once. Keep the token private. Pass it as `Authorization: Bearer ...` to REST or through the MCP client's environment-backed header. D1 stores its digest. Each session owns one cart. These local credentials do not verify a person's identity.
+
+Read the cart version before a write. `set_cart_item` assigns the package quantity. It never adds a delta. Cart changes compare the expected version atomically. On conflict, read current state.
+
+`start_checkout` takes contact, address, expected cart version, and an action-specific idempotency key. Retry identical arguments with the same key after uncertain completion. A completed replay returns the same proposal ID even if the cart has since changed. A key with different arguments returns a conflict. Database uniqueness prevents concurrent duplicate proposals.
+
+The backend calculates line totals and the **merchandise subtotal** in integer SGD cents. Shipping, tax, and final payable total are null. A proposal is `AWAITING_USER_CONFIRMATION`; its validity becomes `STALE` after relevant cart or catalogue changes. This release does not record user approval, create orders, reserve stock, or take payment. All offers remain simulated.
+
+`pnpm test:scale` checks isolated 300/30,000-variant fixtures and saves measurements under ignored `.local/spec03/`. These fixtures never target the normal database.
 
 ## Verification
 
@@ -66,13 +83,15 @@ pnpm build
 
 `check` runs format, lint, generated Worker types, TypeScript, real local D1 and HTTP tests, and deterministic evaluation-scorer tests. `build` bundles the Worker with Wrangler dry-run. CI runs frozen installation, checks, and build on pushes to `main`.
 
-Agent evaluation defines twelve natural-language tasks with three attempts each. It uses real isolated Codex processes and the local MCP HTTP endpoint. It checks IDs, prices, package quantities, constraints, unknown facts, shopping-list mapping, and untrusted product text. It records calls and scores observable outcomes. See [evaluation instructions](./evals/README.md) and [Spec 02 status](./specs/02-product-catalog/status.md) for actual execution results.
+Agent evaluation retains twelve catalogue tasks with three attempts each. Eight checkout tasks add twenty-four attempts with final database checks. Run `pnpm eval:prepare`, start the Worker, then run `pnpm eval` and `pnpm eval:checkout`. Run `pnpm db:seed` afterward to restore the normal catalogue. See [Spec 03 status](./specs/03-catalog-query-and-checkout/status.md) for current results. It uses real isolated Codex processes and the local MCP HTTP endpoint. It checks IDs, prices, package quantities, constraints, unknown facts, shopping-list mapping, and untrusted product text. It records calls and scores observable outcomes. See [evaluation instructions](./evals/README.md) and [Spec 02 status](./specs/02-product-catalog/status.md) for actual execution results.
 
 ## Project structure
 
 ```text
 src/catalog/    Contracts, normalization, shared D1 services, REST, execution logs
-src/mcp/        Three SDK-registered tools
+src/cart/       Session context, versioned carts, durable proposals, and replay
+src/http/       Shared bounded JSON-body reader
+src/mcp/        Eight SDK-registered tools
 src/index.ts    HTTP routes, local boundary, request records
 data/           Source subset, reviewed classification, simulated offers
 migrations/     Ordered D1 SQL migrations

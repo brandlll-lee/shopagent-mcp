@@ -1,6 +1,32 @@
-# Product tool reference
+# Shopping tool reference
 
-The HTTP endpoint is `http://127.0.0.1:8787/mcp`. All three tools read local D1. External clients supply the model and agent runtime. The server performs deterministic catalogue operations.
+The HTTP endpoint is `http://127.0.0.1:8787/mcp`. Three catalogue tools read local D1. Five authenticated tools manage carts and checkout proposals. External clients supply the model and agent runtime. Backend operations are deterministic.
+
+## Cart and checkout tools
+
+Provision a local session with `pnpm session:create`. Send its bearer credential in the HTTP authorization context. Tool arguments never establish ownership. Catalogue reads keep their current access rules. Cart and checkout calls require the credential. Read tools are read-only. Item writes change cart content. Removal is destructive. Checkout preparation stores a proposal. Tool annotations do not enforce permissions.
+
+| Tool               | Arguments                                                                       | Result and effect                                                                |
+| ------------------ | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `get_cart`         | Empty object                                                                    | Current version, items, issues, and merchandise subtotal                         |
+| `set_cart_item`    | `variant_id`, positive integer `quantity` up to 1e9, `expected_version`         | Assign sales packages; validate stock, fifty-line limit, and safe integer totals |
+| `remove_cart_item` | `variant_id`, `expected_version`                                                | Remove a variant; removing an absent item leaves content unchanged               |
+| `start_checkout`   | `expected_version`, `idempotency_key`, optional partial `contact` and `address` | Validate complete details and current facts; persist one owner-scoped proposal   |
+| `get_checkout`     | `checkout_id`                                                                   | Read the original snapshot and its current validity                              |
+
+IDs have bounded string lengths. Schemas reject extra fields. Version numbers are nonnegative safe integers. `expected_version` must match the current cart. A content change increments the version once. Assigning the existing quantity is a successful read of unchanged content. A stale version returns a conflict. Read again before a fresh write.
+
+Required contact fields are `recipient_name` (1–100 characters) and `email` (valid syntax, up to 254). Required address fields are `line1` (1–200), `city` (1–100), `country_code` (two letters, normalized uppercase), and `postal_code` (1–20). Optional `line2` permits up to 200 characters. Strings are trimmed. Syntax checks do not verify email ownership or address delivery. Missing detail errors include field paths. Ask the user; do not invent values.
+
+Cart lines return variant ID, name, absolute package quantity, normalized contents per package, current package price, line total, stock, and known delivery range. Missing variants remain visible with an issue. Money uses integer SGD cents. `shipping`, `tax`, and `payable_total` are null. Only `merchandise_subtotal` is calculated. Offers remain `simulated`.
+
+Action keys are 8–128 characters. Use one key per preparation action. Repeat the same key and parsed arguments after uncertain completion. The database stores its digest and request fingerprint with the snapshot under a session-scoped unique constraint. Concurrent duplicates create one row. Successful replay sets `replayed: true` and returns the same checkout ID. Reusing the key with changed content returns `IDEMPOTENCY_CONFLICT`.
+
+The proposal contains its ID, source cart version, dataset version, snapshot digest, cart, contact, and address. Its state stays `AWAITING_USER_CONFIRMATION`. Validity is `CURRENT` or `STALE`. Cart content or relevant catalogue facts can make it stale. The stored proposal stays intact. A new proposal needs a new action key. A model-supplied `confirmed` field is rejected. No tool records approval, orders, stock reservations, payment sessions, or payments.
+
+Success uses `{ "ok": true, "cart": ... }` or `{ "ok": true, "checkout": ... }`. Preparation also returns `replayed`. Failure uses `{ "ok": false, "error": { "code", "message", "guidance", "fields"? } }`. MCP domain failures use `isError: true`. REST maps authentication to 401, resource absence to 404, version/key conflicts to 409, storage failure to 503, and other domain validation to 400. Oversized REST bodies return 413. Bodies are bounded to 32 KiB.
+
+Error codes: `INVALID_INPUT`, `UNAUTHENTICATED`, `RESOURCE_NOT_FOUND`, `EMPTY_CART`, `QUANTITY_UNAVAILABLE`, `CHECKOUT_FIELDS_REQUIRED`, `VERSION_CONFLICT`, `IDEMPOTENCY_CONFLICT`, `CART_LIMIT`, `MONEY_LIMIT`, and `STORAGE_UNAVAILABLE`. Never interpret a storage error as proof that no proposal was created.
 
 ## Shared facts
 

@@ -8,12 +8,10 @@ import http.server
 import json
 import os
 import pathlib
-import shutil
 import subprocess
 import sys
 import threading
 import time
-import tomllib
 import urllib.error
 import urllib.request
 
@@ -30,23 +28,8 @@ if args.task:
     tasks = [task for task in tasks if task["id"] == args.task]
     if not tasks:
         raise SystemExit("Unknown evaluation task")
-config_path = pathlib.Path(os.environ.get("CODEX_HOME", str(pathlib.Path.home() / ".codex"))) / "config.toml"
-before = hashlib.sha256(config_path.read_bytes()).hexdigest()
-config = tomllib.loads(config_path.read_text(encoding="utf-8"))
-environment = os.environ.copy()
-model = config.get("model", "gpt-6.1-sol")
-provider_name = config.get("model_provider", "openai")
-provider = config.get("model_providers", {}).get(provider_name)
-base_arguments = [shutil.which("codex.cmd") or shutil.which("codex"), "exec", "--ignore-user-config", "--ephemeral", "--sandbox", "read-only", "--json", "--color", "never", "-m", model, "-c", "features.shell_tool=false", "-c", "features.multi_agent=false", "-c", "web_search=\"disabled\"", "-c", "model_reasoning_effort=\"low\"", "--output-schema", str(ROOT / "evals/answer.schema.json")]
-if provider:
-    selected = {key: value for key, value in provider.items() if key != "experimental_bearer_token"}
-    if provider.get("experimental_bearer_token"):
-        environment["SHOPAGENT_EVAL_API_KEY"] = provider["experimental_bearer_token"]
-        selected["env_key"] = "SHOPAGENT_EVAL_API_KEY"
-        selected["requires_openai_auth"] = False
-    base_arguments += ["-c", f"model_provider={json.dumps(provider_name)}"]
-    for key, value in selected.items():
-        base_arguments += ["-c", f"model_providers.{provider_name}.{key}={json.dumps(value)}"]
+from codex_client import client_settings
+base_arguments, environment, model, config_path, before = client_settings(ROOT / "evals/answer.schema.json")
 
 def read_json(url):
     with urllib.request.urlopen(url, timeout=30) as response:
@@ -79,6 +62,7 @@ class Proxy(http.server.BaseHTTPRequestHandler):
         run_id = self.path.strip("/")
         body = self.rfile.read(int(self.headers.get("Content-Length", "0")))
         headers = {key: value for key, value in self.headers.items() if key.lower() not in {"host", "connection", "content-length"}}
+        headers["Accept-Encoding"] = "identity"
         headers["Host"] = "127.0.0.1:8787"
         request = urllib.request.Request("http://127.0.0.1:8787/mcp", data=body if self.command == "POST" else None, headers=headers, method=self.command)
         started = time.monotonic()
