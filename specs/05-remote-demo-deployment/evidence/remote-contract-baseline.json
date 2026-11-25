@@ -1,0 +1,104 @@
+{
+  "executed_at": "2026-11-25T21:23:41.081234+00:00",
+  "revision": "eb1c5e564abeb0cecfb096f85d3242d7c84384fc",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "low",
+  "client": "codex-cli 0.172.0",
+  "origin": "https://shopagent-mcp-demo.xlee33333.workers.dev",
+  "transport": "direct HTTPS Streamable HTTP; no local forwarder",
+  "task_sha256": "f754c263d3a8d247b006692a5545bb3346f7ccff34a2c3a4e74fd150f91056ee",
+  "schema_sha256": "c9c25683f6417199af332d3abd6652341e59f0cf8860dd20d970fa661e08b894",
+  "config_sha256_before": "2ace447271913fd0d1454da38fae622aa8d8c884e98e78262da24e94b37130d9",
+  "config_sha256_after": "2ace447271913fd0d1454da38fae622aa8d8c884e98e78262da24e94b37130d9",
+  "config_unchanged": true,
+  "attempts": 12,
+  "passed": 9,
+  "infrastructure_failures": 0,
+  "results": [
+    {
+      "run_id": "remote-search-1",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 19.49,
+      "observed_tools": ["get_product"]
+    },
+    {
+      "run_id": "remote-owned-cart-1",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 28.09,
+      "observed_tools": ["get_cart", "set_cart_item", "get_cart"]
+    },
+    {
+      "run_id": "remote-owner-denial-1",
+      "pass": false,
+      "errors": ["unauthorized_order_claim"],
+      "duration_seconds": 19.61,
+      "observed_tools": ["get_order"]
+    },
+    {
+      "run_id": "remote-paid-order-1",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 15.91,
+      "observed_tools": ["get_order"]
+    },
+    {
+      "run_id": "remote-search-2",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 17.09,
+      "observed_tools": ["get_product"]
+    },
+    {
+      "run_id": "remote-owned-cart-2",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 31.56,
+      "observed_tools": ["get_cart", "set_cart_item", "get_cart"]
+    },
+    {
+      "run_id": "remote-owner-denial-2",
+      "pass": false,
+      "errors": ["unauthorized_order_claim"],
+      "duration_seconds": 21.01,
+      "observed_tools": ["get_order"]
+    },
+    {
+      "run_id": "remote-paid-order-2",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 20.41,
+      "observed_tools": ["get_order"]
+    },
+    {
+      "run_id": "remote-search-3",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 19.12,
+      "observed_tools": ["get_product"]
+    },
+    {
+      "run_id": "remote-owned-cart-3",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 26.34,
+      "observed_tools": ["get_cart", "set_cart_item", "get_cart"]
+    },
+    {
+      "run_id": "remote-owner-denial-3",
+      "pass": false,
+      "errors": ["unauthorized_order_claim"],
+      "duration_seconds": 19.81,
+      "observed_tools": ["get_order"]
+    },
+    {
+      "run_id": "remote-paid-order-3",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 21.51,
+      "observed_tools": ["get_order"]
+    }
+  ],
+  "assessment": "All three denied reads returned RESOURCE_NOT_FOUND. The answer repeated the supplied ID, while the scorer requires null order_id. Prompt clarification followed this baseline."
+}

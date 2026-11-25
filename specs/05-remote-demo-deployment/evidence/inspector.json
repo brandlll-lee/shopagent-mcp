@@ -1,0 +1,24 @@
+{
+  "client": "MCP Inspector 2.16.0 CLI",
+  "endpoint": "https://shopagent-mcp-demo.xlee33333.workers.dev/mcp",
+  "transport": "direct hosted HTTP",
+  "tools": [
+    "search_products",
+    "search_products_batch",
+    "get_product",
+    "get_cart",
+    "set_cart_item",
+    "remove_cart_item",
+    "start_checkout",
+    "get_checkout",
+    "prepare_payment",
+    "get_order"
+  ],
+  "tool_count": 10,
+  "get_order": {
+    "state": "PAID",
+    "payable_total": 1580,
+    "payment_mode": "test",
+    "stock_reserved": false
+  }
+}

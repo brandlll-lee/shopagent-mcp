@@ -86,7 +86,7 @@ The backend calculates line totals and the **merchandise subtotal** in integer S
 
 Configure test secrets in ignored `.dev.vars`. Forward signed Stripe CLI events to `/webhooks/stripe`. See the [complete local setup](./docs/clients.md#stripe-sandbox). Actual test payments require a Stripe Sandbox account. Deterministic tests use controlled provider fixtures.
 
-Create a checkout, then run `pnpm review:create <checkout-id>` in a trusted local terminal. Open its private link in the buyer browser. Review the items, address, digest, simulated charges, and total. Click confirm. The fifteen-minute capability is separate from agent tools. It is local approval, not verified buyer identity.
+Create a checkout, then run `pnpm review:create <checkout-id>` in a trusted local terminal. Open its private link in the buyer browser. Review the items, address, digest, simulated charges, and total. Click confirm. The fifteen-minute capability is separate from agent tools. It is independent buyer approval. It does not verify buyer identity.
 
 The agent calls `prepare_payment` with checkout ID, digest, expected total, and one action key. It receives `PENDING_PAYMENT` and a hosted Sandbox link. Complete that link with an official Stripe test card. A matching signed webhook sets `PAID`; `get_order` reads the durable result. A link or return redirect never proves payment.
 
@@ -128,7 +128,7 @@ specs/          English requirements, design, status, and evidence
 
 ## Local HTTP boundary
 
-Host and Origin checks allow `localhost`, `127.0.0.1`, and `[::1]`. CLI clients can omit Origin. These checks do not provide user authentication. This specification delivers a local server. Public deployment belongs to a later specification.
+Host and Origin checks allow `localhost`, `127.0.0.1`, and `[::1]`. CLI clients can omit Origin. These checks do not provide user authentication. The hosted demo accepts its configured HTTPS authority and Origin. It requires an invited bearer credential for MCP and Agent REST.
 
 Request and operation logs share IDs. Logs include duration, outcome, count, and dataset version. They omit raw queries, bodies, credentials, and full outputs. MCP HTTP 200 can contain a tool failure. The application stores no MCP session state.
 

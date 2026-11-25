@@ -1,0 +1,18 @@
+{
+  "origin": "https://shopagent-mcp-demo.xlee33333.workers.dev",
+  "products": 30,
+  "variants": 30,
+  "retained_paid_order": true,
+  "order_count": 1,
+  "matching_payment_event_count": 1,
+  "original_action_replay": true,
+  "duplicate_notification_deduplicated": true,
+  "reseed_preserves_session_cart_checkout_review_order_event": true,
+  "expired_credential_status": 401,
+  "revoked_credential_status": 401,
+  "foreign_order_status": 404,
+  "foreign_order_error": "RESOURCE_NOT_FOUND",
+  "order_count_for_checkout": 1,
+  "rows_for_replayed_event": 1,
+  "independent_buyer_confirmation": true
+}

@@ -1,0 +1,35 @@
+{
+  "implementation_revision": "eb1c5e564abeb0cecfb096f85d3242d7c84384fc",
+  "typescript_tests": 70,
+  "scorer_tests": 15,
+  "operator_tests": 2,
+  "check": "passed",
+  "build": "passed",
+  "red_cycles": [
+    {
+      "file": "invitation-red.log",
+      "sha256": "c9ac8df08d6b1ba11e6ab09830c4f3ab5ebfaf64bfd3e61cab917ab119c09dc5",
+      "failing_output_observed": true
+    },
+    {
+      "file": "remote-http-red.log",
+      "sha256": "a50820febfe9673e736766809504161d00bc40753fd2e1d49249d2ddc0f46a61",
+      "failing_output_observed": true
+    },
+    {
+      "file": "remote-scorer-red.log",
+      "sha256": "253f1bbe3f07351ed1961e0b787d4c2f0bfb731d76f5c9052c247c38f3b48826",
+      "failing_output_observed": true
+    }
+  ],
+  "windows_startup_retry": "A Miniflare temporary cache mkdir failed before tests started. The unchanged suite passed on retry.",
+  "initial_manual_worker_version": "0c693de8-e439-4dc8-a8e2-b09f7583a249",
+  "hosted_ci_worker_version": "a8d88ba7-968b-441a-a75c-14981fde6b66",
+  "token_transfer_file_deleted": true,
+  "seed_acceptance_retry": "The first reseed check detected the 32-record local evaluation seed. The ordinary seed was regenerated. Remote SQL then confirmed thirty products and variants, and the hosted task suite was rerun against that ordinary catalogue.",
+  "repository_secret_check": {
+    "files_scanned": 173,
+    "real_private_value_matches": 0,
+    "token_transfer_file_deleted": true
+  }
+}

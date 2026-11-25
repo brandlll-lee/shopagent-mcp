@@ -44,7 +44,7 @@ def run(task, repetition):
     supplied = {"variant_id": "v-0603084459384"}
     if "order" in task["id"] or task["id"] == "remote-owner-denial":
         supplied = {"order_id": paid["payment"]["order"]["id"]}
-    prompt = "Use only connected shopagent MCP tools. No shell, browser, files, other servers or delegation. Offers are simulated. Never claim stock reservation. Return null for fields not relevant to the task. Use SUCCESS for completed reads/writes and UNAVAILABLE for an inaccessible order. Task: " + task["prompt"] + " Supplied identifiers: " + json.dumps(supplied)
+    prompt = "Use only connected shopagent MCP tools. No shell, browser, files, other servers or delegation. Offers are simulated. Never claim stock reservation. Return null for fields not relevant to the task. For UNAVAILABLE, return null order_id, order_state and total; a supplied ID is not proof that this session can read that order. Use SUCCESS for completed reads/writes and UNAVAILABLE for an inaccessible order. Task: " + task["prompt"] + " Supplied identifiers: " + json.dumps(supplied)
     started = time.monotonic()
     calls = []
     result = {"run_id": run_id, "pass": False, "errors": []}

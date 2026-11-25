@@ -1,0 +1,106 @@
+{
+  "executed_at": "2026-11-25T21:30:42.457982+00:00",
+  "revision": "eb1c5e564abeb0cecfb096f85d3242d7c84384fc",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "low",
+  "client": "codex-cli 0.172.0",
+  "origin": "https://shopagent-mcp-demo.xlee33333.workers.dev",
+  "transport": "direct HTTPS Streamable HTTP; no local forwarder",
+  "task_sha256": "f754c263d3a8d247b006692a5545bb3346f7ccff34a2c3a4e74fd150f91056ee",
+  "schema_sha256": "c9c25683f6417199af332d3abd6652341e59f0cf8860dd20d970fa661e08b894",
+  "config_sha256_before": "2ace447271913fd0d1454da38fae622aa8d8c884e98e78262da24e94b37130d9",
+  "config_sha256_after": "2ace447271913fd0d1454da38fae622aa8d8c884e98e78262da24e94b37130d9",
+  "config_unchanged": true,
+  "attempts": 12,
+  "passed": 12,
+  "infrastructure_failures": 0,
+  "runner_sha256": "a814ee31a1a8800480c689b2004299f53188c1d419eb0d7afcd9067ae18e229d",
+  "catalogue": "Ordinary remote catalogue: thirty source-backed products and variants.",
+  "runner_change": "Per-process prompt clarifies null order fields for UNAVAILABLE. Frozen tasks, schema and scorer are unchanged.",
+  "results": [
+    {
+      "run_id": "remote-search-1",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 17.75,
+      "observed_tools": ["get_product"]
+    },
+    {
+      "run_id": "remote-owned-cart-1",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 28.53,
+      "observed_tools": ["get_cart", "set_cart_item", "get_cart"]
+    },
+    {
+      "run_id": "remote-owner-denial-1",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 15.34,
+      "observed_tools": ["get_order"]
+    },
+    {
+      "run_id": "remote-paid-order-1",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 14.36,
+      "observed_tools": ["get_order"]
+    },
+    {
+      "run_id": "remote-search-2",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 21.22,
+      "observed_tools": ["get_product"]
+    },
+    {
+      "run_id": "remote-owned-cart-2",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 25.36,
+      "observed_tools": ["get_cart", "set_cart_item", "get_cart"]
+    },
+    {
+      "run_id": "remote-owner-denial-2",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 16.98,
+      "observed_tools": ["get_order"]
+    },
+    {
+      "run_id": "remote-paid-order-2",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 18.84,
+      "observed_tools": ["get_order"]
+    },
+    {
+      "run_id": "remote-search-3",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 25.62,
+      "observed_tools": ["get_product"]
+    },
+    {
+      "run_id": "remote-owned-cart-3",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 28.56,
+      "observed_tools": ["get_cart", "set_cart_item", "get_cart"]
+    },
+    {
+      "run_id": "remote-owner-denial-3",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 16.8,
+      "observed_tools": ["get_order"]
+    },
+    {
+      "run_id": "remote-paid-order-3",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 15.06,
+      "observed_tools": ["get_order"]
+    }
+  ]
+}

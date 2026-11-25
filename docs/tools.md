@@ -46,7 +46,7 @@ One order binds one checkout and one owner-scoped action key. The backend stores
 
 `POST /agent/v1/checkouts/:checkout_id/payment` takes the other three fields in its body. `GET /agent/v1/orders/:order_id` reads the order. Both adapters share services and output contracts. Payment errors include `PAYMENT_CONFIGURATION_REQUIRED`, `BUYER_APPROVAL_REQUIRED`, `QUOTE_UNAVAILABLE`, `STALE_CHECKOUT`, `QUOTE_MISMATCH`, `PAYMENT_UNCERTAIN`, and `PAYMENT_RECONCILIATION_REQUIRED`. Error bodies provide `code`, `message`, and `guidance`. Uncertainty does not prove that no payment session exists.
 
-A local operator runs `pnpm review:create <checkout-id>` to issue a fifteen-minute private capability. D1 stores its hash. MCP never returns it. The browser removes the URL fragment and confirms the exact digest and total by same-origin POST. This local separation does not verify buyer identity.
+An operator runs `pnpm review:create <checkout-id>` locally or adds `--remote` for the hosted demo to issue a fifteen-minute private capability. D1 stores its hash. MCP never returns it. The browser removes the URL fragment and confirms the exact digest and total by same-origin POST. This separation does not verify buyer identity.
 
 `POST /webhooks/stripe` accepts the raw body up to 256 KiB. Signature verification has a 300-second tolerance. Matching test-mode SGD sessions can update an order. Event deduplication and state updates share a D1 transaction. Unpaid completion is ignored. Expiration cannot regress paid state. Logs contain safe IDs and actual durable state. Credentials, payment URLs, customer details, and full payloads stay out of logs.
 
