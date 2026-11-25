@@ -8,7 +8,7 @@
 
 Spec 01 提供本地 Cloudflare Worker 和 MCP HTTP 端点。支持初始化、`ping` 和 `tools/list`。工具列表为空。购物工具由后续 Spec 交付。
 
-MCP Inspector 和 Codex 已实际连接本地服务。结果见[验收记录](./specs/01-bootstrap-mcp-server/status.md)。GitHub Actions 已配置。远端运行需等待仓库建立。
+MCP Inspector 和 Codex 已实际连接本地服务。GitHub Actions 已在 `main` 上通过，包括冻结安装、13 项测试、类型检查和 Worker 打包。结果见 [CI 运行](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45610085379)与[验收记录](./specs/01-bootstrap-mcp-server/status.md)。
 
 ## 环境要求
 

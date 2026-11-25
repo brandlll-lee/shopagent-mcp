@@ -1,0 +1,111 @@
+{
+  "conclusion": "success",
+  "createdAt": "2026-11-25T12:03:12Z",
+  "databaseId": 45610085379,
+  "event": "push",
+  "headSha": "f1c32d6c0b73af9e212f346298b0fc4f814ab188",
+  "jobs": [
+    {
+      "completedAt": "2026-11-25T12:03:41Z",
+      "conclusion": "success",
+      "databaseId": 139191031039,
+      "name": "check",
+      "startedAt": "2026-11-25T12:03:14Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-25T12:03:16Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-25T12:03:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-25T12:03:18Z",
+          "conclusion": "success",
+          "name": "Check out source",
+          "number": 2,
+          "startedAt": "2026-11-25T12:03:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-25T12:03:19Z",
+          "conclusion": "success",
+          "name": "Set up pnpm",
+          "number": 3,
+          "startedAt": "2026-11-25T12:03:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-25T12:03:25Z",
+          "conclusion": "success",
+          "name": "Set up Node.js",
+          "number": 4,
+          "startedAt": "2026-11-25T12:03:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-25T12:03:29Z",
+          "conclusion": "success",
+          "name": "Install dependencies",
+          "number": 5,
+          "startedAt": "2026-11-25T12:03:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-25T12:03:33Z",
+          "conclusion": "success",
+          "name": "Check source and protocol behavior",
+          "number": 6,
+          "startedAt": "2026-11-25T12:03:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-25T12:03:34Z",
+          "conclusion": "success",
+          "name": "Build Worker",
+          "number": 7,
+          "startedAt": "2026-11-25T12:03:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-25T12:03:38Z",
+          "conclusion": "success",
+          "name": "Post Set up Node.js",
+          "number": 12,
+          "startedAt": "2026-11-25T12:03:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-25T12:03:38Z",
+          "conclusion": "success",
+          "name": "Post Set up pnpm",
+          "number": 13,
+          "startedAt": "2026-11-25T12:03:38Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-25T12:03:38Z",
+          "conclusion": "success",
+          "name": "Post Check out source",
+          "number": 14,
+          "startedAt": "2026-11-25T12:03:38Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-25T12:03:38Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 15,
+          "startedAt": "2026-11-25T12:03:38Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45610085379/job/139191031039"
+    }
+  ],
+  "status": "completed",
+  "updatedAt": "2026-11-25T12:03:41Z",
+  "url": "https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45610085379"
+}
