@@ -35,11 +35,12 @@ specs/
 
 ## Specifications
 
-| Spec                                          | Scope                                                                            | Status record                                       |
-| --------------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------- |
-| [01](./01-bootstrap-mcp-server/spec.md)       | Local MCP server foundation                                                      | [Status](./01-bootstrap-mcp-server/status.md)       |
-| [02](./02-product-catalog/spec.md)            | Source-backed catalogue and product tools                                        | [Status](./02-product-catalog/status.md)            |
-| [03](./03-catalog-query-and-checkout/spec.md) | Database search ordering and pagination, cart operations, and checkout summaries | [Status](./03-catalog-query-and-checkout/status.md) |
+| Spec                                          | Scope                                                                                | Status record                                       |
+| --------------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------- |
+| [01](./01-bootstrap-mcp-server/spec.md)       | Local MCP server foundation                                                          | [Status](./01-bootstrap-mcp-server/status.md)       |
+| [02](./02-product-catalog/spec.md)            | Source-backed catalogue and product tools                                            | [Status](./02-product-catalog/status.md)            |
+| [03](./03-catalog-query-and-checkout/spec.md) | Database search ordering and pagination, cart operations, and checkout summaries     | [Status](./03-catalog-query-and-checkout/status.md) |
+| [04](./04-orders-and-test-payments/spec.md)   | Independent buyer approval, orders, Stripe Sandbox payments and signed notifications | [Status](./04-orders-and-test-payments/status.md)   |
 
 Major changes include new capabilities, tool contract changes, business rule changes, and changes to data models, permissions, or payments. Continue to use the same Spec for follow-up commits within that change. Use a new number for an independent major change.
 
