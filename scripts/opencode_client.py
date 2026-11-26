@@ -116,7 +116,7 @@ def run(args):
     private_values = [credential["key"]] + [os.environ.get(s["bearer_token_env_var"], "") for s in settings["mcp_servers"].values() if "bearer_token_env_var" in s]
     assert all(not value or value not in prompt and value not in json.dumps(config) for value in private_values)
     assert config["permission"]["*"] == "deny" and config["share"] == "disabled"
-    (area / "effective-input.txt").write_text(prompt, encoding="utf-8")
+    (area / "effective-input.txt").write_bytes(prompt.encode("utf-8"))
     process = subprocess.run([str(executable()), "run", "--pure", "--format", "json", "--model", model, prompt], cwd=area, env=environment, stdin=subprocess.DEVNULL, capture_output=True, timeout=210)
     (area / "events.jsonl").write_bytes(process.stdout)
     (area / "stderr.log").write_bytes(process.stderr)

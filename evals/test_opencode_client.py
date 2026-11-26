@@ -1,13 +1,32 @@
 """Check isolated OpenCode configuration and actual event conversion."""
 from pathlib import Path
+import argparse
+import json
+import os
+import subprocess
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from opencode_client import configuration, completed_calls, openai_transport
+from opencode_client import configuration, completed_calls, openai_transport, run
 
 
 class OpenCodeClientTests(unittest.TestCase):
+    def test_effective_input_preserves_exact_utf8_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home=Path(directory)
+            auth=home/".local/share/opencode/auth.json"
+            auth.parent.mkdir(parents=True)
+            auth.write_text(json.dumps({"deepseek":{"type":"api","key":"test-credential-value"}}))
+            schema=home/"schema.json";schema.write_text('{"type":"object"}')
+            args=argparse.Namespace(c="mcp_servers={}",o=str(home/"answer.json"),schema=str(schema),prompt="First line.\nSecond line.")
+            process=subprocess.CompletedProcess([],0,b'{"type":"text","part":{"text":"{\\"ready\\":true}"}}\n',b'')
+            with patch.object(Path,"home",return_value=home),patch.dict(os.environ,{"SHOPAGENT_EVAL_MODEL":"deepseek/deepseek-flash"}),patch("opencode_client.executable",return_value=Path("opencode")),patch("opencode_client.subprocess.run",return_value=process):
+                self.assertEqual(run(args),0)
+            self.assertNotIn(b"\r\n",(home/"answer.opencode/effective-input.txt").read_bytes())
+
     def test_openai_uses_configured_key_before_auth_store(self):
         base, key = openai_transport({"provider":{"openai":{"options":{"baseURL":"https://api.example.test/v1","apiKey":"configured-test-value"}}}}, {"key":"stored-test-value"}, {})
         self.assertEqual((base,key),("https://api.example.test/v1","configured-test-value"))

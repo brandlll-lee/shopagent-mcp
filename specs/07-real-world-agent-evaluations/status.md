@@ -27,3 +27,5 @@ The old 96/96 score belongs to Spec 06's guided conditions. New goal-based resul
 The initial model pilot selected an older auth-store entry and received HTTP 401. A test now verifies the configured credential's precedence. The corrected pilot succeeded. An official-endpoint pilot was stopped after the user's transport clarification. No normal configuration was edited.
 
 The first reference preflight used the wrong product-read argument. The corrected reference preflight passed all twenty cases. Reference scripts prove fixture and grader reachability. They are not model evaluations. Both preflight records are retained.
+
+The first development batch was stopped after three invalid executions. Windows newline conversion changed recorded input bytes. A failing adapter test reproduced it. The adapter now saves exact UTF-8 bytes. All planned entries and prior records remain available. Disposable sessions were revoked. A new candidate will run the full development set.
