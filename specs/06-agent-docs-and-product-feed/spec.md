@@ -1,6 +1,6 @@
 # Spec 06: Agent Documentation and Product Feed
 
-Status: In Progress. The user approved the scope and full SDD, TDD, and EDD delivery on 2026-11-26.
+Status: Complete. SDD, TDD, EDD, hosted deployment, and acceptance passed on 2026-11-26. See [status.md](./status.md) and [verification](./evidence/verification.md).
 
 ## Goal
 

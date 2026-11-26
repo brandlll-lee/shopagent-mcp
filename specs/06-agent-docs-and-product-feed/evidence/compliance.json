@@ -1,6 +1,6 @@
 {
   "scope": "Current isolated OpenCode phase and current tracked/unignored files",
-  "scanned_files": 195,
+  "scanned_files": 196,
   "known_private_value_matches": 0,
   "isolation_checks": [
     {
@@ -15,6 +15,14 @@
       "suite": "checkout-evals",
       "attempts": 24,
       "isolated_attempt_records": 24,
+      "normal_client_files_unchanged": true,
+      "pre_execution_checks": "passed",
+      "credential_values_in_prompts_or_tool_arguments": 0
+    },
+    {
+      "suite": "payment-evals",
+      "attempts": 18,
+      "isolated_attempt_records": 18,
       "normal_client_files_unchanged": true,
       "pre_execution_checks": "passed",
       "credential_values_in_prompts_or_tool_arguments": 0
@@ -37,5 +45,6 @@
     }
   ],
   "raw_evidence": "ignored .local directory",
-  "payment_gate": "open after official DeepSeek balance failure"
+  "payment_gate": "passed",
+  "audited_attempts": 96
 }

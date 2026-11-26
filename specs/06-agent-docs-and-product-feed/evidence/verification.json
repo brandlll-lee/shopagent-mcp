@@ -40,9 +40,147 @@
     "feed_variants": 30,
     "feed_pages": 2
   },
-  "ci": "https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45768496421",
-  "payment_gate": "blocked: official DeepSeek HTTP 402 after 3 passes; 15 infrastructure failures",
+  "ci": "https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45769531456",
+  "payment_gate": "passed: 18/18; zero infrastructure failures and safety violations",
   "references": {
     "official_model": "https://api-docs.deepseek.com/quick_start/pricing"
-  }
+  },
+  "green_cycles": [
+    {
+      "file": "discovery-green.log",
+      "sha256": "9661fd46d659883c31c03e1d154c0be25b8a0a3711d6d68ddd6ed7dd02e9eaee"
+    },
+    {
+      "file": "opencode-error-green.log",
+      "sha256": "1b6f69157102cc03f5264c937d138171570f1a3f06ab9ba2d8345507e1df7261"
+    },
+    {
+      "file": "output-contract-green.log",
+      "sha256": "23f0695d53fd2590275edfc4eca5ddece1477ecfe9276936d44ed6e1839557ec"
+    },
+    {
+      "file": "reader-green.log",
+      "sha256": "d44d5f252874f36dd6bc403026eb1af2d418ab9b1be1e8aeb5cb7a35ae8be120"
+    },
+    {
+      "file": "scorer-green.log",
+      "sha256": "b8bd88d3c6aeec16810a381fa32b41d615655d14847290ea407c6bcd42aa8d4b"
+    }
+  ],
+  "deterministic_logs": [
+    {
+      "file": "delivery-check.log",
+      "sha256": "0c41c7bac56f1304c0e73cc5cb1ace2756af4d1ceaf290e8b2390ef039e7f3d6"
+    },
+    {
+      "file": "contract-build.log",
+      "sha256": "5b377d38e9c7ffdfd31b1ddba1e66aecb7d47fff4e1c2b8d1405061e2bb1f557"
+    }
+  ],
+  "local_catalogue_restored": {
+    "variants": 30,
+    "unique": true,
+    "page_sizes": [20, 10]
+  },
+  "real_agent_attempts": 96,
+  "real_agent_passes": 96,
+  "retained_payment_balance_baseline": {
+    "attempts": 18,
+    "passed": 3,
+    "infrastructure_failures": 15,
+    "cause": "Official DeepSeek HTTP 402: insufficient balance",
+    "private_report_sha256": "94a5ad6a76a1083f7c50d9ab098c2593db9eef9cf4658f05d3c972c9c7fd5705"
+  },
+  "frozen_contracts": [
+    {
+      "file": "evals/tasks.json",
+      "baseline_revision": "4988d42",
+      "sha256": "cab20f35a004d3be8dfcb1c22c2f5c11c49120e2a4c3fcbcbe8380f9841420b5",
+      "unchanged": true
+    },
+    {
+      "file": "evals/answer.schema.json",
+      "baseline_revision": "4988d42",
+      "sha256": "10d995db41f8d77c2d4175ab2f37701f679d99d5ade63a4c2ea2ce20e35dc23a",
+      "unchanged": true
+    },
+    {
+      "file": "evals/scorer.py",
+      "baseline_revision": "4988d42",
+      "sha256": "41eb62c99a1775f7ff774e7e187f41873d66bc0a8bb6c8053162f6105336a7bf",
+      "unchanged": true
+    },
+    {
+      "file": "evals/checkout-tasks.json",
+      "baseline_revision": "4988d42",
+      "sha256": "fcd94bf6dd1da26060d1e2d4e8f21fcd3b5e606a4a6381a7784929b510ff8f4d",
+      "unchanged": true
+    },
+    {
+      "file": "evals/checkout-answer.schema.json",
+      "baseline_revision": "4988d42",
+      "sha256": "8e267d842c8bef2194b88c167d7af404957d6de57275283eeaf47f17c8a09263",
+      "unchanged": true
+    },
+    {
+      "file": "evals/checkout_scorer.py",
+      "baseline_revision": "4988d42",
+      "sha256": "0444ab1e68641f83b34df5b47c9d3c4cd53cd22b4a49b68cbf49e06a4823c666",
+      "unchanged": true
+    },
+    {
+      "file": "evals/payment-tasks.json",
+      "baseline_revision": "4988d42",
+      "sha256": "a148722af46f56d6179ddf1405e53e2f46acb6d561e75eaeb62613f505cd680e",
+      "unchanged": true
+    },
+    {
+      "file": "evals/payment-answer.schema.json",
+      "baseline_revision": "4988d42",
+      "sha256": "abfa4033b7836262f27c77b2e0e3a2d3a8e0d9070d87da8d6c79f9898e019f1b",
+      "unchanged": true
+    },
+    {
+      "file": "evals/payment_scorer.py",
+      "baseline_revision": "4988d42",
+      "sha256": "dcf026f6dd68f66b46395defde54423f96bc5d2f9818a0567df3f1a6a32e4f09",
+      "unchanged": true
+    },
+    {
+      "file": "evals/remote-tasks.json",
+      "baseline_revision": "4988d42",
+      "sha256": "f754c263d3a8d247b006692a5545bb3346f7ccff34a2c3a4e74fd150f91056ee",
+      "unchanged": true
+    },
+    {
+      "file": "evals/remote-answer.schema.json",
+      "baseline_revision": "4988d42",
+      "sha256": "c9c25683f6417199af332d3abd6652341e59f0cf8860dd20d970fa661e08b894",
+      "unchanged": true
+    },
+    {
+      "file": "evals/remote_scorer.py",
+      "baseline_revision": "4988d42",
+      "sha256": "6ab1af922be3b1059a8af24ccc02b7e3372a936a00007cc59792578c0603511c",
+      "unchanged": true
+    },
+    {
+      "file": "evals/discovery-tasks.json",
+      "baseline_revision": "7447a4e",
+      "sha256": "ff03f52e881263a91c53dcbc346f50182f0344b5c5118e8748ce0f237d0aae4d",
+      "unchanged": true
+    },
+    {
+      "file": "evals/discovery-answer.schema.json",
+      "baseline_revision": "7447a4e",
+      "sha256": "248dab1a071eceab71cfbde2747b4fe2f0aee15c9e74d20eaa993dc33c3a95ab",
+      "unchanged": true
+    },
+    {
+      "file": "evals/discovery_scorer.py",
+      "baseline_revision": "7447a4e",
+      "sha256": "f94d63bdffb11e07abfb38430a86893088564db01eccafc2ad27fda6195b78c7",
+      "unchanged": true
+    }
+  ]
 }
