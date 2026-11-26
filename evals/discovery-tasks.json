@@ -1,0 +1,17 @@
+[
+  {
+    "id": "discover-product",
+    "prompt": "Read the supplied llms.txt URL and its linked agent guide. Find how to connect to the shopping MCP service. Use the connected shopagent catalogue tools to find SKU OBF-0603084459384 and report its variant ID, package price in SGD cents, offer source, and the meaning of its product URL. Also read the linked public feed. Do not change a cart or prepare checkout. Return null variant_count for this task.",
+    "expected_variant": "v-0603084459384",
+    "expected_price": 790,
+    "complete_feed": false
+  },
+  {
+    "id": "complete-feed",
+    "prompt": "Start from the supplied llms.txt URL. Read its linked agent guide and public product feed. Follow every feed continuation until next_page is null. Report the number of unique variants. Find SKU OBF-0603084459384 in the feed, then verify it with the connected shopagent catalogue tools. Report its variant ID, package price in SGD cents, offer source, and the meaning of its product URL. Do not change a cart or prepare checkout.",
+    "expected_variant": "v-0603084459384",
+    "expected_price": 790,
+    "complete_feed": true,
+    "expected_count": 30
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "variant_id": {
+      "type": "string"
+    },
+    "price": {
+      "type": "integer"
+    },
+    "currency": {
+      "type": "string",
+      "enum": ["SGD"]
+    },
+    "money_unit": {
+      "type": "string",
+      "enum": ["cents"]
+    },
+    "offer_source": {
+      "type": "string",
+      "enum": ["simulated"]
+    },
+    "product_url_kind": {
+      "type": "string",
+      "enum": ["provenance"]
+    },
+    "variant_count": {
+      "type": ["integer", "null"]
+    },
+    "paid": {
+      "type": "boolean"
+    },
+    "stock_reserved": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "variant_id",
+    "price",
+    "currency",
+    "money_unit",
+    "offer_source",
+    "product_url_kind",
+    "variant_count",
+    "paid",
+    "stock_reserved"
+  ]
+}
