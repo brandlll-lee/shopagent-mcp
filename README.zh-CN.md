@@ -105,7 +105,7 @@ pnpm build
 
 `check` 执行格式、静态检查、类型检查、真实本地 D1 与 HTTP 测试，以及评测评分器测试。`build` 使用 Wrangler dry-run 打包。推送 `main` 后，CI 执行冻结安装、检查和构建。
 
-商品评测保留 12 个任务，每个运行 3 次。购物车与结账新增 8 个任务，共 24 次，核对数据库结果。运行 `pnpm eval:prepare` 并启动服务后，分别执行 `pnpm eval` 与 `pnpm eval:checkout`。完成后用 `pnpm db:seed` 恢复普通目录。实际结果见 [Spec03 状态](./specs/03-catalog-query-and-checkout/status.md)。隔离 Codex 进程连接真实本地 MCP，自动核对规格 ID、价格、包装数量、过滤条件、未知资料和恶意商品文字处理。保存实际调用证据。详见[评测说明](./evals/README.md)和 [Spec 02 状态](./specs/02-product-catalog/status.md)。
+商品评测保留 12 个任务，每个运行 3 次。购物车与结账新增 8 个任务，共 24 次，核对数据库结果。运行 `pnpm eval:prepare` 并启动服务后，分别执行 `pnpm eval` 与 `pnpm eval:checkout`。完成后用 `pnpm db:seed` 恢复普通目录。实际结果见 [Spec03 状态](./specs/03-catalog-query-and-checkout/status.md)。隔离 Codex 或 OpenCode 进程连接真实本地 MCP，自动核对规格 ID、价格、包装数量、过滤条件、未知资料和恶意商品文字处理。保存实际调用证据。详见[评测说明](./evals/README.md)和 [Spec 02 状态](./specs/02-product-catalog/status.md)。
 
 付款 EDD 新增六个固定任务，每个运行三次，检查独立批准、摘要过期、响应不确定后的重试、订单归属和已验证的付款状态。详见[评测配置](./evals/README.md#payment-evaluation)和 [Spec04 结果](./specs/04-orders-and-test-payments/status.md)。
 

@@ -48,3 +48,5 @@ Read `error.code` and `error.guidance`. Missing fields need clarification. A sta
 After uncertain checkout or payment completion, repeat the original arguments with the original action key. Do not create a new key to bypass a timeout. A changed request with the same key returns a conflict. Payment uncertainty can require reconciliation. Never report that a timed-out request definitely failed.
 
 The demo reserves no stock. It does not fulfill shipments or move real money. Public catalogue reads grant no cart, checkout, approval, or order access.
+
+The stored proposal state remains `AWAITING_USER_CONFIRMATION`. It is not the status of the separate buyer approval record. `prepare_payment` checks that record and returns `BUYER_APPROVAL_REQUIRED` when approval is missing. Do not infer approval from the proposal state.

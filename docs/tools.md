@@ -101,7 +101,7 @@ Input: `product`, a product ID, product slug, variant slug, or SKU returned by s
 
 ## Errors and transport
 
-Domain failures have `ok: false` and `error: {code, message, guidance}`. Codes are `INVALID_INPUT`, `PRODUCT_NOT_FOUND`, and `CATALOG_UNAVAILABLE`. MCP marks domain failures with `isError: true`. Successful results satisfy the declared output schema and have both structured content and equivalent text content. The SDK handles malformed calls, unknown tools, and input-schema rejections; not every SDK rejection has the application error shape.
+Domain failures have `ok: false` and `error: {code, message, guidance}`. Codes are `INVALID_INPUT`, `PRODUCT_NOT_FOUND`, and `CATALOG_UNAVAILABLE`. MCP marks domain failures with `isError: true`. Each tool's declared output schema covers its success and business-failure results. Both have structured content and equivalent text content. The SDK handles malformed calls, unknown tools, and input-schema rejections; not every SDK rejection has the application error shape.
 
 REST operations call the same functions:
 
