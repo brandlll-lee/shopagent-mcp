@@ -86,7 +86,7 @@ def run(task, repetition):
     return result
 
 
-with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
+with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
     futures = [executor.submit(run, task, repetition) for repetition in range(1, 4) for task in tasks]
     results = [future.result() for future in futures]
 after = hashlib.sha256(config_path.read_bytes()).hexdigest()

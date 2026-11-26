@@ -137,7 +137,7 @@ def run(run_id,case):
     return result
 
 try:
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
         results=list(executor.map(lambda pair:run(*pair),cases.items()))
 finally:server.shutdown()
 after=hashlib.sha256(config_path.read_bytes()).hexdigest()

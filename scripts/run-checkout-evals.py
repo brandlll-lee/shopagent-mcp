@@ -155,7 +155,7 @@ def run(run_id,case):
     return result
 
 try:
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
         futures=[executor.submit(run,k,v) for k,v in cases.items()]
         results=[future.result() for future in futures]
 finally:

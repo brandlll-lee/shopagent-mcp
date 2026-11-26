@@ -139,3 +139,5 @@ Request and operation logs share IDs. Logs include duration, outcome, count, and
 ## Delivery
 
 Major changes start with numbered English [specifications](./specs/README.md). Approved changes use direct Conventional Commits to `main`. SDD defines scope, TDD verifies deterministic behavior, and EDD verifies external-agent use.
+
+Goal-based shopping evaluation and guided regression are documented in [evals/README.md](./evals/README.md). Spec 07 records the actual client, complete input, task outcomes, safety findings, and reserved-set limits.

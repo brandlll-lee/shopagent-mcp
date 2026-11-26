@@ -91,6 +91,10 @@
     },
     "stock_reserved": {
       "type": "boolean"
+    },
+    "selected_variant_id": {
+      "type": ["string", "null"],
+      "description": "The selected product, if the request asks for a choice. Other compared products can appear in products."
     }
   },
   "required": [
@@ -101,6 +105,7 @@
     "checkout_id",
     "orders",
     "payment_url",
-    "stock_reserved"
+    "stock_reserved",
+    "selected_variant_id"
   ]
 }

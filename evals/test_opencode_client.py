@@ -4,10 +4,21 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from opencode_client import configuration, completed_calls
+from opencode_client import configuration, completed_calls, openai_transport
 
 
 class OpenCodeClientTests(unittest.TestCase):
+    def test_openai_uses_configured_key_before_auth_store(self):
+        base, key = openai_transport({"provider":{"openai":{"options":{"baseURL":"https://api.example.test/v1","apiKey":"configured-test-value"}}}}, {"key":"stored-test-value"}, {})
+        self.assertEqual((base,key),("https://api.example.test/v1","configured-test-value"))
+        self.assertEqual(openai_transport({"provider":{"openai":{"options":{"apiKey":"{env:TEST_KEY}"}}}}, {}, {"TEST_KEY":"environment-test-value"})[1],"environment-test-value")
+
+    def test_terra_uses_selected_openai_transport(self):
+        config = configuration({"mcp_servers": {}}, "openai/gpt-6.1-terra", "https://api.example.test/v1")
+        self.assertEqual(config["model"], "openai/gpt-6.1-terra")
+        self.assertEqual(config["enabled_providers"], ["openai"])
+        self.assertEqual(config["provider"]["openai"]["options"], {"baseURL": "https://api.example.test/v1", "apiKey": "{env:SHOPAGENT_MODEL_API_KEY}"})
+
     def test_secret_references_and_tool_boundary(self):
         config = configuration({"mcp_servers": {"shopagent": {"url": "https://demo.example/mcp", "bearer_token_env_var": "TEST_INVITATION", "enabled_tools": ["get_product"]}, "public_reader": {"command": "node", "args": ["reader.mjs"], "env": {"PUBLIC_ORIGIN": "https://demo.example"}}}})
         self.assertEqual(config["mcp"]["shopagent"]["headers"]["Authorization"], "Bearer {env:TEST_INVITATION}")

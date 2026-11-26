@@ -34,7 +34,8 @@
     "session:revoke": "node scripts/session-revoke.mjs",
     "test:operators": "node --test scripts/operator.test.mjs scripts/discovery-reader.test.mjs",
     "eval:remote": "python scripts/run-remote-evals.py",
-    "eval:discovery": "python scripts/run-discovery-evals.py"
+    "eval:discovery": "python scripts/run-discovery-evals.py",
+    "eval:goal": "python scripts/run-goal-evals.py"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",

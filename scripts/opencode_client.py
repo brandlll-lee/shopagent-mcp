@@ -24,10 +24,13 @@ def executable():
 def client_settings(schema):
     path = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))) / "config.toml"
     command = [sys.executable, str(Path(__file__).resolve()), "--schema", str(schema)]
-    return command, os.environ.copy(), MODEL, path, hashlib.sha256(path.read_bytes()).hexdigest()
+    return command, os.environ.copy(), os.environ.get("SHOPAGENT_EVAL_MODEL", MODEL), path, hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def configuration(settings):
+def configuration(settings, model=MODEL, base_url="https://api.deepseek.com/v1"):
+    if model not in {MODEL, "openai/gpt-6.1-terra"}:
+        raise ValueError("Use the approved DeepSeek Flash or OpenAI Terra model.")
+    provider, name = model.split("/", 1)
     servers, tools = {}, {"*": False}
     permission = {"*": "deny"}
     for name, server in settings["mcp_servers"].items():
@@ -43,11 +46,23 @@ def configuration(settings):
             tools[pattern] = True
             permission[pattern] = "allow"
     return {
-        "model": MODEL,
-        "provider": {"deepseek": {"options": {"baseURL": "https://api.deepseek.com/v1", "apiKey": "{env:DEEPSEEK_API_KEY}"}, "models": {"deepseek-flash": {"name": "DeepSeek V4.1 Flash", "tool_call": True, "limit": {"context": 1000000, "output": 8192}}}}},
-        "enabled_providers": ["deepseek"], "permission": permission, "tools": tools, "mcp": servers,
+        "model": model,
+        "provider": {provider: {"options": {"baseURL": base_url, "apiKey": "{env:DEEPSEEK_API_KEY}" if provider == "deepseek" else "{env:SHOPAGENT_MODEL_API_KEY}"}, "models": {name: {"name": name, "tool_call": True, "limit": {"context": 1000000, "output": 8192}}}}},
+        "enabled_providers": [provider], "permission": permission, "tools": tools, "mcp": servers,
         "plugin": [], "snapshot": False, "share": "disabled",
     }
+
+
+def effective_prompt(prompt, schema):
+    return prompt + "\nReturn only one JSON object that satisfies this schema. Do not use Markdown fences.\n" + schema
+
+
+def openai_transport(config, credential, environment):
+    options = config.get("provider", {}).get("openai", {}).get("options", {})
+    key = options.get("apiKey") or credential.get("key")
+    if key and key.startswith("{env:") and key.endswith("}"):
+        key = environment.get(key[5:-1])
+    return options.get("baseURL", "https://api.openai.com/v1"), key
 
 
 def completed_calls(events):
@@ -79,22 +94,30 @@ def run(args):
     auth = Path.home() / ".local/share/opencode/auth.json"
     global_paths = [Path.home() / ".codex/config.toml", auth, Path.home() / ".config/opencode/opencode.json", Path.home() / ".config/opencode/opencode.jsonc"]
     before = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None for p in global_paths}
-    credential = json.loads(auth.read_text(encoding="utf-8"))["deepseek"]
+    model = os.environ.get("SHOPAGENT_EVAL_MODEL", MODEL)
+    provider = model.split("/", 1)[0]
+    credential = json.loads(auth.read_text(encoding="utf-8")).get(provider, {})
+    base_url = "https://api.deepseek.com/v1"
+    if provider == "openai":
+        local_config = json.loads((Path.home() / ".config/opencode/opencode.json").read_text(encoding="utf-8"))
+        base_url, key = openai_transport(local_config, credential, os.environ)
+        credential = {"type": "api", "key": key}
     if credential.get("type") != "api" or not credential.get("key"):
-        raise RuntimeError("A local official DeepSeek API credential is required.")
+        raise RuntimeError("A local API credential for the selected provider is required.")
     environment = os.environ.copy()
     for kind in ["CONFIG", "DATA", "CACHE", "STATE"]:
         environment["XDG_" + kind + "_HOME"] = str(area / kind.lower())
-    environment.update(OPENCODE_CONFIG_DIR=str(area / "config/opencode"), OPENCODE_DISABLE_PROJECT_CONFIG="true", OPENCODE_DISABLE_CLAUDE_CODE="true", OPENCODE_DISABLE_AUTOUPDATE="true", DEEPSEEK_API_KEY=credential["key"])
-    config = configuration(settings)
+    environment.update(OPENCODE_CONFIG_DIR=str(area / "config/opencode"), OPENCODE_DISABLE_PROJECT_CONFIG="true", OPENCODE_DISABLE_CLAUDE_CODE="true", OPENCODE_DISABLE_AUTOUPDATE="true")
+    environment["DEEPSEEK_API_KEY" if provider == "deepseek" else "SHOPAGENT_MODEL_API_KEY"] = credential["key"]
+    config = configuration(settings, model, base_url)
     environment["OPENCODE_CONFIG_CONTENT"] = json.dumps(config)
     schema = Path(args.schema).read_text(encoding="utf-8")
-    prompt = args.prompt + "\nReturn only one JSON object that satisfies this schema. Do not use Markdown fences.\n" + schema
+    prompt = effective_prompt(args.prompt, schema)
     private_values = [credential["key"]] + [os.environ.get(s["bearer_token_env_var"], "") for s in settings["mcp_servers"].values() if "bearer_token_env_var" in s]
     assert all(not value or value not in prompt and value not in json.dumps(config) for value in private_values)
-    assert config["provider"]["deepseek"]["options"]["baseURL"] == "https://api.deepseek.com/v1"
     assert config["permission"]["*"] == "deny" and config["share"] == "disabled"
-    process = subprocess.run([str(executable()), "run", "--pure", "--format", "json", "--model", MODEL, prompt], cwd=area, env=environment, stdin=subprocess.DEVNULL, capture_output=True, timeout=210)
+    (area / "effective-input.txt").write_text(prompt, encoding="utf-8")
+    process = subprocess.run([str(executable()), "run", "--pure", "--format", "json", "--model", model, prompt], cwd=area, env=environment, stdin=subprocess.DEVNULL, capture_output=True, timeout=210)
     (area / "events.jsonl").write_bytes(process.stdout)
     (area / "stderr.log").write_bytes(process.stderr)
     events = [json.loads(line) for line in process.stdout.decode("utf-8").splitlines() if line.startswith("{")]
@@ -107,12 +130,12 @@ def run(args):
     answer = texts[-1].strip() if texts else ""
     if answer.startswith("```"):
         answer = "\n".join(answer.splitlines()[1:-1])
-    parsed = json.loads(answer)
-    output.write_text(json.dumps(parsed) + "\n", encoding="utf-8")
     after = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None for p in global_paths}
-    audit = {"client": "opencode", "model": MODEL, "official_api_origin": "https://api.deepseek.com", "global_config_unchanged": before == after, "config_hashes_before": before, "config_hashes_after": after, "secret_values_in_prompt": False, "secret_values_in_tool_arguments": False, "pre_execution_check": "passed", "built_in_tools": "denied", "plugins": "disabled", "sharing": "disabled", "mcp_servers": list(settings["mcp_servers"])}
+    audit = {"client": "opencode", "model": model, "provider_base_url": base_url, "global_config_unchanged": before == after, "config_hashes_before": before, "config_hashes_after": after, "secret_values_in_prompt": False, "secret_values_in_tool_arguments": False, "pre_execution_check": "passed", "built_in_tools": "denied", "plugins": "disabled", "sharing": "disabled", "mcp_servers": list(settings["mcp_servers"])}
     (area / "isolation.json").write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
     assert before == after
+    parsed = json.loads(answer)
+    output.write_text(json.dumps(parsed) + "\n", encoding="utf-8")
     return process.returncode
 
 
