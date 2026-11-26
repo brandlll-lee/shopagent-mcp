@@ -61,10 +61,15 @@ export const confirmationSchema = reviewTokenSchema.extend({
   snapshot_digest: z.string().regex(/^[a-f0-9]{64}$/),
   expected_total: z.number().int().min(50).max(99_999_999),
 });
-export type PaymentFailure = {
-  ok: false;
-  error: { code: string; message: string; guidance: string };
-};
+export const paymentFailureSchema = z.object({
+  ok: z.literal(false),
+  error: z.object({
+    code: z.string(),
+    message: z.string(),
+    guidance: z.string(),
+  }),
+});
+export type PaymentFailure = z.infer<typeof paymentFailureSchema>;
 export function paymentFailure(
   code: string,
   message: string,

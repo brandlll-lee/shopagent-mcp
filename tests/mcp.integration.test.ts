@@ -11,8 +11,32 @@ import {
   vi,
 } from "vitest";
 import { version } from "../package.json";
+import { CfWorkerJsonSchemaValidator } from "@modelcontextprotocol/client/validators/cf-worker";
 
 const clients: Client[] = [];
+const outputValidator = new CfWorkerJsonSchemaValidator();
+
+it("declares business failures in the published output contract", async () => {
+  const client = await connect();
+  for (const tool of (await client.listTools()).tools) {
+    if (!["get_product", "get_order", "get_cart"].includes(tool.name)) continue;
+    if (!tool.outputSchema) throw new Error("Output schema is required.");
+    const validate = outputValidator.getValidator(tool.outputSchema);
+    const result = await client.callTool({
+      name: tool.name,
+      arguments:
+        tool.name === "get_product"
+          ? { product: "missing" }
+          : tool.name === "get_order"
+            ? { order_id: "missing" }
+            : {},
+    });
+    expect(result.isError).toBe(true);
+    expect(validate(result.structuredContent).valid).toBe(true);
+    expect(validate({ ok: true }).valid).toBe(false);
+    expect(validate({ ok: false }).valid).toBe(false);
+  }
+});
 restoreAfterEach(() => vi.restoreAllMocks());
 
 afterEach(async () => {

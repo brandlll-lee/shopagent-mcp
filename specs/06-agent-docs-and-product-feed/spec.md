@@ -76,6 +76,8 @@ Record actual HTTP reads, requested links, MCP calls, returned facts, and the fi
 
 ### REQ-008: Deliver with traceable checks
 
+The user-selected OpenCode client validates declared MCP output schemas. Each existing tool must declare its actual success and domain-failure result. Preserve structured business errors, error codes, ownership rules, and tool effects. Verify both result branches and reject malformed results. This compatibility correction is required for the existing regression gates.
+
 Use SDD, TDD, and EDD. Keep specification documents in English. Preserve bilingual README links. Use the existing direct-main Conventional Commit workflow after implementation is approved.
 
 Run `pnpm check`, `pnpm build`, the new agent gate, and the existing four agent suites. Extend hosted smoke checks for both public endpoints while retaining protected MCP and Agent REST checks. Record actual hosted CI and deployment results. Keep status open until required checks pass.
