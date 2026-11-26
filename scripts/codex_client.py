@@ -10,7 +10,7 @@ def client_settings(schema):
     path = pathlib.Path(os.environ.get("CODEX_HOME",str(pathlib.Path.home()/".codex")))/"config.toml"
     config = tomllib.loads(path.read_text(encoding="utf-8"))
     environment = os.environ.copy()
-    model = config.get("model","gpt-6.1-sol")
+    model = os.environ.get("SHOPAGENT_EVAL_MODEL") or config.get("model","gpt-6.1-sol")
     name = config.get("model_provider","openai")
     provider = config.get("model_providers",{}).get(name)
     command = [shutil.which("codex.cmd") or shutil.which("codex"),"exec","--ignore-user-config","--ephemeral","--sandbox","read-only","--json","--color","never","-m",model,"-c","features.shell_tool=false","-c","features.multi_agent=false","-c",'web_search="disabled"',"-c",'model_reasoning_effort="low"',"--output-schema",str(schema)]
