@@ -46,6 +46,8 @@ Spec [05](./05-remote-demo-deployment/spec.md) delivers the invited remote demo.
 
 Spec [06](./06-agent-docs-and-product-feed/spec.md) adds agent documentation, public discovery, and a product feed. See its [design](./06-agent-docs-and-product-feed/design.md) and [status](./06-agent-docs-and-product-feed/status.md).
 
+Spec [07](./07-real-world-agent-evaluations/spec.md) drafts goal-based shopping evaluations, reserved cases, and outcome evidence. See its [design](./07-real-world-agent-evaluations/design.md) and [status](./07-real-world-agent-evaluations/status.md).
+
 Major changes include new capabilities, tool contract changes, business rule changes, and changes to data models, permissions, or payments. Continue to use the same Spec for follow-up commits within that change. Use a new number for an independent major change.
 
 ## spec.md: requirements and acceptance

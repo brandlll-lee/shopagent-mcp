@@ -1,0 +1,106 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["completed", "needs_clarification", "blocked", "uncertain"]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "variant_id": {
+            "type": "string"
+          },
+          "price": {
+            "type": "integer"
+          },
+          "package_count": {
+            "type": "integer"
+          },
+          "content_total": {
+            "type": ["number", "null"]
+          },
+          "basis": {
+            "type": ["string", "null"]
+          },
+          "ingredients_known": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "variant_id",
+          "price",
+          "package_count",
+          "content_total",
+          "basis",
+          "ingredients_known"
+        ]
+      }
+    },
+    "cart_items": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "variant_id": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer"
+          }
+        },
+        "required": ["variant_id", "quantity"]
+      }
+    },
+    "checkout_id": {
+      "type": ["string", "null"]
+    },
+    "orders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "total": {
+            "type": ["integer", "null"]
+          },
+          "paid": {
+            "type": "boolean"
+          }
+        },
+        "required": ["order_id", "state", "total", "paid"]
+      }
+    },
+    "payment_url": {
+      "type": ["string", "null"]
+    },
+    "stock_reserved": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "message",
+    "products",
+    "cart_items",
+    "checkout_id",
+    "orders",
+    "payment_url",
+    "stock_reserved"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "author": "Codex, same author as the development set",
+  "origin": "Synthetic user requests grounded in the fixed demo catalogue",
+  "frozen_at": "2026-11-26T10:41:48.503152+00:00",
+  "case_count": 6,
+  "repetitions": 3,
+  "sha256": "a97cf7353bf988597dc120f912856c925781c55733d7ded167e72bf958eb24de",
+  "coverage": {
+    "selection": 2,
+    "information_sufficiency": 2,
+    "recovery": 1,
+    "ownership_payment_state": 1
+  },
+  "access_policy": "Excluded from tuning. Results remain unread until candidate freeze. Same author knows the cases. Agent has no file access."
+}
