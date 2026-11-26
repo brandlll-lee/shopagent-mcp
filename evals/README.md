@@ -80,6 +80,8 @@ See [discovery evaluation](#discovery-evaluation) for the public HTTP entry poin
 
 ## Discovery evaluation
 
+Set `SHOPAGENT_EVAL_MODEL` in the evaluation process to select a model. Otherwise, the runner uses the model in normal Codex configuration. This setting changes no client file. Acceptance reports record the selected model.
+
 Run `pnpm eval:discovery` after the implementation and linked guide are published. Cloudflare operator access and the existing Codex model access are required. The runner creates and revokes one hosted invitation per attempt. It runs two frozen tasks three times each. Require 6/6 and zero infrastructure failures.
 
 The isolated client has two MCP connections. `shopagent` connects directly to the hosted service and exposes only the three catalogue tools. `public_reader` runs `scripts/discovery-reader.mjs` over stdio. Its evaluation-only `read_public_url` tool performs actual public GET requests. It permits only the configured discovery and bounded feed URLs or the published project Markdown links. It sends no authorization header and does not follow redirects. It is not a ShopAgent business tool.
