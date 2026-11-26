@@ -33,6 +33,15 @@ class OpenCodeClientTests(unittest.TestCase):
         self.assertEqual(event["server"], "")
         self.assertEqual(event["tool"], "shell")
 
+    def test_business_failure_preserves_actual_error_event(self):
+        result = '{"ok":false,"error":{"code":"RESOURCE_NOT_FOUND","message":"Unavailable","guidance":"Use an owned order."}}'
+        events = [{"type": "tool_use", "part": {"tool": "shopagent_get_order", "state": {"status": "error", "input": {"order_id": "controlled-fixture"}, "error": result}}}]
+        calls = completed_calls(events)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0]["item"]["result"]["structured_content"]["error"]["code"], "RESOURCE_NOT_FOUND")
+        events[0]["part"]["state"]["error"] = "MCP transport unavailable"
+        self.assertEqual(completed_calls(events)[0]["item"]["result"]["structured_content"], {})
+
 
 if __name__ == "__main__":
     unittest.main()

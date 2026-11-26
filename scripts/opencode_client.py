@@ -55,12 +55,12 @@ def completed_calls(events):
     for event in events:
         part = event.get("part", {})
         state = part.get("state", {})
-        if event.get("type") != "tool_use" or state.get("status") != "completed":
+        if event.get("type") != "tool_use" or state.get("status") not in {"completed", "error"}:
             continue
         tool = part.get("tool", "")
         server = "public_reader" if tool.startswith("public_reader_") else "shopagent" if tool.startswith("shopagent_") else ""
         name = tool[len(server) + 1:] if server else tool
-        output = state.get("output", "")
+        output = state.get("output", "") if state["status"] == "completed" else state.get("error", "")
         try:
             result = json.loads(output) if isinstance(output, str) else output
         except ValueError:
