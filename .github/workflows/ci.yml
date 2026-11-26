@@ -58,5 +58,5 @@ jobs:
         run: pnpm exec wrangler d1 migrations apply shopagent-demo --remote --config wrangler.demo.jsonc
       - name: Deploy checked Worker
         run: pnpm exec wrangler deploy --config wrangler.demo.jsonc --message "GitHub main $GITHUB_SHA"
-      - name: Verify hosted health and MCP boundary
+      - name: Verify hosted discovery, feed, and MCP boundary
         run: node scripts/remote-smoke.mjs

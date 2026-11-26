@@ -1,6 +1,6 @@
 {
   "name": "shopagent-mcp",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "description": "An MCP server for AI-assisted shopping.",
   "type": "module",
@@ -32,8 +32,9 @@
     "eval:payment": "python scripts/run-payment-evals.py",
     "test:scale": "vitest run tests/catalog-scale.integration.test.ts --reporter=default --reporter=./scripts/scale-reporter.mjs",
     "session:revoke": "node scripts/session-revoke.mjs",
-    "test:operators": "node --test scripts/operator.test.mjs",
-    "eval:remote": "python scripts/run-remote-evals.py"
+    "test:operators": "node --test scripts/operator.test.mjs scripts/discovery-reader.test.mjs",
+    "eval:remote": "python scripts/run-remote-evals.py",
+    "eval:discovery": "python scripts/run-discovery-evals.py"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",

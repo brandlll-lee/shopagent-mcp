@@ -117,4 +117,12 @@ HTTP responses expose `X-Request-Id`. Application logs link HTTP and operation I
 
 ## Hosted access
 
-The hosted demo requires an unexpired invited bearer credential for discovery and every tool. Missing, expired, or revoked credentials return HTTP 401 before tool execution. Tool schemas remain shared with local MCP and REST. Ownership checks still apply to each cart, checkout, and order. A platform 429 gives Retry-After guidance. Retry uncertain writes with the original action key and arguments. See [deployment](./deployment.md) for the separate buyer-review and signed Stripe notification flow.
+The hosted demo requires an unexpired invited bearer credential for MCP tool discovery and every tool. Missing, expired, or revoked credentials return HTTP 401 before tool execution. Tool schemas remain shared with local MCP and REST. Ownership checks still apply to each cart, checkout, and order. A platform 429 gives Retry-After guidance. Retry uncertain writes with the original action key and arguments. See [deployment](./deployment.md) for the separate buyer-review and signed Stripe notification flow.
+
+## Public discovery and feed
+
+Use the [agent guide](./agent-guide.md) for the shopping flow. `GET /llms.txt` publishes platform instructions and links. `GET /products.json` returns the existing search-result contract from the shared D1 service. These two reads require no invitation. They do not change the MCP or Agent REST access policy.
+
+Feed input permits only decimal integer `page` (1–1000, default 1) and `limit` (1–20, default 20). Unknown or repeated parameters return 400 `INVALID_INPUT`. Order is package price ascending, then variant ID. Follow `next_page` until null with the same limit. A page returns at most `limit` products. An empty page is successful. Pagination is stable for an unchanged catalogue, not a transaction snapshot.
+
+Both public endpoints return `Cache-Control: no-store` and correlated request IDs. Other methods return 405 with `Allow: GET`. Host, Origin, and hosted rate limits still apply. A catalogue storage failure returns 503 `CATALOG_UNAVAILABLE`; discovery does not depend on D1. Caller credentials do not change feed contents.

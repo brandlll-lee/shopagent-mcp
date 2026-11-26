@@ -60,6 +60,8 @@ List versions with `pnpm exec wrangler versions list --config wrangler.demo.json
 
 ## Remote acceptance
 
+The public [discovery document](https://shopagent-mcp-demo.xlee33333.workers.dev/llms.txt) and [product feed](https://shopagent-mcp-demo.xlee33333.workers.dev/products.json) support GET without an invitation. They retain the configured host, Origin checks, and platform limiter. Feed reads use current D1 facts and `Cache-Control: no-store`. MCP and Agent REST remain invitation-protected. See the [agent guide](./agent-guide.md) for bounds and the shopping flow. CI smoke checks the complete ordinary feed and published documentation.
+
 Run `pnpm eval:remote --paid-fixture .local/spec05/acceptance-private.json` after independently approving and paying a real remote Sandbox order. Four frozen tasks run three times each. Codex connects directly to hosted MCP. Cart cases use new invitations. The retained paid-order owner is used only for reads. Revoke evaluation invitations after each attempt. The runner checks actual MCP results and owned backend reads. Required gate: 12/12, no infrastructure failure, and unchanged normal Codex configuration.
 
 Run the three existing local suites separately: catalogue 36 attempts, checkout 24, payments 18. Preserve the original tasks and gates. See [evaluation instructions](../evals/README.md). Real Inspector, buyer-browser payment, Stripe direct delivery, replay, remote SQL, CI, and safe trace checks complete the acceptance evidence.

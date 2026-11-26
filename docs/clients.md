@@ -1,5 +1,7 @@
 # MCP clients
 
+For the task flow, start with the [agent guide](./agent-guide.md). Public `/llms.txt` links to instructions and `/products.json`. These two GET endpoints need no invitation. MCP tool discovery and business calls retain their existing access rules.
+
 Run `pnpm db:setup`, then `pnpm dev`. Keep the Worker running. Endpoint: `http://127.0.0.1:8787/mcp`.
 
 ## MCP Inspector

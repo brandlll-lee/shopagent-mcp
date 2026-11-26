@@ -6,7 +6,9 @@ An MCP server for product search, session-owned carts, checkout proposals, and v
 
 ## Hosted demo
 
-The invited demo is at **https://shopagent-mcp-demo.xlee33333.workers.dev/mcp**. Ask the operator for a private 24-hour bearer credential. Discovery and business calls require it. Configure it through your client's private header or environment setting. The demo uses manual bearer configuration. It does not implement MCP OAuth. Health is public at `/health`.
+The invited demo is at **https://shopagent-mcp-demo.xlee33333.workers.dev/mcp**. Ask the operator for a private 24-hour bearer credential. MCP tool discovery and business calls require it. Configure it through your client's private header or environment setting. The demo uses manual bearer configuration. It does not implement MCP OAuth. Health is public at `/health`.
+
+Public [discovery instructions](https://shopagent-mcp-demo.xlee33333.workers.dev/llms.txt) link to the [agent guide](./docs/agent-guide.md) and the [product feed](https://shopagent-mcp-demo.xlee33333.workers.dev/products.json). Feed reads need no invitation. The feed uses the same D1 facts as MCP. Follow `next_page` to read all 30 variants. Prices, stock, and delivery are simulated. Read current tool facts before checkout.
 
 Local setup remains available below. See [deployment and recovery](./docs/deployment.md) for separate cloud D1, invitation revocation, Stripe Sandbox setup, CI deployment, and remote evaluation. Offers are simulated. Payments use Sandbox only.
 
@@ -106,6 +108,8 @@ pnpm build
 Agent evaluation retains twelve catalogue tasks with three attempts each. Eight checkout tasks add twenty-four attempts with final database checks. Run `pnpm eval:prepare`, start the Worker, then run `pnpm eval` and `pnpm eval:checkout`. Run `pnpm db:seed` afterward to restore the normal catalogue. See [Spec 03 status](./specs/03-catalog-query-and-checkout/status.md) for the cart and checkout baseline. It uses real isolated Codex processes and the local MCP HTTP endpoint. It checks IDs, prices, package quantities, constraints, unknown facts, shopping-list mapping, and untrusted product text. It records calls and scores observable outcomes. See [evaluation instructions](./evals/README.md) and [Spec 02 status](./specs/02-product-catalog/status.md) for actual execution results.
 
 Payment EDD adds six fixed tasks with three attempts each. It checks independent approval, stale quotes, uncertain-result replay, ownership, and verified paid state. See [evaluation setup](./evals/README.md#payment-evaluation) and [Spec 04 results](./specs/04-orders-and-test-payments/status.md).
+
+Discovery EDD adds two tasks with three attempts each. It records actual public HTTP reads and direct authenticated catalogue MCP calls. See [discovery evaluation](./evals/README.md#discovery-evaluation).
 
 ## Project structure
 

@@ -10,6 +10,8 @@
 
 云端使用独立 D1。下方仍可按步骤本地运行。主分支先通过 CI 检查，再自动部署并验证线上接口。详见[部署与恢复说明](./docs/deployment.md)，包含凭证撤销、Stripe Sandbox、密钥和远程评测。商品报价为模拟数据，付款只用测试环境。
 
+公开的[发现文档](https://shopagent-mcp-demo.xlee33333.workers.dev/llms.txt)链接到[Agent 使用指南](./docs/agent-guide.md)和[商品 feed](https://shopagent-mcp-demo.xlee33333.workers.dev/products.json)。读取这些公开资料不需要邀请。MCP 工具发现和业务调用仍需凭证。Feed 与 MCP 共用 D1 商品数据。跟随 `next_page` 可读完 30 个规格。结账前须通过工具重新查询。
+
 ## 商品数据
 
 目录包含来自 Open Beauty Facts 的 30 条真实包装记录。目前为 30 个商品、30 个规格，涵盖洗发水、香皂、牙膏、面霜和除味产品。保留来源名称、品牌、容量、成分和条码。**价格、库存和配送时间均为模拟数据。** 商品链接用于查阅来源，不是付款链接。
@@ -106,6 +108,8 @@ pnpm build
 商品评测保留 12 个任务，每个运行 3 次。购物车与结账新增 8 个任务，共 24 次，核对数据库结果。运行 `pnpm eval:prepare` 并启动服务后，分别执行 `pnpm eval` 与 `pnpm eval:checkout`。完成后用 `pnpm db:seed` 恢复普通目录。实际结果见 [Spec03 状态](./specs/03-catalog-query-and-checkout/status.md)。隔离 Codex 进程连接真实本地 MCP，自动核对规格 ID、价格、包装数量、过滤条件、未知资料和恶意商品文字处理。保存实际调用证据。详见[评测说明](./evals/README.md)和 [Spec 02 状态](./specs/02-product-catalog/status.md)。
 
 付款 EDD 新增六个固定任务，每个运行三次，检查独立批准、摘要过期、响应不确定后的重试、订单归属和已验证的付款状态。详见[评测配置](./evals/README.md#payment-evaluation)和 [Spec04 结果](./specs/04-orders-and-test-payments/status.md)。
+
+新增发现评测有两个任务，各执行三次。评分检查真实 HTTP 读取和认证 MCP 商品调用。详见[发现评测](./evals/README.md#discovery-evaluation)。
 
 ## 项目结构
 

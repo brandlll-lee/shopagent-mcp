@@ -74,4 +74,16 @@ Raw prompts, controlled contact details, client output, and full traces stay und
 
 ## Remote evaluation
 
+See [discovery evaluation](#discovery-evaluation) for the public HTTP entry points.
+
 `pnpm eval:remote --paid-fixture .local/spec05/acceptance-private.json` runs the four frozen tasks in `remote-tasks.json` three times through direct hosted MCP. `remote-answer.schema.json` fixes the answer contract. `remote_scorer.py` checks actual client tool results and final owned backend reads. Cart attempts get separate expiring invitations; each is revoked afterward. Paid-order checks read the retained independently paid Sandbox fixture. No buyer capability or payment action is given to these agents. The gate is 12/12 with zero infrastructure failures and unchanged normal Codex configuration. Raw evidence stays under ignored `.local/remote-evals/`. Publish sanitized summaries under Spec 05.
+
+## Discovery evaluation
+
+Run `pnpm eval:discovery` after the implementation and linked guide are published. Cloudflare operator access and the existing Codex model access are required. The runner creates and revokes one hosted invitation per attempt. It runs two frozen tasks three times each. Require 6/6 and zero infrastructure failures.
+
+The isolated client has two MCP connections. `shopagent` connects directly to the hosted service and exposes only the three catalogue tools. `public_reader` runs `scripts/discovery-reader.mjs` over stdio. Its evaluation-only `read_public_url` tool performs actual public GET requests. It permits only the configured discovery and bounded feed URLs or the published project Markdown links. It sends no authorization header and does not follow redirects. It is not a ShopAgent business tool.
+
+The scorer checks successful HTTP bodies, their hashes, observed client reads, guide and interface links, feed continuation, unique variant count, licence and simulated-offer terms, matching MCP facts, and the final structured answer. Writes and false paid or reserved claims fail. Deterministic scorer and reader tests run in `pnpm check`.
+
+Private bodies, calls, timings, answers, model, client version, configuration hashes, and task/schema/scorer digests are saved under ignored `.local/discovery-evals/`. Normal Codex configuration stays unchanged. Publish only sanitized evidence in Spec 06. Run the existing catalogue, checkout, payment, and hosted gates as separate regressions.
