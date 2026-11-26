@@ -7,6 +7,9 @@ import shutil
 import tomllib
 
 def client_settings(schema):
+    if os.environ.get("SHOPAGENT_EVAL_CLIENT") == "opencode":
+        from opencode_client import client_settings as opencode_settings
+        return opencode_settings(schema)
     path = pathlib.Path(os.environ.get("CODEX_HOME",str(pathlib.Path.home()/".codex")))/"config.toml"
     config = tomllib.loads(path.read_text(encoding="utf-8"))
     environment = os.environ.copy()
@@ -23,3 +26,11 @@ def client_settings(schema):
         for key,value in selected.items():
             command += ["-c",f"model_providers.{name}.{key}={json.dumps(value)}"]
     return command,environment,model,path,hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def client_version(command):
+    import subprocess
+    if os.environ.get("SHOPAGENT_EVAL_CLIENT") == "opencode":
+        from opencode_client import executable
+        return "opencode " + subprocess.check_output([str(executable()), "--version"], text=True).strip()
+    return subprocess.check_output([command[0], "--version"], text=True).strip()

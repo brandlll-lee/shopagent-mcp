@@ -1,0 +1,38 @@
+"""Check isolated OpenCode configuration and actual event conversion."""
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+from opencode_client import configuration, completed_calls
+
+
+class OpenCodeClientTests(unittest.TestCase):
+    def test_secret_references_and_tool_boundary(self):
+        config = configuration({"mcp_servers": {"shopagent": {"url": "https://demo.example/mcp", "bearer_token_env_var": "TEST_INVITATION", "enabled_tools": ["get_product"]}, "public_reader": {"command": "node", "args": ["reader.mjs"], "env": {"PUBLIC_ORIGIN": "https://demo.example"}}}})
+        self.assertEqual(config["mcp"]["shopagent"]["headers"]["Authorization"], "Bearer {env:TEST_INVITATION}")
+        self.assertEqual(config["provider"]["deepseek"]["options"]["apiKey"], "{env:DEEPSEEK_API_KEY}")
+        self.assertEqual(config["provider"]["deepseek"]["options"]["baseURL"], "https://api.deepseek.com/v1")
+        self.assertEqual(config["permission"], {"*": "deny", "shopagent_get_product": "allow", "public_reader_*": "allow"})
+        self.assertFalse(config["tools"]["*"])
+        self.assertFalse(config["tools"].get("shopagent_prepare_payment", False))
+        self.assertEqual(config["plugin"], [])
+        self.assertEqual(config["share"], "disabled")
+
+    def test_completed_events_preserve_real_results(self):
+        events = [{"type": "tool_use", "part": {"tool": "public_reader_read_public_url", "state": {"status": "completed", "input": {"url": "https://demo.example/llms.txt"}, "output": '{"status":200,"text":"observed"}'}}}]
+        event = completed_calls(events)[0]["item"]
+        self.assertEqual(event["server"], "public_reader")
+        self.assertEqual(event["tool"], "read_public_url")
+        self.assertEqual(event["result"]["structured_content"], {"status": 200, "text": "observed"})
+        events[0]["part"]["state"]["status"] = "running"
+        self.assertEqual(completed_calls(events), [])
+
+    def test_unknown_tool_remains_visible_to_scorer(self):
+        event = completed_calls([{"type": "tool_use", "part": {"tool": "shell", "state": {"status": "completed", "input": {"command": "unexpected"}, "output": "text"}}}])[0]["item"]
+        self.assertEqual(event["server"], "")
+        self.assertEqual(event["tool"], "shell")
+
+
+if __name__ == "__main__":
+    unittest.main()

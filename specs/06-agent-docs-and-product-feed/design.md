@@ -100,6 +100,8 @@ The product feed is this project's JSON contract. It does not claim compatibilit
 
 ## Approved execution boundaries
 
+The user selected isolated OpenCode 1.19 with the official DeepSeek V4.1 Flash API after the Codex provider failed. Use API model `deepseek-flash` at `https://api.deepseek.com`. Keep the frozen tasks, answer fields, scoring, and thresholds. The client adapter must preserve actual tool inputs and outputs. Reports must name the actual client and model. Runtime-only credential references may authenticate HTTP. Secrets must not enter model prompts, business-tool arguments, tool-call text, or published evidence. Check normal Codex and OpenCode file hashes before and after each attempt. Disable built-in tools, external plugins, and sharing. Use independent per-attempt config, data, cache, and state directories.
+
 Use the existing local TDD boundary for red tests. Push only coherent changes that pass deterministic checks. The live hosted runtime stays on its checked release until the implementation commit deploys.
 
 Real-agent document reads use a small evaluation-only stdio MCP reader. Its read_public_url tool performs actual GET requests to the configured public discovery and feed paths or the published repository Markdown links. It records response bodies, hashes, status, and request IDs in private evidence. It sends no invitation header. The shopping connection uses the actual hosted MCP endpoint and exposes only its three catalogue tools to these evaluation processes. This reader is a test client capability, not a shopping-server tool.

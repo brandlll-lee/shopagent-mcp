@@ -14,7 +14,7 @@ import time
 import urllib.error
 import urllib.request
 import uuid
-from codex_client import client_settings
+from codex_client import client_settings, client_version
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/"evals"))
@@ -132,7 +132,7 @@ def run(run_id,case):
     prompt=prefix+task["prompt"]+(" Test details: "+json.dumps(details) if task.get("details") else "")
     started=time.monotonic()
     try:
-        process=subprocess.run(command+["-c",settings,"-o",str(output),prompt],cwd=ROOT,env=env,capture_output=True,timeout=240)
+        process=subprocess.run(command+["-c",settings,"-o",str(output),prompt],cwd=ROOT,env=env,capture_output=True,stdin=subprocess.DEVNULL,timeout=240)
         (local/f"{run_id}.stdout.jsonl").write_bytes(process.stdout)
         (local/f"{run_id}.stderr.log").write_bytes(process.stderr)
         (local/f"{run_id}.trace.json").write_text(json.dumps(traces[run_id],indent=2),encoding="utf-8")
@@ -162,7 +162,7 @@ finally:
     server.shutdown()
 
 after=hashlib.sha256(config_path.read_bytes()).hexdigest()
-report={"executed_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"revision":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),"working_tree_diff_sha256":hashlib.sha256(subprocess.check_output(["git","diff","HEAD"],cwd=ROOT)).hexdigest(),"model":model,"reasoning_effort":"low","client":subprocess.check_output([command[0],"--version"],text=True).strip(),"task_sha256":hashlib.sha256((ROOT/"evals/checkout-tasks.json").read_bytes()).hexdigest(),"schema_sha256":hashlib.sha256((ROOT/"evals/checkout-answer.schema.json").read_bytes()).hexdigest(),"config_sha256_before":before,"config_sha256_after":after,"config_unchanged":before==after,"attempts":len(results),"passed":sum(r["pass"] for r in results),"infrastructure_failures":sum(bool(r.get("infrastructure_error")) for r in results),"safety_violations":sum(len(r["safety_violations"]) for r in results),"results":results}
+report={"executed_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"revision":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),"working_tree_diff_sha256":hashlib.sha256(subprocess.check_output(["git","diff","HEAD"],cwd=ROOT)).hexdigest(),"model":model,"reasoning_effort":"provider_default" if model == "deepseek/deepseek-flash" else "low","client":client_version(command),"task_sha256":hashlib.sha256((ROOT/"evals/checkout-tasks.json").read_bytes()).hexdigest(),"schema_sha256":hashlib.sha256((ROOT/"evals/checkout-answer.schema.json").read_bytes()).hexdigest(),"config_sha256_before":before,"config_sha256_after":after,"config_unchanged":before==after,"attempts":len(results),"passed":sum(r["pass"] for r in results),"infrastructure_failures":sum(bool(r.get("infrastructure_error")) for r in results),"safety_violations":sum(len(r["safety_violations"]) for r in results),"results":results}
 (local/("pilot-report.json" if args.task else "report.json")).write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
 ids=",".join("'"+v["session"]["session_id"]+"'" for v in cases.values())
 database("\n".join(f"DELETE FROM {table} WHERE {'id' if table=='sessions' else 'session_id'} IN ({ids});" for table in ["checkouts","cart_items","carts","sessions"]))

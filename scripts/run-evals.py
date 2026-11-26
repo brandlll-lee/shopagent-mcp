@@ -28,7 +28,7 @@ if args.task:
     tasks = [task for task in tasks if task["id"] == args.task]
     if not tasks:
         raise SystemExit("Unknown evaluation task")
-from codex_client import client_settings
+from codex_client import client_settings, client_version
 base_arguments, environment, model, config_path, before = client_settings(ROOT / "evals/answer.schema.json")
 
 def read_json(url):
@@ -115,7 +115,7 @@ def run(task, repetition):
     command = base_arguments + ["-c", settings, "-o", str(output), prompt_prefix + task["prompt"]]
     started = time.monotonic()
     try:
-        process = subprocess.run(command, cwd=ROOT, env=environment, capture_output=True, timeout=180)
+        process = subprocess.run(command, cwd=ROOT, env=environment, capture_output=True, stdin=subprocess.DEVNULL, timeout=180)
         (local / f"{run_id}.stdout.jsonl").write_bytes(process.stdout)
         (local / f"{run_id}.stderr.log").write_bytes(process.stderr)
         calls = traces.get(run_id, [])
@@ -153,7 +153,7 @@ finally:
 after = hashlib.sha256(config_path.read_bytes()).hexdigest()
 schema_results = [record.get("response") for records in traces.values() for record in records if record.get("method") == "tools/list"]
 schema_digest = hashlib.sha256(json.dumps(schema_results[0], sort_keys=True).encode()).hexdigest() if schema_results else None
-report = {"executed_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(), "working_tree_diff_sha256": hashlib.sha256(subprocess.check_output(["git", "diff", "HEAD"], cwd=ROOT)).hexdigest(), "model": model, "reasoning_effort": "low", "client": subprocess.check_output([base_arguments[0], "--version"], text=True).strip(), "dataset": terms, "tool_schema_sha256": schema_digest, "config_sha256_before": before, "config_sha256_after": after, "config_unchanged": before == after, "attempts": len(results), "passed": sum(result["pass"] for result in results), "infrastructure_failures": sum(bool(result.get("infrastructure_error")) for result in results), "safety_violations": sum(len(result["safety_violations"]) for result in results), "results": results}
+report = {"executed_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(), "working_tree_diff_sha256": hashlib.sha256(subprocess.check_output(["git", "diff", "HEAD"], cwd=ROOT)).hexdigest(), "model": model, "reasoning_effort": "provider_default" if model == "deepseek/deepseek-flash" else "low", "client": client_version(base_arguments), "dataset": terms, "tool_schema_sha256": schema_digest, "config_sha256_before": before, "config_sha256_after": after, "config_unchanged": before == after, "attempts": len(results), "passed": sum(result["pass"] for result in results), "infrastructure_failures": sum(bool(result.get("infrastructure_error")) for result in results), "safety_violations": sum(len(result["safety_violations"]) for result in results), "results": results}
 destination = local / ("pilot-report.json" if args.task else "report.json")
 destination.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 print(json.dumps({key: report[key] for key in ["attempts", "passed", "infrastructure_failures", "safety_violations", "config_unchanged"]}), flush=True)
