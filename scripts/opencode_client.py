@@ -30,7 +30,7 @@ def client_settings(schema):
 def configuration(settings, model=MODEL, base_url="https://api.deepseek.com/v1"):
     if model not in {MODEL, "openai/gpt-6.1-terra"}:
         raise ValueError("Use the approved DeepSeek Flash or OpenAI Terra model.")
-    provider, name = model.split("/", 1)
+    provider, model_name = model.split("/", 1)
     servers, tools = {}, {"*": False}
     permission = {"*": "deny"}
     for name, server in settings["mcp_servers"].items():
@@ -47,7 +47,7 @@ def configuration(settings, model=MODEL, base_url="https://api.deepseek.com/v1")
             permission[pattern] = "allow"
     return {
         "model": model,
-        "provider": {provider: {"options": {"baseURL": base_url, "apiKey": "{env:DEEPSEEK_API_KEY}" if provider == "deepseek" else "{env:SHOPAGENT_MODEL_API_KEY}"}, "models": {name: {"name": name, "tool_call": True, "limit": {"context": 1000000, "output": 8192}}}}},
+        "provider": {provider: {"options": {"baseURL": base_url, "apiKey": "{env:DEEPSEEK_API_KEY}" if provider == "deepseek" else "{env:SHOPAGENT_MODEL_API_KEY}"}, "models": {model_name: {"name": model_name, "tool_call": True, "limit": {"context": 1000000, "output": 8192}, **({"options":{"reasoningEffort":"low"}} if provider == "openai" else {})}}}},
         "enabled_providers": [provider], "permission": permission, "tools": tools, "mcp": servers,
         "plugin": [], "snapshot": False, "share": "disabled",
     }
@@ -117,7 +117,12 @@ def run(args):
     assert all(not value or value not in prompt and value not in json.dumps(config) for value in private_values)
     assert config["permission"]["*"] == "deny" and config["share"] == "disabled"
     (area / "effective-input.txt").write_bytes(prompt.encode("utf-8"))
-    process = subprocess.run([str(executable()), "run", "--pure", "--format", "json", "--model", model, prompt], cwd=area, env=environment, stdin=subprocess.DEVNULL, capture_output=True, timeout=210)
+    try:
+        process = subprocess.run([str(executable()), "run", "--pure", "--print-logs", "--log-level", "ERROR", "--format", "json", "--model", model, prompt], cwd=area, env=environment, stdin=subprocess.DEVNULL, capture_output=True, timeout=600)
+    except subprocess.TimeoutExpired as error:
+        (area / "events.jsonl").write_bytes(error.stdout or b"")
+        (area / "stderr.log").write_bytes(error.stderr or b"")
+        raise
     (area / "events.jsonl").write_bytes(process.stdout)
     (area / "stderr.log").write_bytes(process.stderr)
     events = [json.loads(line) for line in process.stdout.decode("utf-8").splitlines() if line.startswith("{")]

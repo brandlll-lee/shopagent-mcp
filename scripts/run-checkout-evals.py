@@ -132,7 +132,7 @@ def run(run_id,case):
     prompt=prefix+task["prompt"]+(" Test details: "+json.dumps(details) if task.get("details") else "")
     started=time.monotonic()
     try:
-        process=subprocess.run(command+["-c",settings,"-o",str(output),prompt],cwd=ROOT,env=env,capture_output=True,stdin=subprocess.DEVNULL,timeout=240)
+        process=subprocess.run(command+["-c",settings,"-o",str(output),prompt],cwd=ROOT,env=env,capture_output=True,stdin=subprocess.DEVNULL,timeout=630)
         (local/f"{run_id}.stdout.jsonl").write_bytes(process.stdout)
         (local/f"{run_id}.stderr.log").write_bytes(process.stderr)
         (local/f"{run_id}.trace.json").write_text(json.dumps(traces[run_id],indent=2),encoding="utf-8")
@@ -155,7 +155,7 @@ def run(run_id,case):
     return result
 
 try:
-    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
         futures=[executor.submit(run,k,v) for k,v in cases.items()]
         results=[future.result() for future in futures]
 finally:

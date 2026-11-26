@@ -2,7 +2,7 @@
 
 ## Goal-based evaluation
 
-Spec 07 measures shopping goals with isolated OpenCode and `openai/gpt-6.1-terra`. The client reads the existing local OpenAI provider address and credential. It does not edit normal OpenCode or Codex configuration. One model trial runs at a time.
+Spec 07 measures shopping goals with isolated OpenCode and `openai/gpt-6.1-terra`. The client reads the existing local OpenAI provider address and credential. It does not edit normal OpenCode or Codex configuration. Goal-based trials run one at a time. Guided regression uses at most two concurrent clients. The isolated Terra configuration uses low reasoning effort, an 8,192-token output budget, and a 600-second client limit. An invalid goal trial stops the batch. Remaining planned trials stay interrupted.
 
 Start the local Worker with the evaluation seed. Set `SHOPAGENT_EVAL_CLIENT=opencode` and `SHOPAGENT_EVAL_MODEL=openai/gpt-6.1-terra` in the evaluation process. Run `pnpm eval:goal`. Fourteen goals run three times. Setup, expected facts and fault schedules stay outside the effective agent input. The same ten shopping tools and public reader are available in every trial.
 

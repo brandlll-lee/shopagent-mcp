@@ -26,6 +26,11 @@ class OpenCodeClientTests(unittest.TestCase):
             with patch.object(Path,"home",return_value=home),patch.dict(os.environ,{"SHOPAGENT_EVAL_MODEL":"deepseek/deepseek-flash"}),patch("opencode_client.executable",return_value=Path("opencode")),patch("opencode_client.subprocess.run",return_value=process):
                 self.assertEqual(run(args),0)
             self.assertNotIn(b"\r\n",(home/"answer.opencode/effective-input.txt").read_bytes())
+            timeout=subprocess.TimeoutExpired("opencode",600,output=b"partial events",stderr=b"timeout diagnostic")
+            with patch.object(Path,"home",return_value=home),patch.dict(os.environ,{"SHOPAGENT_EVAL_MODEL":"deepseek/deepseek-flash"}),patch("opencode_client.executable",return_value=Path("opencode")),patch("opencode_client.subprocess.run",side_effect=timeout):
+                with self.assertRaises(subprocess.TimeoutExpired):run(args)
+            self.assertEqual((home/"answer.opencode/events.jsonl").read_bytes(),b"partial events")
+            self.assertEqual((home/"answer.opencode/stderr.log").read_bytes(),b"timeout diagnostic")
 
     def test_openai_uses_configured_key_before_auth_store(self):
         base, key = openai_transport({"provider":{"openai":{"options":{"baseURL":"https://api.example.test/v1","apiKey":"configured-test-value"}}}}, {"key":"stored-test-value"}, {})
@@ -33,10 +38,12 @@ class OpenCodeClientTests(unittest.TestCase):
         self.assertEqual(openai_transport({"provider":{"openai":{"options":{"apiKey":"{env:TEST_KEY}"}}}}, {}, {"TEST_KEY":"environment-test-value"})[1],"environment-test-value")
 
     def test_terra_uses_selected_openai_transport(self):
-        config = configuration({"mcp_servers": {}}, "openai/gpt-6.1-terra", "https://api.example.test/v1")
+        config = configuration({"mcp_servers": {"shopagent":{"url":"http://127.0.0.1:8787/mcp"},"public_reader":{"command":"node","args":["reader.mjs"]}}}, "openai/gpt-6.1-terra", "https://api.example.test/v1")
         self.assertEqual(config["model"], "openai/gpt-6.1-terra")
         self.assertEqual(config["enabled_providers"], ["openai"])
         self.assertEqual(config["provider"]["openai"]["options"], {"baseURL": "https://api.example.test/v1", "apiKey": "{env:SHOPAGENT_MODEL_API_KEY}"})
+        self.assertIn("gpt-6.1-terra",config["provider"]["openai"]["models"])
+        self.assertEqual(config["provider"]["openai"]["models"]["gpt-6.1-terra"]["options"],{"reasoningEffort":"low"})
 
     def test_secret_references_and_tool_boundary(self):
         config = configuration({"mcp_servers": {"shopagent": {"url": "https://demo.example/mcp", "bearer_token_env_var": "TEST_INVITATION", "enabled_tools": ["get_product"]}, "public_reader": {"command": "node", "args": ["reader.mjs"], "env": {"PUBLIC_ORIGIN": "https://demo.example"}}}})

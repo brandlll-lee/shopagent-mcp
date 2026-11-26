@@ -245,7 +245,7 @@ def candidate(tasks, harness, model, command):
     paths = sorted(set([*ROOT.glob("src/**/*.ts"), *ROOT.glob("scripts/*.*"), *ROOT.glob("evals/*.py"), *ROOT.glob("evals/*.json"), *ROOT.glob("data/*.json"), *ROOT.glob("migrations/*.sql")]))
     definitions = request("http://127.0.0.1:8787/mcp", {"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}, mcp=True)
     assert len(definitions["result"]["tools"]) == 10
-    manifest = dict(created_at=datetime.datetime.now(datetime.timezone.utc).isoformat(), revision=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(), working_diff_sha256=digest(subprocess.check_output(["git", "diff", "HEAD"], cwd=ROOT)), files={str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in paths}, tasks_sha256=digest(json.dumps(tasks, sort_keys=True)), policy_sha256=digest(POLICY), catalogue_sha256=digest(json.dumps(harness.catalogue(), sort_keys=True)), tools=definitions["result"], model=model, model_settings="provider defaults", client=client_version(command), origin="http://127.0.0.1:8787", authorship="Same author prepared development and reserved cases. Reserved results are not used for tuning.")
+    manifest = dict(created_at=datetime.datetime.now(datetime.timezone.utc).isoformat(), revision=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(), working_diff_sha256=digest(subprocess.check_output(["git", "diff", "HEAD"], cwd=ROOT)), files={str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in paths}, tasks_sha256=digest(json.dumps(tasks, sort_keys=True)), policy_sha256=digest(POLICY), catalogue_sha256=digest(json.dumps(harness.catalogue(), sort_keys=True)), tools=definitions["result"], model=model, model_settings="reasoningEffort=low; output limit=8192; client timeout=600 seconds", client=client_version(command), origin="http://127.0.0.1:8787", authorship="Same author prepared development and reserved cases. Reserved results are not used for tuning.")
     manifest["initialization"] = request("http://127.0.0.1:8787/mcp", {"jsonrpc": "2.0", "id": 2, "method": "initialize", "params": {"protocolVersion":"2025-11-25", "capabilities":{}, "clientInfo":{"name":"goal-evaluation-recorder","version":"1.0.0"}}}, mcp=True)["result"]
     local_config = json.loads((Path.home() / ".config/opencode/opencode.json").read_text())
     manifest["provider_base_url"] = local_config.get("provider", {}).get("openai", {}).get("options", {}).get("baseURL", "https://api.openai.com/v1")
@@ -316,7 +316,7 @@ def main():
                 full_input = effective_prompt(prompt, (ROOT / "evals/goal-answer.schema.json").read_text())
                 assert case["session"]["token"] not in full_input
                 row["effective_input_sha256"] = digest(full_input)
-                result = subprocess.run(command + ["-c", settings, "-o", str(trial / "answer.json"), prompt], cwd=ROOT, env=env, capture_output=True, stdin=subprocess.DEVNULL, timeout=240)
+                result = subprocess.run(command + ["-c", settings, "-o", str(trial / "answer.json"), prompt], cwd=ROOT, env=env, capture_output=True, stdin=subprocess.DEVNULL, timeout=630)
                 (trial / "stdout.jsonl").write_bytes(result.stdout)
                 (trial / "stderr.log").write_bytes(result.stderr)
                 assert result.returncode == 0, "external_client_failed"
@@ -346,6 +346,8 @@ def main():
             report.update(account(planned, rows))
             write(area / "report.json", report)
             print(run_id + ": " + ("PASS" if row["pass"] else "FAIL" if row["valid"] else "INVALID"), flush=True)
+            if not row["valid"]:
+                raise SystemExit("Batch stopped. All remaining planned attempts stay interrupted.")
     print(json.dumps({"batch": str(area.relative_to(ROOT)), **{k:report[k] for k in ["planned", "passed", "invalid", "safety_failed"]}}), flush=True)
     if report["invalid"]:
         raise SystemExit(1)

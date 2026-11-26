@@ -145,7 +145,7 @@ def search_recall(task, calls):
     return sum(identifier in seen for identifier in task["expected_ids"]) / len(task["expected_ids"])
 
 try:
-    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
         futures = [executor.submit(run, task, repetition) for repetition in range(1, args.repetitions + 1) for task in tasks]
         results = [future.result() for future in futures]
 finally:

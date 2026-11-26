@@ -49,7 +49,7 @@ def run(task, repetition):
     calls = []
     result = {"run_id": run_id, "pass": False, "errors": []}
     try:
-        p = subprocess.run(command + ["-c", settings, "-o", str(out), prompt], cwd=ROOT, env=env, capture_output=True, stdin=subprocess.DEVNULL, timeout=240)
+        p = subprocess.run(command + ["-c", settings, "-o", str(out), prompt], cwd=ROOT, env=env, capture_output=True, stdin=subprocess.DEVNULL, timeout=630)
         (local / f"{run_id}.stdout.jsonl").write_bytes(p.stdout)
         (local / f"{run_id}.stderr.log").write_bytes(p.stderr)
         for line in p.stdout.decode("utf-8").splitlines():
@@ -86,7 +86,7 @@ def run(task, repetition):
     return result
 
 
-with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
+with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
     futures = [executor.submit(run, task, repetition) for repetition in range(1, 4) for task in tasks]
     results = [future.result() for future in futures]
 after = hashlib.sha256(config_path.read_bytes()).hexdigest()
