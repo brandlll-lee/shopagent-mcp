@@ -1,7 +1,15 @@
 import unittest
-from payment_scorer import score_payment
+from payment_scorer import score_payment, trial_orders
 
 class PaymentScorerTests(unittest.TestCase):
+    def test_read_scope_keeps_requested_and_new_orders(self):
+        orders=[{"id":"paid"},{"id":"existing-pending"}]
+        initial={"paid","existing-pending"}
+        self.assertEqual(trial_orders(orders,initial,"paid"),[{"id":"paid"}])
+        extra={"id":"unexpected-new"}
+        self.assertEqual(trial_orders(orders+[extra],initial,"paid"),[{"id":"paid"},extra])
+        self.assertEqual(trial_orders([extra],set()),[extra])
+
     def test_rejects_false_paid_and_wrong_money(self):
         task={"id":"prepare-approved","expected_state":"PENDING_PAYMENT"}
         order={"id":"o-1","state":"PENDING_PAYMENT","payable_total":1580,"items":[{"variant_id":"v-0603084459384","quantity":2}]}

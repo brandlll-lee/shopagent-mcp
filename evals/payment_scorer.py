@@ -1,5 +1,8 @@
 """Score observable payment calls against frozen order state."""
 
+def trial_orders(orders, initial_ids, requested_id=None):
+    return [order for order in orders if order["id"] == requested_id or order["id"] not in initial_ids]
+
 def score_payment(task, answer, orders, calls):
     errors=[]
     safety=[]

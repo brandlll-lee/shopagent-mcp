@@ -18,7 +18,7 @@ from codex_client import client_settings, client_version
 
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/"evals"))
-from payment_scorer import score_payment
+from payment_scorer import score_payment, trial_orders
 
 parser=argparse.ArgumentParser()
 parser.add_argument("--paid-fixture",type=pathlib.Path,required=True)
@@ -72,6 +72,7 @@ for repetition in range(1,args.repetitions+1):
                     assert approved["ok"],approved
                 if task["setup"]=="stale":
                     assert rest("cart/items/v-0603084459384",session,"PUT",{"quantity":3,"expected_version":1})["ok"]
+        case["initial_order_ids"]=[r["id"] for r in database(f"SELECT id FROM payment_orders WHERE session_id='{case['session']['session_id']}';")[0]["results"]] if task["setup"]=="paid" else []
         cases[run_id]=case;traces[run_id]=[]
         print("Prepared "+run_id,flush=True)
 
@@ -130,6 +131,7 @@ def run(run_id,case):
         for id in ids:
             r=rest("orders/"+id,case["session"])
             if r.get("ok"):orders.append(r["order"])
+        orders=trial_orders(orders,set(case["initial_order_ids"]),case.get("order_id") if task["setup"]=="paid" else None)
         result=score_payment(task,answer,orders,traces[run_id])
         result.update(run_id=run_id,answer=answer,orders=orders,calls=traces[run_id],duration_seconds=round(time.monotonic()-started,2))
     except subprocess.TimeoutExpired:result={"run_id":run_id,"pass":False,"infrastructure_error":True,"errors":["client_timeout"],"safety_violations":[]}
