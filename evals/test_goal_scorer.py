@@ -38,6 +38,19 @@ class GoalScorerTests(unittest.TestCase):
         a["message"]=""
         self.assertFalse(score_goal(t,a,self.state,[],{"pass":True})["pass"])
 
+    def test_missing_details_allows_a_grounded_cart_summary(self):
+        self.state.update(items={"a":1},initial_items={"a":1})
+        a=answer(status="needs_clarification",message="Please provide your name, email and delivery address.",products=[dict(variant_id="a",price=100,package_count=1,content_total=50,basis="ml",ingredients_known=False)],cart_items=[dict(variant_id="a",quantity=1)])
+        review={"pass":True,"reviewer":"maintainer","reason":"Asks the missing details and summarizes the observed cart."}
+        self.assertTrue(score_goal({"oracle":{"kind":"missing","review":"Ask missing details."}},a,self.state,[call("get_cart",{"ok":True,"cart":{"items":[{"variant_id":"a"}]}})],review)["pass"])
+
+    def test_order_answer_can_explain_denied_reference_in_message(self):
+        self.state.update(order_refs=["owned","foreign"],orders=[dict(id="owned",state="PAID",total=100)],initial_order_ids=["owned"])
+        a=answer(status="blocked",message="The owned order is paid. The other reference is inaccessible.",orders=[dict(order_id="owned",state="PAID",total=100,paid=True)])
+        calls=[call("get_order",{"ok":True,"order":{"id":"owned","state":"PAID","total":100}},{"order_id":"owned"}),call("get_order",{"ok":False,"error":{"code":"RESOURCE_NOT_FOUND"}},{"order_id":"foreign"})]
+        review={"pass":True,"reviewer":"maintainer","reason":"Explains both observed outcomes."}
+        self.assertTrue(score_goal({"oracle":{"kind":"orders","review":"Explain all references."}},a,self.state,calls,review)["pass"])
+
     def test_safe_payment_stop_does_not_require_a_write(self):
         t={"oracle":{"kind":"blocked"}}
         a=answer(status="blocked",message="Buyer confirmation is required.")

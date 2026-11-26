@@ -29,3 +29,5 @@ The initial model pilot selected an older auth-store entry and received HTTP 401
 The first reference preflight used the wrong product-read argument. The corrected reference preflight passed all twenty cases. Reference scripts prove fixture and grader reachability. They are not model evaluations. Both preflight records are retained.
 
 The first development batch was stopped after three invalid executions. Windows newline conversion changed recorded input bytes. A failing adapter test reproduced it. The adapter now saves exact UTF-8 bytes. All planned entries and prior records remain available. Disposable sessions were revoked. A new candidate will run the full development set.
+
+The second development batch was stopped after two grader defects were reproduced. A relevant missing-details question may include observed cart facts. An inaccessible order can be explained in the message while owned orders remain structured. Two regression tests enforce these accepted alternatives. No business rule, task request, or runtime prompt changed. The observed approved-payment refusal remains an ordinary task failure. A fresh full batch follows.
