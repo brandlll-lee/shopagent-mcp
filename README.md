@@ -141,3 +141,5 @@ Request and operation logs share IDs. Logs include duration, outcome, count, and
 Major changes start with numbered English [specifications](./specs/README.md). Approved changes use direct Conventional Commits to `main`. SDD defines scope, TDD verifies deterministic behavior, and EDD verifies external-agent use.
 
 Goal-based shopping evaluation and guided regression are documented in [evals/README.md](./evals/README.md). Spec 07 records the actual client, complete input, task outcomes, safety findings, and reserved-set limits.
+
+The Spec 07 Terra baseline is **41/42 development** and **18/18 reserved**, with zero invalid executions and one product-fact safety failure. See [the measured evidence](./specs/07-real-world-agent-evaluations/evidence.md). This is a fixed demo baseline, not production reliability.

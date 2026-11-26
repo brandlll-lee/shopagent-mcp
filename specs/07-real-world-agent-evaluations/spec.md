@@ -1,6 +1,6 @@
 # Spec 07: Real-World Agent Evaluations
 
-Status: In progress. The user approved implementation on 2026-11-26. The selected client is isolated OpenCode with OpenAI GPT-6.1-Terra.
+Status: Implemented. The user approved implementation on 2026-11-26. The measured client is isolated OpenCode with the existing local `openai/gpt-6.1-terra` provider.
 
 ## Goal
 
@@ -21,11 +21,11 @@ This Spec adds a goal-based evaluation suite. It keeps guided regression results
 | Execution and scoring | An isolated external client performs real MCP operations. Scoring checks outcomes and necessary evidence.                                                |
 | Reports               | Reports separate task completion, safety, execution validity, and repeated-run consistency. They identify the full tested configuration.                 |
 
-The initial client is isolated OpenCode with official DeepSeek `deepseek-flash`. Use the existing client and operator mechanisms. This scope does not require another model, a new agent runtime, a judge model, a dashboard, an account system, or a new shopping capability.
+The selected client is isolated OpenCode with `openai/gpt-6.1-terra`. It reads the existing local provider configuration. It does not require an OpenAI-operated endpoint. Use the existing client and operator mechanisms. Scope covers evaluation, not a new shopping capability.
 
 Each new trial starts from one user request. The agent can make multiple tool calls before its answer. Clarification tasks end when the agent asks the required question. A simulated user that continues a full conversation is outside this Spec.
 
-This request authorizes local draft documents. It does not start paid model runs, deployment, implementation, or Git delivery.
+The user approved implementation, real-client evaluation, main-branch commits, push, and CI verification.
 
 ## Requirements
 
@@ -155,10 +155,10 @@ The proposed counts are a small coverage plan, not a statistical reliability tar
 
 Verify the real artifacts: the effective input, actual client events, real MCP responses, stored records, and rendered questions. A passing build or an agent's claim of completion is insufficient.
 
-See [design.md](./design.md) for the task matrix, artifact boundaries, and execution phases. See [status.md](./status.md) for actual progress. Results will be recorded after execution.
+See [design.md](./design.md) for the task matrix, artifact boundaries, and execution phases. See [status.md](./status.md) for actual progress. See [evidence.md](./evidence.md) and [evaluation-summary.json](./evaluation-summary.json) for the measured baseline.
 
 ## Dependencies and decisions for review
 
-Implementation requires the existing local toolchain, the isolated OpenCode client with access to OpenAI GPT-6.1-Terra, local D1, and Stripe Sandbox access for approved preparation cases. Existing paid fixtures must remain valid. No credential is needed to review this draft.
+Implementation requires the existing local toolchain, the isolated OpenCode client with access to OpenAI GPT-6.1-Terra, local D1, and Stripe Sandbox access for approved preparation cases. Existing paid fixtures must remain valid. Credentials remain in local runtime authentication.
 
-The reviewer must confirm the task coverage, proposed 60-trial scope, holdout handling, and separation of measurement acceptance from model task success. The user approved the coverage, 60-trial scope, and delivery on 2026-11-26.
+The user approved task coverage, the 60-trial scope, holdout handling, and separation of measurement acceptance from model task success on 2026-11-26.

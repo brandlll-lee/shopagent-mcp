@@ -128,7 +128,7 @@ The first goal-based result is a baseline. Preserve ordinary task failures. Engi
 | Existing deterministic test discovery and CI        | Include new scorer and boundary tests in `pnpm check`. Keep model credentials out of CI.                                         |
 | `specs/07-real-world-agent-evaluations/`            | Maintain status and sanitized evidence.                                                                                          |
 
-Do not add a database migration, new dependency, hosted route, shopping tool, or model provider for this evaluation work. A product defect discovered by the new suite must be reported and reproduced at its business boundary. This draft does not authorize unrelated product work.
+Do not add a database migration, new dependency, hosted route, shopping tool, or model provider for this evaluation work. A product defect discovered by the new suite must be reported and reproduced at its business boundary. Product work outside the approved evaluation scope requires a separate change.
 
 ## Verification phases
 

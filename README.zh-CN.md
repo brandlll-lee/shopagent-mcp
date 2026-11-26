@@ -141,3 +141,5 @@ HTTP 请求与业务调用通过 ID 关联。应用日志记录耗时、结果�
 重大变更先写编号英文 [Spec](./specs/README.md)。已批准的变更使用 Conventional Commits 直接提交 `main`。SDD 确定范围，TDD 验证业务，EDD 验证外部 Agent 使用工具的结果。
 
 目标评测和引导式回归请见 [evals/README.md](./evals/README.md)。Spec 07 分别记录任务完成、安全问题、执行故障和保留集结果。
+
+Spec 07 的 Terra 目标评测：开发集 **41/42**，保留集 **18/18**，无无效执行，开发集出现 1 次商品事实安全错误。详见[实际证据和限制](./specs/07-real-world-agent-evaluations/evidence.md)。这是固定 Demo 基线，不代表生产可靠性。
