@@ -1,38 +1,31 @@
 # Spec 06 Status
 
-| Field                   | Value                                                                      |
-| ----------------------- | -------------------------------------------------------------------------- |
-| Status                  | In Progress                                                                |
-| Updated                 | 2026-11-26                                                                 |
-| Implementation revision | Not started                                                                |
-| Baseline revision       | `4988d428f65978d351b4354586f56073341413e4`                                 |
-| Blockers                | None. Full implementation and direct-main delivery approved on 2026-11-26. |
-| Requirements            | [spec.md](./spec.md)                                                       |
-| Design                  | [design.md](./design.md)                                                   |
+| Field                   | Value                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------- |
+| Status                  | In Progress                                                                                        |
+| Updated                 | 2026-11-26                                                                                         |
+| Implementation revision | `3ab6edf700075fdc44a2f5b31a53737e7e777d2c`                                                         |
+| Baseline revision       | `4988d428f65978d351b4354586f56073341413e4`                                                         |
+| Blocker                 | Official DeepSeek returned HTTP 402 during payment regression. The full payment gate remains open. |
+| Requirements            | [spec.md](./spec.md)                                                                               |
+| Design                  | [design.md](./design.md)                                                                           |
 
 ## Tasks
 
-| Task                                                  | State    | Completion condition                                                                  |
-| ----------------------------------------------------- | -------- | ------------------------------------------------------------------------------------- |
-| Draft requirements, contracts, acceptance, and design | Complete | English documents define public access, feed bounds, data sources, and verification.  |
-| Review scope                                          | Complete | The user approved the full Spec 06 scope on 2026-11-26.                               |
-| Freeze new evaluation tasks and scorer rules          | Pending  | Two tasks, answer fields, and 6/6 gate are committed before real-agent execution.     |
-| Add the agent guide and document links                | Pending  | The guide matches current behavior. Both READMEs link to it.                          |
-| Implement discovery through TDD                       | Pending  | Red and green evidence covers origin, links, GET behavior, and access boundaries.     |
-| Implement the feed through TDD                        | Pending  | Real D1 tests cover shared facts, bounded pages, input errors, updates, and privacy.  |
-| Run deterministic and agent gates                     | Pending  | Checks and build pass. New tasks pass 6/6. Existing gates retain their rules.         |
-| Verify published links and hosted behavior            | Pending  | Actual reads and MCP calls prove the documented flow. Hosted smoke passes.            |
-| Publish evidence and deliver to main                  | Pending  | Sanitized reports, Conventional Commits, push, CI, and cloud deployment are verified. |
+| Task                                      | State    | Result                                                                                                |
+| ----------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
+| Approve scope and freeze discovery tasks  | Complete | The user approved implementation. Commit `7447a4e` froze two tasks and scorer rules before execution. |
+| Publish guide and bilingual entry links   | Complete | The English guide covers all ten tools and the actual shopping flow.                                  |
+| Implement discovery and feed through TDD  | Complete | Red and green logs cover public reads, D1 facts, input bounds, privacy, and failure responses.        |
+| Validate tool result contracts            | Complete | All ten tools declare success and domain-failure results. Real MCP tests validate both branches.      |
+| Run deterministic gates                   | Complete | 78 TypeScript tests, 29 Python tests, and four script tests pass. The Worker build passes.            |
+| Run discovery and product regressions     | Complete | Discovery 6/6; catalogue 36/36; checkout 24/24; hosted MCP 12/12.                                     |
+| Run payment regression                    | Pending  | Latest run: 3/18 pass; 15 infrastructure failures after official DeepSeek HTTP 402.                   |
+| Verify hosted release and published links | Complete | Main CI, deployment, smoke, public document reads, and ordinary thirty-variant feed pass.             |
+| Publish final acceptance                  | Pending  | Complete the payment gate, then update the sanitized evidence and final delivery status.              |
 
-## Verification
+## Evidence
 
-| Check                                                  | Result  | Evidence                                                                                              |
-| ------------------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------- |
-| Draft consistency with current catalogue and HTTP code | PASS    | Requirements and design use existing schemas, service pagination, and invitation rules.               |
-| Documentation format and local links                   | PASS    | Biome formatted all four affected documents. Sixteen local links resolve. Git whitespace checks pass. |
-| New runtime tests                                      | NOT RUN | Implementation has not started.                                                                       |
-| New real-agent attempts                                | NOT RUN | Prompts and scorer are planned.                                                                       |
-| Existing agent regression gates                        | NOT RUN | Spec 06 has no runtime changes.                                                                       |
-| Hosted CI and deployment for Spec 06                   | NOT RUN | This request prepares local draft documents.                                                          |
+See [verification](./evidence/verification.md), [checks](./evidence/verification.json), and [evaluation results](./evidence/evaluations.json). Full controlled-test records remain under ignored `.local/`.
 
-Spec 05 is the delivered baseline. Spec 06 acceptance remains open until all required checks complete.
+Spec 06 is deployed. Final acceptance remains open until the payment gate passes.

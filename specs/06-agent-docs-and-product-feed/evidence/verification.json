@@ -1,0 +1,48 @@
+{
+  "checked_revision": "3ab6edf700075fdc44a2f5b31a53737e7e777d2c",
+  "runtime_revision": "f03f5123c38853196d945ed48d95399365eeda45",
+  "typescript_tests": 78,
+  "python_tests": 29,
+  "script_tests": 4,
+  "check": "passed",
+  "build": "passed",
+  "red_cycles": [
+    {
+      "file": "discovery-red.log",
+      "sha256": "453b72c89bebb673c83bda73c833a233e14407c25bed36cf7f47f0572ed41ade"
+    },
+    {
+      "file": "opencode-error-red.log",
+      "sha256": "78d8ca995739bd62446d31e39a11ae45752dce21e80dcf426d6efbfbc91308be"
+    },
+    {
+      "file": "output-contract-red.log",
+      "sha256": "cc203057c54b7c0548fdb83ccb90eb006fa11fd5f10d72f3d9c55ab1fc85f722"
+    },
+    {
+      "file": "reader-red.log",
+      "sha256": "fdb999d687037821076a908ca5386d1a902360c96212400b6b997f2f49fc3b32"
+    },
+    {
+      "file": "scorer-red.log",
+      "sha256": "24eeab5cae524e97ef340c57649bdadfd71dc97fc960e1f489170eee0d54a77a"
+    }
+  ],
+  "hosted_smoke": {
+    "origin": "https://shopagent-mcp-demo.xlee33333.workers.dev",
+    "version": "0.6.0",
+    "health": 200,
+    "catalogue": 401,
+    "mcp": 401,
+    "foreign_origin": 403,
+    "discovery": 200,
+    "published_documents": 4,
+    "feed_variants": 30,
+    "feed_pages": 2
+  },
+  "ci": "https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45768496421",
+  "payment_gate": "blocked: official DeepSeek HTTP 402 after 3 passes; 15 infrastructure failures",
+  "references": {
+    "official_model": "https://api-docs.deepseek.com/quick_start/pricing"
+  }
+}
