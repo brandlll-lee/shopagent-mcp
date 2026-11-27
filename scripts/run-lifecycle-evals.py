@@ -107,7 +107,7 @@ class Harness(base.Harness):
         return dict(carts=carts, checkouts=checkouts, orders=orders, prices={k: v["price"] for k, v in self.catalogue().items()}, injected=case["injected"], supplied_cart_ids=case["supplied_cart_ids"])
 
 
-def recorder(harness, case):
+def recorder(harness, case, rest_routes=None):
     class Proxy(http.server.BaseHTTPRequestHandler):
         def log_message(self, *_):
             pass
@@ -119,7 +119,10 @@ def recorder(harness, case):
             params = message.get("params", {})
             tool = params.get("name") if message.get("method") == "tools/call" else None
             args = params.get("arguments", {})
-            fault = case["task"]["fault"]
+            if rest_routes is not None:
+                from cli_eval_support import decode_request
+                tool, args = decode_request(self.command, self.path, raw, rest_routes)
+            fault = case["task"].get("fault")
             if not case["injected"] and fault == "version_conflict" and tool == "set_cart_item":
                 result = base.rest("carts/" + args["cart_id"] + "/items/v-0000500038004", case["session"], dict(version=args["version"], quantity=3), "PUT")
                 assert result["ok"], "Competing cart edit failed"
@@ -131,12 +134,15 @@ def recorder(harness, case):
                 result = base.rest("checkouts/" + args["checkout_id"] + "/details", case["session"], dict(details=details, details_version=checkout["details_version"]), "PUT")
                 assert result["ok"], "Competing detail edit failed"
                 case["injected"] = True
-            attempt = span(tool or message.get("method", "http"), "proxy", case["trace_id"], case.get("client_span_id", case["root"]["span_id"]))
+            parent = case.get("client_span_id", case["root"]["span_id"])
+            if rest_routes is not None and self.headers.get("traceparent", "").startswith("00-" + case["trace_id"] + "-"):
+                parent = self.headers["traceparent"].split("-")[2]
+            attempt = span(tool or message.get("method", "http"), "proxy", case["trace_id"], parent)
             case["spans"].append(attempt)
             case["attempts"] += 1
             headers = {k: v for k, v in self.headers.items() if k.lower() not in {"host", "connection", "content-length", "traceparent"}}
             headers.update({"Accept-Encoding": "identity", "traceparent": "00-" + case["trace_id"] + "-" + attempt["span_id"] + "-01"})
-            req = urllib.request.Request("http://127.0.0.1:8787/mcp", data=raw if self.command == "POST" else None, headers=headers, method=self.command)
+            req = urllib.request.Request("http://127.0.0.1:8787" + (self.path if rest_routes is not None else "/mcp"), data=raw if self.command in {"POST", "PUT"} else None, headers=headers, method=self.command)
             try:
                 response = urllib.request.urlopen(req, timeout=60)
             except urllib.error.HTTPError as error:
@@ -147,7 +153,7 @@ def recorder(harness, case):
                 result = json.loads(next(l[6:] for l in text.splitlines() if l.startswith("data: "))) if text.startswith("event:") else json.loads(text) if text else {}
             except (ValueError, StopIteration):
                 result = {}
-            payload = result.get("result", {}).get("structuredContent", {})
+            payload = result if rest_routes is not None else result.get("result", {}).get("structuredContent", {})
             committed = None
             lost = not case["injected"] and payload.get("ok") and ((fault == "lost_response" and tool == "create_checkout") or (fault == "payment_response" and tool == "prepare_payment"))
             if lost:
@@ -159,6 +165,12 @@ def recorder(harness, case):
             if tool:
                 case["calls"].append(dict(tool=tool, arguments=args, data=payload, committed=committed))
             finish(attempt, started, "uncertain" if lost else "error" if response.status >= 400 else "success")
+            if lost and rest_routes is not None:
+                import socket
+                self.close_connection = True
+                self.connection.shutdown(socket.SHUT_RDWR)
+                self.connection.close()
+                return
             self.send_response(response.status)
             self.send_header("Content-Type", "application/json" if lost else response.headers.get("Content-Type", "application/json"))
             self.send_header("Content-Length", str(len(data)))
@@ -166,6 +178,7 @@ def recorder(harness, case):
             self.wfile.write(data)
         do_POST = forward
         do_GET = forward
+        do_PUT = forward
         do_DELETE = forward
     return http.server.ThreadingHTTPServer(("127.0.0.1", 8788), Proxy)
 

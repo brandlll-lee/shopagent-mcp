@@ -11,13 +11,13 @@ Applied here through one request conversion, one network boundary, reused busine
 
 ## Tanatasa sources
 
-| Source | Observation | Design consequence |
-| --- | --- | --- |
-| [CLI reference](https://github.com/tanatasa-ai/tanatasa/blob/main/docs/cli.md) | Node CLI calls REST, uses JSON output, accepts JSON/file/stdin, and keeps credentials in environment variables | Use the same transport structure and input forms |
-| [Published package](https://www.npmjs.com/package/@tanatasa/cli) | Latest registry version was `1.2.0`; its executable uses built-in routes, `fetch`, redirect rejection and a 60-second deadline | Use built-in route metadata and standard Node functions |
-| [GitHub CLI package](https://github.com/tanatasa-ai/tanatasa/blob/main/cli/package.json) | GitHub main still reports CLI `1.1.0` | Do not treat the repository documentation as an exact latest-release inventory |
-| [Live tool manifest](https://tanatasa.sg/agent/v1/tools) | Lists current shopping operations and schemas | Align names only where ShopAgent already implements the operation |
-| [Shopping guide](https://tanatasa.sg/ai-agent-docs) | REST, MCP and CLI serve the same shopping flow | Keep the existing backend as the authority |
+| Source                                                                                   | Observation                                                                                                                    | Design consequence                                                             |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| [CLI reference](https://github.com/tanatasa-ai/tanatasa/blob/main/docs/cli.md)           | Node CLI calls REST, uses JSON output, accepts JSON/file/stdin, and keeps credentials in environment variables                 | Use the same transport structure and input forms                               |
+| [Published package](https://www.npmjs.com/package/@tanatasa/cli)                         | Latest registry version was `1.2.0`; its executable uses built-in routes, `fetch`, redirect rejection and a 60-second deadline | Use built-in route metadata and standard Node functions                        |
+| [GitHub CLI package](https://github.com/tanatasa-ai/tanatasa/blob/main/cli/package.json) | GitHub main still reports CLI `1.1.0`                                                                                          | Do not treat the repository documentation as an exact latest-release inventory |
+| [Live tool manifest](https://tanatasa.sg/agent/v1/tools)                                 | Lists current shopping operations and schemas                                                                                  | Align names only where ShopAgent already implements the operation              |
+| [Shopping guide](https://tanatasa.sg/ai-agent-docs)                                      | REST, MCP and CLI serve the same shopping flow                                                                                 | Keep the existing backend as the authority                                     |
 
 Checked GitHub main: `a378971848d2cd0ef55d1aa9248c3d924766c546`, dated 2026-10-31. Published CLI `1.2.0` includes `search-batch`, `buy`, and a generic `call`. Its known routes avoid a discovery request for each business command. Unknown generic operations can use its remote manifest. ShopAgent will reject unknown operations instead because it has twelve fixed operations and no live REST manifest.
 
@@ -25,15 +25,15 @@ Tanatasa's public CLI package is dependency-free. Its source uses a local comman
 
 ## Declared differences
 
-| Tanatasa | ShopAgent in this Spec |
-| --- | --- |
+| Tanatasa                                                                       | ShopAgent in this Spec                                           |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
 | Guest token returned by cart creation; optional account and bearer credentials | Existing operator-issued invitation in `SHOPAGENT_SESSION_TOKEN` |
-| Generic manifest discovery and live `tools` command | Installed twelve-operation route index; no new endpoint |
-| `buy` / `start_checkout` and other account/after-sales commands | Existing twelve operations only |
-| Numeric variant identifiers in its CLI examples | Existing string identifiers |
-| `buyer_confirmed` input for payment preparation | Existing independent browser review record |
-| Public npm package | Locally packed, independently installable private package |
-| Real merchant transactions | Simulated offers and Stripe Sandbox |
+| Generic manifest discovery and live `tools` command                            | Installed twelve-operation route index; no new endpoint          |
+| `buy` / `start_checkout` and other account/after-sales commands                | Existing twelve operations only                                  |
+| Numeric variant identifiers in its CLI examples                                | Existing string identifiers                                      |
+| `buyer_confirmed` input for payment preparation                                | Existing independent browser review record                       |
+| Public npm package                                                             | Locally packed, independently installable private package        |
+| Real merchant transactions                                                     | Simulated offers and Stripe Sandbox                              |
 
 Do not translate the token model, generate a confirmation, coerce variant strings to numbers, or add unsupported operations to make examples look identical.
 

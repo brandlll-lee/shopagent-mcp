@@ -16,7 +16,7 @@
     "types": "wrangler types worker-configuration.d.ts",
     "typecheck": "pnpm types && tsc --noEmit",
     "test": "vitest run",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm test:evals && pnpm test:operators",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm test:evals && pnpm test:operators && pnpm test:cli && pnpm test:cli-package",
     "test:evals": "python -m unittest discover -s evals -p test_*.py",
     "build": "wrangler deploy --dry-run --outdir dist",
     "inspect": "mcp-inspector",
@@ -36,7 +36,11 @@
     "eval:remote": "python scripts/run-remote-evals.py",
     "eval:discovery": "python scripts/run-discovery-evals.py",
     "eval:goal": "python scripts/run-goal-evals.py",
-    "eval:lifecycle": "python scripts/run-lifecycle-evals.py"
+    "eval:lifecycle": "python scripts/run-lifecycle-evals.py",
+    "cli": "node cli/bin/shopagent.mjs",
+    "test:cli": "node --test cli/test/cli.test.mjs scripts/cli-evaluator.test.mjs",
+    "test:cli-package": "node scripts/check-cli-package.mjs",
+    "eval:cli": "python scripts/run-cli-evals.py"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",

@@ -152,3 +152,7 @@ The Spec 07 Terra baseline is **41/42 development** and **18/18 reserved**, with
 The [Spec 08 implementation](./specs/08-purchase-lifecycle/spec.md) adds independent carts, checkout idempotency, cart locks, delivery revisions, and correlated traces. See its [delivery status](./specs/08-purchase-lifecycle/status.md) for current acceptance results.
 
 Spec08 lifecycle acceptance passed **24/24 development** and **12/12 reserved** trials, including trace checks. The same author prepared both sets, and reserved cases were inspected while fixing the evaluation harness. See [evidence and limits](./specs/08-purchase-lifecycle/evidence.md).
+
+## Shopping CLI
+
+Run `pnpm cli --help` for the REST-backed shopping commands. The CLI supports the same twelve business operations as MCP. Set `SHOPAGENT_SESSION_TOKEN` privately. See [installation, commands and recovery](docs/cli.md). `pnpm test:cli` checks CLI boundaries; `pnpm test:cli-package` verifies an isolated packed installation.

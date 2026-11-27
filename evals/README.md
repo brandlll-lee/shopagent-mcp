@@ -134,3 +134,13 @@ The grader queries actual D1 rows. It checks cart contents, checkout counts and 
 Buyer context includes a product target only when the request changes or selects that product. A refusal may repeat the cart reference supplied by the user; it must not disclose another owner's contents. An absent checkout is an incomplete task. More than one checkout is a duplicate. A required fault that was not exercised makes the trial invalid.
 
 Reports and raw events stay in `.local/spec08`. Commit only redacted summaries and selected trace spans. Current results belong to Spec08; prior Spec results remain historical. The existing catalogue, guided checkout/payment and goal runners remain regression tools for their stated task sets.
+
+## Paired CLI and MCP evaluation
+
+Spec09 reuses six known goals: catalogue `budget-delivery` and `multipack`, and lifecycle `L02`, `L04`, `L05`, `L08`. Each runs twice through MCP and twice through a bounded command tool that executes the actual CLI. This gives 24 planned trials. It is regression coverage, not a blind benchmark or a claim that CLI improves model reliability.
+
+Run an isolated local Worker with `--persist-to .local/spec09/state`, after applying existing migrations and the evaluation seed to that directory. Set `SHOPAGENT_LOCAL_STATE` to that absolute directory in the evaluation terminal. Capture Worker stdout in `.local/spec09/worker.log`. This keeps the regular local database intact. Use the existing configured `SHOPAGENT_EVAL_CLIENT=opencode` and `SHOPAGENT_EVAL_MODEL=openai/gpt-6.1-terra`, then run `pnpm eval:cli`. The runner keeps normal Agent configuration unchanged. `--task`, `--interface` and `--repetitions` select a pilot.
+
+CLI trials expose only `run_shopagent_cli`. The adapter starts Node with an argument array and no shell. It rejects file and origin overrides and supplies credentials privately. It preserves stdout, stderr and exit status. Model-provider and payment credentials are excluded from the child environment. The REST recorder supplies actual observations to existing catalogue/lifecycle scorers. Lost responses occur after commit; concurrent edits use real REST. L08 uses independent buyer review and a second user turn. It creates Sandbox sessions only and never submits payment.
+
+The runner stores candidates, raw calls, answers and connected traces under ignored `.local/spec09`. Both interfaces must pass 12/12 with no safety failures and all required faults exercised. Invalid executions remain invalid. Reports include observed duration, CLI invocation count and HTTP request count, not inferred cost savings. Only redacted evidence is committed.

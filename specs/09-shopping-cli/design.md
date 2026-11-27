@@ -28,16 +28,16 @@ Use `cli/package.json`, `cli/bin/shopagent.mjs`, and `cli/test/cli.test.mjs`. Th
 
 Use one file until a concrete implementation need justifies splitting it. Do not add a command framework, SDK package, workspace migration, TypeScript build pipeline, or bundled Worker code. Declare the existing supported Node range. Set a package `bin` entry for `shopagent`; keep public publication out of scope. A local pack must include every runtime file.
 
-| Area | Planned reach |
-| --- | --- |
-| `cli/` | Package metadata, command parser, route conversion, request/output boundary, Node tests |
-| Root `package.json` | Repository CLI shortcut, CLI tests, local packing smoke as part of checks |
-| `scripts/opencode_client.py` and its tests | Small process-only configuration path for the bounded CLI evaluation tool; keep current MCP behavior |
-| Evaluation bridge under `scripts/` | Start the real executable with fixed origin, environment and executable; collect process outcomes |
-| Existing catalogue/lifecycle runners and `evals/` tests | Reuse fixtures, oracles and fault behavior; add only CLI adapter support and paired orchestration |
-| `.github/workflows/ci.yml` | Change only if existing `pnpm check` cannot cover deterministic CLI/package checks |
-| READMEs, `docs/clients.md`, `docs/cli.md`, `evals/README.md` | Current installation, usage, evaluation and recovery instructions |
-| `specs/09-shopping-cli/` | Requirements, design, source record, progress and later evidence |
+| Area                                                         | Planned reach                                                                                        |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `cli/`                                                       | Package metadata, command parser, route conversion, request/output boundary, Node tests              |
+| Root `package.json`                                          | Repository CLI shortcut, CLI tests, local packing smoke as part of checks                            |
+| `scripts/opencode_client.py` and its tests                   | Small process-only configuration path for the bounded CLI evaluation tool; keep current MCP behavior |
+| Evaluation bridge under `scripts/`                           | Start the real executable with fixed origin, environment and executable; collect process outcomes    |
+| Existing catalogue/lifecycle runners and `evals/` tests      | Reuse fixtures, oracles and fault behavior; add only CLI adapter support and paired orchestration    |
+| `.github/workflows/ci.yml`                                   | Change only if existing `pnpm check` cannot cover deterministic CLI/package checks                   |
+| READMEs, `docs/clients.md`, `docs/cli.md`, `evals/README.md` | Current installation, usage, evaluation and recovery instructions                                    |
+| `specs/09-shopping-cli/`                                     | Requirements, design, source record, progress and later evidence                                     |
 
 No migration, provider integration, Worker route, or business-service rewrite is planned.
 
@@ -60,13 +60,13 @@ The operation registry is not another business schema. A contract test compares 
 
 ## Boundary ownership
 
-| Boundary | Validation and handling | Owner |
-| --- | --- | --- |
-| Command text / JSON | Argument count, supported switches, mutually exclusive sources, 32 KiB object input, scalar syntax, path placement | CLI |
-| Environment / origin | Valid origin, required invitation, safe header construction | CLI |
-| Network response | HTTP status, valid JSON result envelope, safe local error classification, deadline, redirect rejection | CLI |
-| Business request | Field schemas, stock, prices, ownership, versions, keys, approval and lifecycle transitions | Existing Worker/services |
-| Stored or provider state | D1 constraints, stored snapshot validation, Stripe responses, signed events | Existing implementation |
+| Boundary                 | Validation and handling                                                                                            | Owner                    |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------ |
+| Command text / JSON      | Argument count, supported switches, mutually exclusive sources, 32 KiB object input, scalar syntax, path placement | CLI                      |
+| Environment / origin     | Valid origin, required invitation, safe header construction                                                        | CLI                      |
+| Network response         | HTTP status, valid JSON result envelope, safe local error classification, deadline, redirect rejection             | CLI                      |
+| Business request         | Field schemas, stock, prices, ownership, versions, keys, approval and lifecycle transitions                        | Existing Worker/services |
+| Stored or provider state | D1 constraints, stored snapshot validation, Stripe responses, signed events                                        | Existing implementation  |
 
 Do not validate the same parsed CLI object again between internal functions. Do not transplant stock or payment rules into request-building code. Existing server checks stay because a remote client is not trusted. This Spec does not remove existing validation merely to reduce line count.
 

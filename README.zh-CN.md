@@ -151,3 +151,7 @@ Spec 07 的 Terra 目标评测：开发集 **41/42**，保留集 **18/18**，无
 [Spec 08 实现](./specs/08-purchase-lifecycle/spec.md)加入独立购物车、结账幂等、购物车锁、收货资料版本和关联追踪。实际验收结果见[交付状态](./specs/08-purchase-lifecycle/status.md)。
 
 Spec08 生命周期验收：开发集 **24/24**，保留集 **12/12**，追踪检查全部通过。两组由同一作者设计；修复评测程序时已查看保留用例，因此不属于独立盲测。详见[证据与限制](./specs/08-purchase-lifecycle/evidence.md)。
+
+## 购物 CLI
+
+运行 `pnpm cli --help` 查看购物命令。CLI 通过 REST 调用与 MCP 相同的十二个业务操作。请在环境变量 `SHOPAGENT_SESSION_TOKEN` 中私密配置访问凭证。安装、命令和重试方式见 [CLI 指南](docs/cli.md)。`pnpm test:cli` 检查命令与网络边界；`pnpm test:cli-package` 验证独立安装。

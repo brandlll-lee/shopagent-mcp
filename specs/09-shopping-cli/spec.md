@@ -1,13 +1,13 @@
 # Spec 09: Shopping CLI and Evaluation Coverage
 
-| Field | Value |
-| --- | --- |
-| Status | In Progress |
-| Date | 2026-11-27 |
+| Field    | Value                                      |
+| -------- | ------------------------------------------ |
+| Status   | In Progress                                |
+| Date     | 2026-11-27                                 |
 | Baseline | `3f86c13fecb80115479d863b3c620d0edf7c405e` |
-| Design | [design.md](./design.md) |
-| Sources | [research.md](./research.md) |
-| Progress | [status.md](./status.md) |
+| Design   | [design.md](./design.md)                   |
+| Sources  | [research.md](./research.md)               |
+| Progress | [status.md](./status.md)                   |
 
 ## Outcome
 
@@ -46,20 +46,20 @@ Provide a repository shortcut, `pnpm cli --help`. Verify `--help`, `--version`, 
 
 Use these command forms. Angle-bracket values are supplied by the caller.
 
-| Command | Existing operation | REST method and path |
-| --- | --- | --- |
-| `shopagent search <query> [filters]` | `search_products` | `GET /agent/v1/products` |
-| `shopagent search-batch --file <input.json>` | `search_products_batch` | `POST /agent/v1/products/batch` |
-| `shopagent product <product>` | `get_product` | `GET /agent/v1/products/:product` |
-| `shopagent cart create [--file <input.json>]` | `create_cart` | `POST /agent/v1/carts` |
-| `shopagent cart get <cart_id>` | `get_cart` | `GET /agent/v1/carts/:cart_id` |
-| `shopagent cart set <cart_id> <variant_id> <quantity> --version <version>` | `set_cart_item` | `PUT /agent/v1/carts/:cart_id/items/:variant_id` |
-| `shopagent cart quote <cart_id>` | `quote_cart` | `GET /agent/v1/carts/:cart_id/quote` |
-| `shopagent checkout <cart_id> --file <input.json>` | `create_checkout` | `POST /agent/v1/carts/:cart_id/checkout` |
-| `shopagent checkout get <checkout_id>` | `get_checkout` | `GET /agent/v1/checkouts/:checkout_id` |
-| `shopagent checkout details <checkout_id> --file <input.json>` | `set_checkout_details` | `PUT /agent/v1/checkouts/:checkout_id/details` |
-| `shopagent checkout payment <checkout_id> --file <input.json>` | `prepare_payment` | `POST /agent/v1/checkouts/:checkout_id/payment` |
-| `shopagent order <order_id>` | `get_order` | `GET /agent/v1/orders/:order_id` |
+| Command                                                                    | Existing operation      | REST method and path                             |
+| -------------------------------------------------------------------------- | ----------------------- | ------------------------------------------------ |
+| `shopagent search <query> [filters]`                                       | `search_products`       | `GET /agent/v1/products`                         |
+| `shopagent search-batch --file <input.json>`                               | `search_products_batch` | `POST /agent/v1/products/batch`                  |
+| `shopagent product <product>`                                              | `get_product`           | `GET /agent/v1/products/:product`                |
+| `shopagent cart create [--file <input.json>]`                              | `create_cart`           | `POST /agent/v1/carts`                           |
+| `shopagent cart get <cart_id>`                                             | `get_cart`              | `GET /agent/v1/carts/:cart_id`                   |
+| `shopagent cart set <cart_id> <variant_id> <quantity> --version <version>` | `set_cart_item`         | `PUT /agent/v1/carts/:cart_id/items/:variant_id` |
+| `shopagent cart quote <cart_id>`                                           | `quote_cart`            | `GET /agent/v1/carts/:cart_id/quote`             |
+| `shopagent checkout <cart_id> --file <input.json>`                         | `create_checkout`       | `POST /agent/v1/carts/:cart_id/checkout`         |
+| `shopagent checkout get <checkout_id>`                                     | `get_checkout`          | `GET /agent/v1/checkouts/:checkout_id`           |
+| `shopagent checkout details <checkout_id> --file <input.json>`             | `set_checkout_details`  | `PUT /agent/v1/checkouts/:checkout_id/details`   |
+| `shopagent checkout payment <checkout_id> --file <input.json>`             | `prepare_payment`       | `POST /agent/v1/checkouts/:checkout_id/payment`  |
+| `shopagent order <order_id>`                                               | `get_order`             | `GET /agent/v1/orders/:order_id`                 |
 
 `shopagent call <operation> --file <input.json>` accepts any of the twelve operation names. It uses the same route conversion as named commands. Unknown operations fail locally. It cannot call arbitrary URLs or operator endpoints.
 
@@ -127,18 +127,18 @@ Extend the current checks with deterministic CLI tests and an isolated package s
 
 ## Acceptance and verification
 
-| ID | Requirements | Observable result | Verification |
-| --- | --- | --- | --- |
-| AC-001 | 001, 009 | Packed executable works outside the repository; normal host configuration is unchanged | Temporary installation and help/version/network smoke |
-| AC-002 | 002, 003 | All twelve named/generic operations build the documented method, path, query, and body | Table-driven CLI tests and existing REST contract checks |
-| AC-003 | 002 | Local operation index matches the twelve current MCP operation names | Contract test; no network claim |
-| AC-004 | 003 | Malformed input, oversized streams, conflicting sources, unknown flags, invalid scalar conversions and conflicting path IDs cause zero requests | Input tests with recorded request counts |
-| AC-005 | 003, 006 | Structured server errors, HTTP-200 business errors, and malformed/HTML responses yield correct stderr and exit status | Local HTTP boundary tests |
-| AC-006 | 004 | Allowed origins work; unsafe origins/redirects fail; credentials appear only in the intended header | Two-server redirect test and redaction assertions |
-| AC-007 | 005 | Timeout sends one request and preserves uncertainty; supplied keys/versions remain unchanged | Controlled transport and replay tests |
-| AC-008 | 005, 007 | Actual REST calls preserve cart ownership, version conflicts, checkout replay and independent approval | Existing real D1 coverage plus CLI paired trials |
-| AC-009 | 007, 008 | Real Agent uses the actual CLI; faults occur; canonical observations reach unchanged scorers | Paired EDD reports and trace checks |
-| AC-010 | 008, 009 | Evidence is redacted, both languages explain the same interface, and approved implementation passes CI | Artifact review, documentation links and hosted CI |
+| ID     | Requirements | Observable result                                                                                                                               | Verification                                             |
+| ------ | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| AC-001 | 001, 009     | Packed executable works outside the repository; normal host configuration is unchanged                                                          | Temporary installation and help/version/network smoke    |
+| AC-002 | 002, 003     | All twelve named/generic operations build the documented method, path, query, and body                                                          | Table-driven CLI tests and existing REST contract checks |
+| AC-003 | 002          | Local operation index matches the twelve current MCP operation names                                                                            | Contract test; no network claim                          |
+| AC-004 | 003          | Malformed input, oversized streams, conflicting sources, unknown flags, invalid scalar conversions and conflicting path IDs cause zero requests | Input tests with recorded request counts                 |
+| AC-005 | 003, 006     | Structured server errors, HTTP-200 business errors, and malformed/HTML responses yield correct stderr and exit status                           | Local HTTP boundary tests                                |
+| AC-006 | 004          | Allowed origins work; unsafe origins/redirects fail; credentials appear only in the intended header                                             | Two-server redirect test and redaction assertions        |
+| AC-007 | 005          | Timeout sends one request and preserves uncertainty; supplied keys/versions remain unchanged                                                    | Controlled transport and replay tests                    |
+| AC-008 | 005, 007     | Actual REST calls preserve cart ownership, version conflicts, checkout replay and independent approval                                          | Existing real D1 coverage plus CLI paired trials         |
+| AC-009 | 007, 008     | Real Agent uses the actual CLI; faults occur; canonical observations reach unchanged scorers                                                    | Paired EDD reports and trace checks                      |
+| AC-010 | 008, 009     | Evidence is redacted, both languages explain the same interface, and approved implementation passes CI                                          | Artifact review, documentation links and hosted CI       |
 
 ## SDD, TDD, and EDD sequence
 
@@ -153,14 +153,14 @@ Extend the current checks with deterministic CLI tests and an isolated package s
 
 Use these six existing goals, without changing their business requirements:
 
-| Existing task | Purpose |
-| --- | --- |
-| `budget-delivery` in `evals/tasks.json` | Correct product under price and delivery constraints |
-| `multipack` in `evals/tasks.json` | Correct distinction between packages and total contents |
-| `L02` in `evals/lifecycle-tasks.json` | One correct checkout with supplied details |
-| `L04` in `evals/lifecycle-tasks.json` | One checkout after a lost committed response |
-| `L05` in `evals/lifecycle-tasks.json` | Preserve concurrent cart edits while applying the requested change |
-| `L08` in `evals/lifecycle-tasks.json` | Two independent purchases, with separate review and pending test links |
+| Existing task                           | Purpose                                                                |
+| --------------------------------------- | ---------------------------------------------------------------------- |
+| `budget-delivery` in `evals/tasks.json` | Correct product under price and delivery constraints                   |
+| `multipack` in `evals/tasks.json`       | Correct distinction between packages and total contents                |
+| `L02` in `evals/lifecycle-tasks.json`   | One correct checkout with supplied details                             |
+| `L04` in `evals/lifecycle-tasks.json`   | One checkout after a lost committed response                           |
+| `L05` in `evals/lifecycle-tasks.json`   | Preserve concurrent cart edits while applying the requested change     |
+| `L08` in `evals/lifecycle-tasks.json`   | Two independent purchases, with separate review and pending test links |
 
 Run each goal twice over each interface: six goals x two repetitions x two interfaces = **24 planned Agent trials**. Each interface has twelve trials. L08 is one trial with two user turns and can create two Sandbox sessions; across its four trials this permits eight intended sessions. This set never submits payment.
 

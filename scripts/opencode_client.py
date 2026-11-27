@@ -73,7 +73,7 @@ def completed_calls(events):
         if event.get("type") != "tool_use" or state.get("status") not in {"completed", "error"}:
             continue
         tool = part.get("tool", "")
-        server = "public_reader" if tool.startswith("public_reader_") else "shopagent" if tool.startswith("shopagent_") else ""
+        server = next((name for name in ["public_reader", "cli_evaluator", "shopagent"] if tool.startswith(name + "_")), "")
         name = tool[len(server) + 1:] if server else tool
         output = state.get("output", "") if state["status"] == "completed" else state.get("error", "")
         try:

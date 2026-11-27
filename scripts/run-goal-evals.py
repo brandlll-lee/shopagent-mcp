@@ -81,7 +81,7 @@ class Harness:
     def __init__(self, area, environment):
         self.area, self.environment = area, environment
         self.node = shutil.which("node")
-        paths = list((ROOT / ".wrangler/state/v3/d1").rglob("*.sqlite"))
+        paths = list((Path(environment.get("SHOPAGENT_LOCAL_STATE", str(ROOT / ".wrangler/state"))) / "v3/d1").rglob("*.sqlite"))
         self.db = None
         for path in paths:
             connection = sqlite3.connect("file:" + path.as_posix() + "?mode=ro", uri=True)

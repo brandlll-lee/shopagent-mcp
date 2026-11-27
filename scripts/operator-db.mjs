@@ -55,6 +55,9 @@ export async function executeSql(sql, target) {
           target.remote ? "--remote" : "--local",
           target.remote ? "--command" : "--file",
           target.remote ? sql : fileURLToPath(path),
+          ...(!target.remote && process.env.SHOPAGENT_LOCAL_STATE
+            ? ["--persist-to", process.env.SHOPAGENT_LOCAL_STATE]
+            : []),
           "--json",
         ],
         { stdio: "pipe", cwd: fileURLToPath(new URL("../", import.meta.url)) },

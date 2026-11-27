@@ -95,3 +95,7 @@ mcp_servers = { shopagent = { url = "https://shopagent-mcp-demo.xlee33333.worker
 Inspector can read a private config under ignored `.local/`. Copy `docs/inspector.json`, change the URL to the cloud endpoint, and add `headers.Authorization` with the private bearer value. Then run `pnpm inspect --cli --config .local/inspector-private.json --server shopagent --method tools/list --quiet`. Keep the actual header out of command arguments and public evidence. The checked cloud config returns twelve tools. An expired or revoked invitation returns 401.
 
 Remote REST uses the same Authorization header. Buyer review stays outside MCP. This manual invitation flow is not automatic MCP OAuth. Inspector and Codex are the acceptance clients; other clients need separate verification.
+
+## Shopping CLI
+
+The dedicated `shopagent` CLI calls REST, independently of an Agent runtime. Start with `pnpm cli --help`. It uses the existing invitation and independent buyer-review flow. See [CLI installation and commands](./cli.md).
