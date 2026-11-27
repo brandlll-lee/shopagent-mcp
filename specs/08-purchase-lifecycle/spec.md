@@ -2,7 +2,7 @@
 
 | Field           | Value                        |
 | --------------- | ---------------------------- |
-| Status          | In progress                  |
+| Status          | Complete                     |
 | Date            | 2026-11-27                   |
 | Baseline        | `f4ee77b`                    |
 | Design          | [design.md](./design.md)     |

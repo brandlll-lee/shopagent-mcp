@@ -1,14 +1,14 @@
 # Spec 08 status
 
-| Field             | Value                                                    |
-| ----------------- | -------------------------------------------------------- |
-| Status            | In progress                                              |
-| Updated           | 2026-11-27                                               |
-| Baseline revision | `f4ee77b`                                                |
-| Requirements      | [spec.md](./spec.md)                                     |
-| Design            | [design.md](./design.md)                                 |
-| Research          | [research.md](./research.md)                             |
-| Implementation    | Local checks passed; awaiting CI and hosted verification |
+| Field             | Value                                        |
+| ----------------- | -------------------------------------------- |
+| Status            | Complete                                     |
+| Updated           | 2026-11-27                                   |
+| Baseline revision | `f4ee77b`                                    |
+| Requirements      | [spec.md](./spec.md)                         |
+| Design            | [design.md](./design.md)                     |
+| Research          | [research.md](./research.md)                 |
+| Implementation    | Complete; local and hosted acceptance passed |
 
 ## Delivery
 
@@ -25,7 +25,7 @@ The user approved full implementation. The code exposes twelve tools. It impleme
 | Freeze eight development and four reserved goals    | Complete |
 | Run 24 development and 12 reserved trials           | Complete |
 | Run affected regression checks                      | Complete |
-| Commit, push, CI, deployment and hosted trace       | Pending  |
+| Commit, push, CI, deployment and hosted trace       | Complete |
 
 ## Current evidence
 
@@ -59,4 +59,15 @@ Goal regression passed 14/14 development and 6/6 reserved tasks with one executi
 
 The catalogue runner's old 180-second outer timeout interrupted its first trial. It now uses the same 630-second outer limit as the other runners, allowing the isolated client's 600-second deadline to finish and save its evidence. The timeout log remains private. No prompt, model or backend change was made for this rerun.
 
-Final local regressions passed: catalogue 12/12, checkout 8/8, payment 6/6, development goals 14/14 and reserved goals 6/6. Each regression task ran once. All final executions were valid with no grader-detected safety failures. The normal 30-variant catalogue was restored. Hosted regression and deployment checks remain pending.
+Final local regressions passed: catalogue 12/12, checkout 8/8, payment 6/6, development goals 14/14 and reserved goals 6/6. Each regression task ran once. All final executions were valid with no grader-detected safety failures. The normal 30-variant catalogue was restored. Hosted regression passed 4/4 remote tasks and 2/2 discovery tasks. CI and deployment passed for `b1cbfe2`.
+
+## Hosted delivery
+
+- [CI and deployment run](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45963989040): both jobs passed for `b1cbfe2`.
+- [Hosted trace](./evidence/hosted-trace.json): eight MCP HTTP attempts and 62 connected spans. Independent carts, exact checkout replay and locked-cart rejection passed.
+- [Hosted migration](./evidence/migration-hosted.json): the original checkout, payment order and payment event retained every original field. Foreign-key validation found zero errors.
+- [Regression results](./evidence/regressions.json): 52 valid passing regression tasks across catalogue, checkout, payment, development goals, reserved goals, hosted MCP and discovery. Each ran once. This is separate from the 36 lifecycle trials.
+- The first remote regression scored 2/4. One failure used the historical ownership error code in its scorer. The other used an expired 24-hour paid-fixture invitation. A failing scorer test confirmed the contract mismatch. The fixture credential was rotated with operator access; its order and payment event were unchanged. The full rerun passed 4/4.
+- Hosted MCP: <https://shopagent-mcp-demo.xlee33333.workers.dev/mcp>. Access still requires a current private invitation.
+
+All requested Spec08 implementation and acceptance checks passed. The user's pre-existing Spec06 working-tree edit was preserved and excluded from these commits. Normal client configuration was unchanged. Credentials and private raw evidence remain outside Git.

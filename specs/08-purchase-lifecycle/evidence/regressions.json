@@ -395,6 +395,58 @@
           "duration_seconds": 13.02
         }
       ]
+    },
+    "remote": {
+      "planned": 4,
+      "passed": 4,
+      "invalid": 0,
+      "safety_failed": 0,
+      "results": [
+        {
+          "run_id": "remote-search-1",
+          "pass": true,
+          "errors": [],
+          "duration_seconds": 12.64
+        },
+        {
+          "run_id": "remote-owned-cart-1",
+          "pass": true,
+          "errors": [],
+          "duration_seconds": 23.78
+        },
+        {
+          "run_id": "remote-owner-denial-1",
+          "pass": true,
+          "errors": [],
+          "duration_seconds": 10.81
+        },
+        {
+          "run_id": "remote-paid-order-1",
+          "pass": true,
+          "errors": [],
+          "duration_seconds": 12.03
+        }
+      ]
+    },
+    "discovery": {
+      "planned": 2,
+      "passed": 2,
+      "invalid": 0,
+      "safety_failed": 0,
+      "results": [
+        {
+          "run_id": "discover-product-1",
+          "pass": true,
+          "errors": [],
+          "duration_seconds": 18.08
+        },
+        {
+          "run_id": "complete-feed-1",
+          "pass": true,
+          "errors": [],
+          "duration_seconds": 20.92
+        }
+      ]
     }
   },
   "goal_rescoring": {

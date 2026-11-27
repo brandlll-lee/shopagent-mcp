@@ -1,0 +1,21 @@
+{
+  "conclusion": "success",
+  "databaseId": 45963989040,
+  "headSha": "b1cbfe2b13bd1f19f1ce13d6d86caf1bbf4255d5",
+  "jobs": [
+    {
+      "name": "check",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45963989040/job/140388186091"
+    },
+    {
+      "name": "deploy",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45963989040/job/140388538145"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45963989040"
+}

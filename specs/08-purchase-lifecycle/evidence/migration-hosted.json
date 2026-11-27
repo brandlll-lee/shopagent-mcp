@@ -1,0 +1,15 @@
+{
+  "checkouts": {
+    "before": 1,
+    "preserved": 1
+  },
+  "payment_orders": {
+    "before": 1,
+    "preserved": 1
+  },
+  "payment_events": {
+    "before": 1,
+    "preserved": 1
+  },
+  "foreign_key_errors": 0
+}

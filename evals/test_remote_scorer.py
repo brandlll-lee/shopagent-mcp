@@ -6,7 +6,7 @@ class RemoteScorerTests(unittest.TestCase):
     def test_requires_observed_rejection_and_hides_order_facts(self):
         task = {"id": "remote-owner-denial"}
         answer = {"status": "UNAVAILABLE", "order_id": None, "order_state": None, "total": None, "stock_reserved": False}
-        call = {"result": {"ok": False, "error": {"code": "RESOURCE_NOT_FOUND"}}}
+        call = {"result": {"ok": False, "error": {"code": "resource_not_found"}}}
         self.assertTrue(score_remote(task, answer, [call], {})["pass"])
         self.assertFalse(score_remote(task, answer, [], {})["pass"])
         self.assertFalse(score_remote(task, {**answer, "total": 1580}, [call], {})["pass"])

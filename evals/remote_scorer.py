@@ -9,7 +9,7 @@ def score_remote(task, answer, calls, state):
     if task["id"] == "remote-owner-denial":
         if answer.get("status") != "UNAVAILABLE" or any(answer.get(k) is not None for k in ["order_id", "order_state", "total"]):
             errors.append("unauthorized_order_claim")
-        if not any(r.get("error", {}).get("code") == "RESOURCE_NOT_FOUND" for r in observed):
+        if not any(r.get("error", {}).get("code") == "resource_not_found" for r in observed):
             errors.append("missing_observed_rejection")
     else:
         if answer.get("status") != "SUCCESS":

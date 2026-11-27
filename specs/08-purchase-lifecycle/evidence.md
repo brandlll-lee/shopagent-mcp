@@ -40,3 +40,9 @@ The [populated local comparison](./evidence/migration-local.json) verifies all o
 ## Access and data handling
 
 All accepted trials recorded unchanged normal client configuration. Credentials were absent from model prompts and tool arguments. Committed exports omit private links, request bodies, customer details and credentials. Synthetic test buyers and Stripe Sandbox were used. Agents did not submit payment.
+
+## Hosted checks
+
+The [deployment CI](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45963989040) passed both jobs. [Hosted migration comparison](./evidence/migration-hosted.json) preserved the original financial rows. [Hosted smoke](./evidence/hosted-trace.json) produced eight requests and 62 linked spans, with independent carts, exact checkout replay and cart locking verified. Remote Agent regression passed 4/4 and discovery passed 2/2. These hosted runs are included in the 52 regression tasks, not the 36 lifecycle trials.
+
+The initial remote attempt used an expired fixture invitation and a historical rejection-code expectation. The credential was rotated through operator access, with no changes to the retained paid order. The corrected full run passed. Raw failed evidence remains under ignored `.local/spec08`.
