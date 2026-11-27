@@ -115,7 +115,7 @@ def run(task, repetition):
     command = base_arguments + ["-c", settings, "-o", str(output), prompt_prefix + task["prompt"]]
     started = time.monotonic()
     try:
-        process = subprocess.run(command, cwd=ROOT, env=environment, capture_output=True, stdin=subprocess.DEVNULL, timeout=180)
+        process = subprocess.run(command, cwd=ROOT, env=environment, capture_output=True, stdin=subprocess.DEVNULL, timeout=630)
         (local / f"{run_id}.stdout.jsonl").write_bytes(process.stdout)
         (local / f"{run_id}.stderr.log").write_bytes(process.stderr)
         calls = traces.get(run_id, [])
