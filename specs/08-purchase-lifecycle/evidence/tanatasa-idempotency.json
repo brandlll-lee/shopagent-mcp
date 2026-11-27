@@ -1,0 +1,125 @@
+{
+  "date": "2026-11-26T15:09:42.546Z",
+  "client": "@tanatasa/cli@1.2.0 and direct MCP",
+  "tests": [
+    {
+      "name": "CLI creates guest cart A",
+      "ok": true,
+      "response_keys": [
+        "cart_id",
+        "version",
+        "lines",
+        "coupon_code",
+        "checkout_id",
+        "cart_url",
+        "quote",
+        "next_action",
+        "guest_token"
+      ]
+    },
+    {
+      "name": "CLI quotes cart A",
+      "ok": true,
+      "response_keys": [
+        "cart_id",
+        "version",
+        "currency",
+        "money_unit",
+        "lines",
+        "coupon_code",
+        "discounts",
+        "subtotal",
+        "discount",
+        "shipping",
+        "free_delivery",
+        "total",
+        "checkout_id",
+        "stock_reserved",
+        "quoted_at",
+        "delivery_estimate",
+        "return_policy",
+        "buyer_summary",
+        "next_action"
+      ]
+    },
+    {
+      "name": "CLI checkout without idempotency_key",
+      "ok": false,
+      "http_status": 422,
+      "error_code": "invalid_input"
+    },
+    {
+      "name": "CLI creates checkout A using key A",
+      "ok": true,
+      "response_keys": [
+        "checkout_id",
+        "order_id",
+        "checkout_url",
+        "cart_url",
+        "details_version",
+        "buyer_details",
+        "payment_details",
+        "checkout_status",
+        "payment_url",
+        "payment_url_expires_at",
+        "payment_confirmed",
+        "buyer_summary",
+        "confirmation_url",
+        "handoff_options",
+        "expires_at",
+        "total",
+        "currency",
+        "money_unit",
+        "payment_status",
+        "next_action"
+      ],
+      "details_version": 0,
+      "payment_status": "awaiting_customer"
+    },
+    {
+      "name": "CLI exact retry with key A",
+      "ok": true,
+      "same_checkout": true,
+      "same_order": true
+    },
+    {
+      "name": "MCP exact retry of CLI checkout with key A",
+      "ok": true,
+      "same_checkout": true,
+      "same_order": true
+    },
+    {
+      "name": "MCP key A with changed expected_total",
+      "ok": false,
+      "error_code": "idempotency_conflict"
+    },
+    {
+      "name": "MCP same cart and input with new key B",
+      "ok": false,
+      "error_code": "cart_locked"
+    },
+    {
+      "name": "MCP reads cart A checkout lock",
+      "ok": true,
+      "linked_to_checkout_A": true
+    },
+    {
+      "name": "CLI creates cart B with identical items",
+      "ok": true,
+      "distinct_cart": true
+    },
+    {
+      "name": "MCP independent purchase with identical items in cart B",
+      "ok": true,
+      "distinct_checkout": true,
+      "distinct_order": true
+    }
+  ],
+  "requests": 14,
+  "server": {
+    "name": "tanatasa-shopping",
+    "version": "1.0.0"
+  },
+  "product_variant_id": 215,
+  "completed": true
+}

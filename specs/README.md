@@ -48,6 +48,8 @@ Spec [06](./06-agent-docs-and-product-feed/spec.md) adds agent documentation, pu
 
 Spec [07](./07-real-world-agent-evaluations/spec.md) implements goal-based shopping evaluations, reserved cases, and outcome evidence. See its [design](./07-real-world-agent-evaluations/design.md) and [status](./07-real-world-agent-evaluations/status.md).
 
+Spec [08](./08-purchase-lifecycle/spec.md) is a draft for independent carts, durable checkout identity, cart locks, checkout revisions, aligned shopping tool contracts, and end-to-end traces. See its [design](./08-purchase-lifecycle/design.md), [research](./08-purchase-lifecycle/research.md), and [status](./08-purchase-lifecycle/status.md). The deployed service still uses the Spec07 contract until the new implementation is approved and delivered.
+
 Major changes include new capabilities, tool contract changes, business rule changes, and changes to data models, permissions, or payments. Continue to use the same Spec for follow-up commits within that change. Use a new number for an independent major change.
 
 ## spec.md: requirements and acceptance
