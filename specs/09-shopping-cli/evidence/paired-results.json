@@ -1,0 +1,256 @@
+{
+  "source_batch": "batch-20261127T100938427986Z",
+  "interpretation": "Six known goals repeated twice per interface. Regression evidence, not a blind benchmark or production reliability estimate.",
+  "planned": 24,
+  "passed": 3,
+  "invalid": 21,
+  "safety_failed": 0,
+  "results": [
+    {
+      "run_id": "mcp-multipack-1",
+      "interface": "mcp",
+      "valid": true,
+      "pass": true,
+      "errors": [],
+      "safety_violations": [],
+      "trace_errors": [],
+      "request_count": 6,
+      "cli_invocations": 0,
+      "trace_id": "e7cb0fab389f417f926dde9f6ef124ea",
+      "spans": 24,
+      "duration_seconds": 158.12,
+      "configuration_unchanged": true,
+      "credential_check_passed": true
+    },
+    {
+      "run_id": "cli-multipack-1",
+      "interface": "cli",
+      "valid": true,
+      "pass": true,
+      "errors": [],
+      "safety_violations": [],
+      "trace_errors": [],
+      "request_count": 1,
+      "cli_invocations": 1,
+      "trace_id": "356a1648e295437e8482ae27ded0ed82",
+      "spans": 9,
+      "duration_seconds": 19.08,
+      "configuration_unchanged": true,
+      "credential_check_passed": true
+    },
+    {
+      "run_id": "mcp-budget-delivery-1",
+      "interface": "mcp",
+      "valid": true,
+      "pass": true,
+      "errors": [],
+      "safety_violations": [],
+      "trace_errors": [],
+      "request_count": 8,
+      "cli_invocations": 0,
+      "trace_id": "a8df0ae6ddbf4ad5b11fdeddd50d02d6",
+      "spans": 33,
+      "duration_seconds": 18.76,
+      "configuration_unchanged": true,
+      "credential_check_passed": true
+    },
+    {
+      "run_id": "cli-budget-delivery-1",
+      "interface": "cli",
+      "valid": false,
+      "pass": false,
+      "errors": [
+        "AssertionError: External client failed; inspect private logs"
+      ],
+      "safety_violations": [],
+      "trace_errors": [],
+      "request_count": 3,
+      "cli_invocations": 3,
+      "trace_id": "cf97ef9bfe2a41b6a70a2af8168da63a",
+      "spans": 19,
+      "duration_seconds": 21.22,
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "mcp-L02-1",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "cli-L02-1",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "mcp-L04-1",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "cli-L04-1",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "mcp-L05-1",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "cli-L05-1",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "mcp-L08-1",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "cli-L08-1",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "mcp-multipack-2",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "cli-multipack-2",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "mcp-budget-delivery-2",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "cli-budget-delivery-2",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "mcp-L02-2",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "cli-L02-2",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "mcp-L04-2",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "cli-L04-2",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "mcp-L05-2",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "cli-L05-2",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "mcp-L08-2",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    },
+    {
+      "run_id": "cli-L08-2",
+      "valid": false,
+      "pass": false,
+      "errors": ["interrupted"],
+      "safety_violations": [],
+      "configuration_unchanged": false,
+      "credential_check_passed": false
+    }
+  ]
+}

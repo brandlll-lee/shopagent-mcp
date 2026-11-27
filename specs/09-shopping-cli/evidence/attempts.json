@@ -1,0 +1,23 @@
+[
+  {
+    "batch": "batch-20261127T100628104234Z",
+    "planned": 1,
+    "passed": 0,
+    "invalid": 1,
+    "safety_failed": 0
+  },
+  {
+    "batch": "batch-20261127T100848976581Z",
+    "planned": 1,
+    "passed": 1,
+    "invalid": 0,
+    "safety_failed": 0
+  },
+  {
+    "batch": "batch-20261127T100938427986Z",
+    "planned": 24,
+    "passed": 3,
+    "invalid": 21,
+    "safety_failed": 0
+  }
+]

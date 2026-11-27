@@ -51,3 +51,9 @@ Draft checks validate the plan only. They do not establish runtime behavior. Rec
 - The first CLI catalogue pilot performed `search_products` and `get_product`, then hit an evaluation context error. Its result remains invalid. A fixture-context regression test now covers that missing field.
 - The CLI L04 pilot passed with a real dropped post-commit REST response, one retained checkout and connected trace. It is separate from the 24-trial acceptance batch.
 - Acceptance uses a separate `.local/spec09/state` D1 store with the existing evaluation seed. The regular local database remains intact.
+
+## Acceptance interruption
+
+The first full candidate passed MCP multipack, CLI multipack, and MCP budget/delivery. CLI budget/delivery then received a model-provider quota error. The runtime produced no usable final answer. This execution is invalid, and the remaining twenty trials were not executed. The report has 24 planned slots, three passes, and twenty-one invalid/unexecuted slots. The user was asked to restore their existing configured provider balance. No provider configuration was changed.
+
+The independent L04 CLI pilot passed before this candidate. It is not added to the full acceptance score. Evidence under `evidence/` records the incomplete candidate and retained attempt counts. Spec09 cannot be marked complete until all required Agent checks pass.
