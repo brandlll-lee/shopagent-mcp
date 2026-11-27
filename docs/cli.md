@@ -58,6 +58,8 @@ pnpm cli checkout details CHECKOUT_ID --file .local/details.json
 
 Uppercase identifiers are placeholders. Replace them with returned values. A cart input is `{"items":[{"variant_id":"RETURNED_VARIANT_ID","quantity":2}]}`. Omit the input to create an empty cart. Quantity is absolute; zero removes a line. Use the current returned cart version.
 
+Cart reads and edits return `merchandise_subtotal`. Shipping and tax are not quoted there, and `payable_total` is null. Run `cart quote` before reporting a delivered total. Use its returned total for checkout.
+
 A checkout input has `version`, `expected_total`, `idempotency_key`, and optional complete `details`. Details contain `contact` and Singapore `delivery` fields. A details update has `details_version` and `details`. Exact fields are in [the tool guide](./tools.md). A checkout locks its cart. Creating another purchase requires an independent cart.
 
 ## Approval and test payment

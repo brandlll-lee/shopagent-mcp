@@ -1,0 +1,19 @@
+{
+  "command": "pnpm check",
+  "result": "PASS",
+  "typescript_tests": 93,
+  "python_tests": 61,
+  "operator_reader_tests": 4,
+  "cli_bridge_tests": 18,
+  "package_install_smoke": "PASS",
+  "build": {
+    "command": "pnpm build",
+    "result": "PASS"
+  },
+  "logs": {
+    "check-final.log": "a531284c9861fc42c91467068f806c500e5f85dc5865ca02bcf100a9b8160027",
+    "build-final.log": "9a01d57fb57f3fb19e0a6891a05014255020443cc39f815abc9222346ca78cc6"
+  },
+  "node": "22.23.4",
+  "pnpm": "10.20.0"
+}

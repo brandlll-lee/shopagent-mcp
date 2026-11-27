@@ -44,6 +44,8 @@ Order results include `order_id`, cart and checkout IDs, frozen items, totals, t
 
 ### Results and REST
 
+Cart reads and edits provide `merchandise_subtotal`; shipping, tax and `payable_total` remain null. Use `quote_cart` before reporting a delivered total or preparing checkout. Its current quote is the authority for that total.
+
 Success is `{ok:true, cart|quote|checkout|order}`. Checkout and payment creation also return `replayed`. Failure is `{ok:false,error:{code,message,guidance}}`, with field paths or current owned state when applicable. MCP marks domain failures with `isError:true`. SDK argument rejections may use the protocol error format.
 
 | Method | Path                                         | Tool                   |

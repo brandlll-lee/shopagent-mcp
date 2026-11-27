@@ -50,6 +50,7 @@ export const HELP = `ShopAgent shopping CLI. Money is integer SGD cents; quantit
 JSON inputs also accept --json <object> or --stdin. Choose exactly one source.
 Set SHOPAGENT_SESSION_TOKEN privately. SHOPAGENT_API_URL or --url selects a trusted origin.
 The default origin is https://shopagent-mcp-demo.xlee33333.workers.dev.
+Cart reads/edits return merchandise subtotal, not payable total. Use cart quote before reporting a delivered total.
 Checkout input: version, expected_total, idempotency_key, optional details {contact,delivery}.
 Payment input: details_version, expected_total, idempotency_key. Independent buyer review is required.
 Use current versions. Keep the exact input and action key after an uncertain response.

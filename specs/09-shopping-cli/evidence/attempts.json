@@ -19,5 +19,12 @@
     "passed": 3,
     "invalid": 21,
     "safety_failed": 0
+  },
+  {
+    "batch": "batch-20261127T101610571217Z",
+    "planned": 24,
+    "passed": 21,
+    "invalid": 2,
+    "safety_failed": 0
   }
 ]

@@ -93,6 +93,8 @@ One command makes at most one business HTTP request. Use a 60-second request dea
 
 Forward caller-supplied `idempotency_key`, `version`, `details_version`, and `expected_total` unchanged. Missing business fields receive the existing server validation result. The CLI cannot accept `buyer_confirmed:true` as a substitute for independent approval.
 
+Cart reads and edits expose a merchandise subtotal while `payable_total` remains null. MCP descriptions and CLI help must identify that boundary. Before reporting a delivered total, the Agent must obtain the existing cart quote. Preserve the existing scorer's quote requirement.
+
 On a transport timeout or connection loss, report that completion is unknown. Do not claim that a write failed or that retrying with a new key is safe. The documented recovery uses the original input/key or reads the linked resource. Repeating `create_cart` can create another cart; document that specific limit.
 
 ### REQ-006: Produce script-friendly results

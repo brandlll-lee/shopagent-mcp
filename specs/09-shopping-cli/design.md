@@ -78,6 +78,8 @@ Local classes are `cli_input_error`, `cli_configuration_error`, `transport_uncer
 
 The CLI performs no automatic write retry and generates no action keys. Timeout does not mean rollback. Server state remains authoritative. User instructions explain exact replay, resource lookup, and the non-idempotent `create_cart` boundary.
 
+Cart reads and edits return a merchandise subtotal, not a delivered total. MCP descriptions, CLI help and usage documentation identify `quote_cart` as the source for a delivered total. This changes interface guidance only; the quote calculation, response schemas and graders stay unchanged.
+
 ## Evaluation adapter
 
 Expose `run_shopagent_cli` only in the CLI trial's isolated test connection. Its input contains an argument array and optional JSON stdin. This is execution input, not a new shopping API schema. It runs a fixed absolute executable with `shell:false`. Disable file input and origin overrides in this adapter; use synthetic inline/stdin payloads for evaluation. The shipped CLI still supports files for trusted terminal use.
