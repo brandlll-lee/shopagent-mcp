@@ -63,7 +63,9 @@ it("links HTTP and operation outcomes without recording queries or credentials (
     },
   );
   expect(response.status).toBe(400);
-  const records = log.mock.calls.map(([line]) => JSON.parse(line));
+  const records = log.mock.calls
+    .map(([line]) => JSON.parse(line))
+    .filter((r) => r.event !== "span");
   expect(records).toHaveLength(2);
   expect(records[0]).toMatchObject({
     event: "operation",

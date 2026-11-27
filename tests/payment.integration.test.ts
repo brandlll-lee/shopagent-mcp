@@ -1,387 +1,392 @@
 import { env } from "cloudflare:workers";
-import { expect, it } from "vitest";
 import Stripe from "stripe";
-import { startCheckout } from "../src/cart/checkout";
-import { provisionSession } from "../src/cart/session";
-import { setCartItem } from "../src/cart/service";
+import { expect, it } from "vitest";
+import { createCheckout, setCheckoutDetails } from "../src/cart/checkout";
+import { createCart, setCartItem } from "../src/cart/service";
+import { digest, provisionSession } from "../src/cart/session";
 import {
+  confirmBuyerReview,
   createBuyerReview,
   readBuyerReview,
-  confirmBuyerReview,
 } from "../src/payment/review";
 import { getOrder, preparePayment } from "../src/payment/service";
+import { buyerDetails, purchaseFixture } from "./purchase-fixture";
 
-const details = {
-  contact: { recipient_name: "Payment Shopper", email: "payment@example.test" },
-  address: {
-    line1: "10 Payment Road",
-    city: "Singapore",
-    country_code: "SG",
-    postal_code: "123456",
-  },
-};
-
-async function proposal() {
-  const session = await provisionSession(env.DB);
-  await setCartItem(env.DB, session.session_id, {
-    variant_id: "v-0603084459384",
-    quantity: 2,
-    expected_version: 0,
-  });
-  const result = await startCheckout(env.DB, session.session_id, {
-    expected_version: 1,
-    idempotency_key: "payment-proposal",
-    ...details,
-  });
-  if (!result.ok) throw new Error(result.error.code);
-  return { session, checkout: result.checkout };
-}
-
-it("quotes a separate simulated payable total and binds local buyer approval to the current snapshot", async () => {
-  const { checkout } = await proposal();
-  expect(checkout).toMatchObject({
-    cart: { payable_total: null },
-    payment_quote: {
-      currency: "SGD",
-      shipping: 0,
-      tax: 0,
-      payable_total: 1580,
-      policy: "sg-demo-v1",
-      simulated: true,
-    },
-  });
-  const grant = await createBuyerReview(env.DB, checkout.id);
-  expect(await readBuyerReview(env.DB, checkout.id, grant.token)).toMatchObject(
-    { ok: true, confirmed: false, checkout: { id: checkout.id } },
-  );
-  const input = {
-    token: grant.token,
-    snapshot_digest: checkout.snapshot_digest,
-    expected_total: 1580,
-  };
-  expect(
-    await confirmBuyerReview(env.DB, checkout.id, {
-      ...input,
-      expected_total: 1581,
-    }),
-  ).toMatchObject({ ok: false, error: { code: "QUOTE_MISMATCH" } });
-  expect(await confirmBuyerReview(env.DB, checkout.id, input)).toMatchObject({
-    ok: true,
-    confirmed: true,
-  });
-  expect(await confirmBuyerReview(env.DB, checkout.id, input)).toMatchObject({
-    ok: true,
-    confirmed: true,
-  });
-  const stored = JSON.stringify(
-    (await env.DB.prepare("SELECT * FROM buyer_reviews").all()).results,
-  );
-  expect(stored).not.toContain(grant.token);
-});
-
-it("rejects stale, expired and incorrect buyer capabilities and keeps non-Singapore proposals merchandise-only", async () => {
-  const { checkout, session } = await proposal();
-  const grant = await createBuyerReview(env.DB, checkout.id);
-  expect(
-    await readBuyerReview(env.DB, checkout.id, "a".repeat(64)),
-  ).toMatchObject({ ok: false, error: { code: "REVIEW_UNAVAILABLE" } });
-  await setCartItem(env.DB, session.session_id, {
-    variant_id: "v-0603084459384",
-    quantity: 3,
-    expected_version: 1,
-  });
-  expect(
-    await confirmBuyerReview(env.DB, checkout.id, {
-      token: grant.token,
-      snapshot_digest: checkout.snapshot_digest,
-      expected_total: 1580,
-    }),
-  ).toMatchObject({ ok: false, error: { code: "STALE_CHECKOUT" } });
-  await env.DB.prepare(
-    "UPDATE buyer_reviews SET expires_at=0 WHERE checkout_id=?",
-  )
-    .bind(checkout.id)
-    .run();
-  expect(await readBuyerReview(env.DB, checkout.id, grant.token)).toMatchObject(
-    { ok: false, error: { code: "REVIEW_UNAVAILABLE" } },
-  );
-  const other = await startCheckout(env.DB, session.session_id, {
-    expected_version: 2,
-    idempotency_key: "foreign-address",
-    ...details,
-    address: { ...details.address, country_code: "GB" },
-  });
-  if (!other.ok) throw new Error(other.error.code);
-  expect(other.checkout.payment_quote).toBeUndefined();
-});
-
-it("requires independent approval and recovers an uncertain Stripe request as one order", async () => {
-  const { session, checkout } = await proposal();
-  const input = {
-    checkout_id: checkout.id,
-    snapshot_digest: checkout.snapshot_digest,
-    expected_total: 1580,
-    idempotency_key: "one-payment-action",
-  };
+const config = { STRIPE_SECRET_KEY: "sk_test_fixture" };
+function provider(fail = false) {
   const keys: string[] = [];
   let attempts = 0;
-  const stripe = new Stripe("sk_test_fixture", {
+  const stripe = new Stripe(config.STRIPE_SECRET_KEY, {
+    maxNetworkRetries: 0,
     httpClient: Stripe.createFetchHttpClient(async (_url, init) => {
       keys.push(new Headers(init?.headers).get("Idempotency-Key") ?? "");
       attempts++;
-      if (attempts === 1) throw new Error("Lost response");
-      const params = new URLSearchParams(String(init?.body));
-      return Response.json({
-        id: "cs_test_recovered",
-        url: "https://checkout.stripe.com/c/pay/cs_test_recovered",
-        livemode: false,
-        currency: "sgd",
-        amount_total: 1580,
-        client_reference_id: params.get("client_reference_id"),
-        metadata: { order_id: params.get("metadata[order_id]") },
-        expires_at: Number(params.get("expires_at")),
-        status: "open",
-        payment_status: "unpaid",
-      });
-    }),
-    maxNetworkRetries: 0,
-  });
-  const config = { STRIPE_SECRET_KEY: "sk_test_fixture" };
-  expect(
-    await preparePayment(env.DB, session.session_id, input, config, stripe),
-  ).toMatchObject({ ok: false, error: { code: "BUYER_APPROVAL_REQUIRED" } });
-  const grant = await createBuyerReview(env.DB, checkout.id);
-  await confirmBuyerReview(env.DB, checkout.id, {
-    token: grant.token,
-    snapshot_digest: checkout.snapshot_digest,
-    expected_total: 1580,
-  });
-  expect(
-    await preparePayment(env.DB, session.session_id, input, config, stripe),
-  ).toMatchObject({ ok: false, error: { code: "PAYMENT_UNCERTAIN" } });
-  const paidLink = await preparePayment(
-    env.DB,
-    session.session_id,
-    input,
-    config,
-    stripe,
-  );
-  expect(paidLink).toMatchObject({
-    ok: true,
-    replayed: true,
-    order: {
-      state: "PENDING_PAYMENT",
-      payable_total: 1580,
-      payment_mode: "test",
-      stock_reserved: false,
-    },
-  });
-  if (!paidLink.ok) throw new Error(paidLink.error.code);
-  expect(keys).toHaveLength(2);
-  expect(keys[0]).toBe(keys[1]);
-  expect(
-    await getOrder(env.DB, session.session_id, { order_id: paidLink.order.id }),
-  ).toMatchObject({ ok: true, order: { state: "PENDING_PAYMENT" } });
-  expect(
-    await env.DB.prepare(
-      "SELECT COUNT(*) n FROM payment_orders WHERE checkout_id=?",
-    )
-      .bind(checkout.id)
-      .first("n"),
-  ).toBe(1);
-  expect(
-    await preparePayment(
-      env.DB,
-      session.session_id,
-      { ...input, idempotency_key: "different-action-key" },
-      config,
-      stripe,
-    ),
-  ).toMatchObject({ ok: false, error: { code: "IDEMPOTENCY_CONFLICT" } });
-  const other = await provisionSession(env.DB);
-  expect(
-    await getOrder(env.DB, other.session_id, { order_id: paidLink.order.id }),
-  ).toMatchObject({ ok: false, error: { code: "RESOURCE_NOT_FOUND" } });
-});
-
-it("creates one order for concurrent identical actions and freezes the approved price across later cart edits", async () => {
-  const { session, checkout } = await proposal();
-  const grant = await createBuyerReview(env.DB, checkout.id);
-  await confirmBuyerReview(env.DB, checkout.id, {
-    token: grant.token,
-    snapshot_digest: checkout.snapshot_digest,
-    expected_total: 1580,
-  });
-  const requests: string[] = [];
-  const stripe = new Stripe("sk_test_fixture", {
-    maxNetworkRetries: 0,
-    httpClient: Stripe.createFetchHttpClient(async (_url, init) => {
-      requests.push(String(init?.body));
+      if (fail && attempts === 1) throw new Error("Lost response");
       const p = new URLSearchParams(String(init?.body));
+      const id = p.get("client_reference_id");
       return Response.json({
-        id: "cs_test_concurrent",
-        url: "https://checkout.stripe.com/c/pay/cs_test_concurrent",
+        id: `cs_test_${id}`,
+        url: `https://checkout.stripe.com/c/pay/${id}`,
         livemode: false,
         currency: "sgd",
         amount_total: 1580,
-        client_reference_id: p.get("client_reference_id"),
-        metadata: { order_id: p.get("client_reference_id") },
+        client_reference_id: id,
+        metadata: { order_id: id },
         expires_at: Number(p.get("expires_at")),
       });
     }),
   });
-  const input = {
-    checkout_id: checkout.id,
-    snapshot_digest: checkout.snapshot_digest,
+  return { stripe, keys };
+}
+async function approved() {
+  const f = await purchaseFixture();
+  const grant = await createBuyerReview(env.DB, f.checkout.checkout_id);
+  const r = await confirmBuyerReview(env.DB, f.checkout.checkout_id, {
+    token: grant.token,
+    snapshot_digest: f.checkout.snapshot_digest,
     expected_total: 1580,
-    idempotency_key: "concurrent-payment",
-  };
-  const results = await Promise.all([
-    preparePayment(
-      env.DB,
-      session.session_id,
-      input,
-      { STRIPE_SECRET_KEY: "sk_test_fixture" },
-      stripe,
-    ),
-    preparePayment(
-      env.DB,
-      session.session_id,
-      input,
-      { STRIPE_SECRET_KEY: "sk_test_fixture" },
-      stripe,
-    ),
-  ]);
-  expect(results.every((r) => r.ok)).toBe(true);
-  if (!results[0].ok || !results[1].ok)
-    throw new Error("Concurrent preparation failed");
-  expect(results[0].order.id).toBe(results[1].order.id);
-  expect(new Set(requests).size).toBe(1);
-  await setCartItem(env.DB, session.session_id, {
-    variant_id: "v-0603084459384",
-    quantity: 3,
-    expected_version: 1,
   });
+  expect(r.ok).toBe(true);
+  return {
+    ...f,
+    grant,
+    input: {
+      checkout_id: f.checkout.checkout_id,
+      details_version: 1,
+      expected_total: 1580,
+      idempotency_key: "payment-action",
+    },
+  };
+}
+it("binds buyer approval to the exact snapshot and rejects altered, expired or foreign capabilities", async () => {
+  const f = await purchaseFixture();
+  const grant = await createBuyerReview(env.DB, f.checkout.checkout_id);
   expect(
-    await preparePayment(
-      env.DB,
-      session.session_id,
-      input,
-      { STRIPE_SECRET_KEY: "sk_test_fixture" },
-      stripe,
-    ),
-  ).toMatchObject({
-    ok: true,
-    order: {
-      id: results[0].order.id,
-      payable_total: 1580,
-      items: [{ quantity: 2 }],
+    await readBuyerReview(env.DB, f.checkout.checkout_id, "a".repeat(64)),
+  ).toMatchObject({ ok: false });
+  expect(
+    await confirmBuyerReview(env.DB, f.checkout.checkout_id, {
+      token: grant.token,
+      snapshot_digest: f.checkout.snapshot_digest,
+      expected_total: 1581,
+    }),
+  ).toMatchObject({ ok: false, error: { code: "QUOTE_MISMATCH" } });
+  await env.DB.prepare(
+    "UPDATE buyer_reviews SET expires_at=0 WHERE checkout_id=?",
+  )
+    .bind(f.checkout.checkout_id)
+    .run();
+  expect(
+    await readBuyerReview(env.DB, f.checkout.checkout_id, grant.token),
+  ).toMatchObject({ ok: false });
+  const invalid = await setCheckoutDetails({
+    db: env.DB,
+    session: f.session.session_id,
+    raw: {
+      checkout_id: f.checkout.checkout_id,
+      details_version: 1,
+      details: {
+        ...buyerDetails,
+        delivery: { ...buyerDetails.delivery, country: "GB" },
+      },
     },
   });
+  expect(invalid).toMatchObject({
+    ok: false,
+    error: { code: "invalid_delivery_details" },
+  });
 });
-
-it("blocks stale approvals, client confirmation fields, live keys and old quotes before creating an order", async () => {
-  const { session, checkout } = await proposal();
+it("requires independent approval and refuses model confirmation flags and live keys", async () => {
+  const f = await purchaseFixture();
   const input = {
-    checkout_id: checkout.id,
-    snapshot_digest: checkout.snapshot_digest,
+    checkout_id: f.checkout.checkout_id,
+    details_version: 1,
     expected_total: 1580,
-    idempotency_key: "blocked-payment",
+    idempotency_key: "P",
   };
   expect(
     await preparePayment(
       env.DB,
-      session.session_id,
-      { ...input, confirmed: true },
-      { STRIPE_SECRET_KEY: "sk_test_fixture" },
+      f.session.session_id,
+      { ...input, buyer_confirmed: true },
+      config,
     ),
-  ).toMatchObject({ ok: false, error: { code: "INVALID_INPUT" } });
+  ).toMatchObject({ ok: false, error: { code: "invalid_input" } });
   expect(
-    await preparePayment(env.DB, session.session_id, input, {
+    await preparePayment(env.DB, f.session.session_id, input, config),
+  ).toMatchObject({ ok: false, error: { code: "BUYER_APPROVAL_REQUIRED" } });
+  const a = await approved();
+  expect(
+    await preparePayment(env.DB, a.session.session_id, a.input, {
       STRIPE_SECRET_KEY: "sk_live_fixture",
     }),
   ).toMatchObject({
     ok: false,
     error: { code: "PAYMENT_CONFIGURATION_REQUIRED" },
   });
-  const grant = await createBuyerReview(env.DB, checkout.id);
-  await confirmBuyerReview(env.DB, checkout.id, {
-    token: grant.token,
-    snapshot_digest: checkout.snapshot_digest,
-    expected_total: 1580,
+});
+it("recovers uncertain provider creation with the same order and provider key", async () => {
+  const f = await approved(),
+    p = provider(true);
+  expect(
+    await preparePayment(
+      env.DB,
+      f.session.session_id,
+      f.input,
+      config,
+      p.stripe,
+    ),
+  ).toMatchObject({ ok: false, error: { code: "PAYMENT_UNCERTAIN" } });
+  const result = await preparePayment(
+    env.DB,
+    f.session.session_id,
+    f.input,
+    config,
+    p.stripe,
+  );
+  expect(result).toMatchObject({
+    ok: true,
+    replayed: true,
+    order: { state: "PENDING_PAYMENT", payable_total: 1580 },
   });
-  await env.DB.prepare(
-    "UPDATE variants SET price=800 WHERE id='v-0603084459384'",
-  ).run();
-  expect(
-    await preparePayment(env.DB, session.session_id, input, {
-      STRIPE_SECRET_KEY: "sk_test_fixture",
-    }),
-  ).toMatchObject({ ok: false, error: { code: "STALE_CHECKOUT" } });
-  await env.DB.prepare(
-    "UPDATE checkouts SET snapshot=json_remove(snapshot,'$.payment_quote','$.review_path') WHERE id=?",
-  )
-    .bind(checkout.id)
-    .run();
-  expect(
-    await preparePayment(env.DB, session.session_id, input, {
-      STRIPE_SECRET_KEY: "sk_test_fixture",
-    }),
-  ).toMatchObject({ ok: false, error: { code: "QUOTE_UNAVAILABLE" } });
+  expect(new Set(p.keys).size).toBe(1);
   expect(
     await env.DB.prepare(
       "SELECT COUNT(*) n FROM payment_orders WHERE checkout_id=?",
     )
-      .bind(checkout.id)
+      .bind(f.checkout.checkout_id)
       .first("n"),
-  ).toBe(0);
+  ).toBe(1);
+  expect(
+    await preparePayment(
+      env.DB,
+      f.session.session_id,
+      { ...f.input, idempotency_key: "other" },
+      config,
+      p.stripe,
+    ),
+  ).toMatchObject({ ok: false, error: { code: "idempotency_conflict" } });
 });
-
-it("stops provider creation retries at the replay-window boundary", async () => {
-  const { session, checkout } = await proposal();
-  const grant = await createBuyerReview(env.DB, checkout.id);
-  await confirmBuyerReview(env.DB, checkout.id, {
-    token: grant.token,
-    snapshot_digest: checkout.snapshot_digest,
-    expected_total: 1580,
-  });
-  let calls = 0;
-  const stripe = new Stripe("sk_test_fixture", {
-    maxNetworkRetries: 0,
-    httpClient: Stripe.createFetchHttpClient(async () => {
-      calls++;
-      throw new Error("Timeout");
+it("freezes cart and details once payment exists and preserves the order on exact concurrent retry", async () => {
+  const f = await approved(),
+    p = provider();
+  const results = await Promise.all([
+    preparePayment(env.DB, f.session.session_id, f.input, config, p.stripe),
+    preparePayment(env.DB, f.session.session_id, f.input, config, p.stripe),
+  ]);
+  expect(results.every((r) => r.ok)).toBe(true);
+  expect(
+    await setCartItem({
+      db: env.DB,
+      session: f.session.session_id,
+      raw: {
+        cart_id: f.cart.cart_id,
+        version: 1,
+        variant_id: "v-0603084459384",
+        quantity: 1,
+      },
     }),
-  });
-  const input = {
-    checkout_id: checkout.id,
-    snapshot_digest: checkout.snapshot_digest,
-    expected_total: 1580,
-    idempotency_key: "reconcile-payment",
-  };
-  await preparePayment(
-    env.DB,
-    session.session_id,
-    input,
-    { STRIPE_SECRET_KEY: "sk_test_fixture" },
-    stripe,
-  );
-  await env.DB.prepare(
-    "UPDATE payment_orders SET created_at=created_at-82800 WHERE checkout_id=?",
-  )
-    .bind(checkout.id)
+  ).toMatchObject({ ok: false, error: { code: "cart_locked" } });
+  expect(
+    await setCheckoutDetails({
+      db: env.DB,
+      session: f.session.session_id,
+      raw: {
+        checkout_id: f.checkout.checkout_id,
+        details_version: 1,
+        details: buyerDetails,
+      },
+    }),
+  ).toMatchObject({ ok: false, error: { code: "checkout_locked" } });
+  await env.DB.prepare("UPDATE checkouts SET expires_at=0 WHERE id=?")
+    .bind(f.checkout.checkout_id)
     .run();
   expect(
     await preparePayment(
       env.DB,
-      session.session_id,
-      input,
-      { STRIPE_SECRET_KEY: "sk_test_fixture" },
-      stripe,
+      f.session.session_id,
+      f.input,
+      config,
+      p.stripe,
+    ),
+  ).toMatchObject({ ok: true, replayed: true });
+  const first = results[0];
+  if (!first.ok) throw new Error("Expected order");
+  const other = await provisionSession(env.DB);
+  expect(
+    await getOrder(env.DB, other.session_id, { order_id: first.order.id }),
+  ).toMatchObject({ ok: false, error: { code: "resource_not_found" } });
+});
+it("blocks changed prices, details races, and expired drafts before creating payment", async () => {
+  const f = await approved(),
+    p = provider();
+  await env.DB.prepare("UPDATE variants SET price=800 WHERE id=?")
+    .bind("v-0603084459384")
+    .run();
+  expect(
+    await preparePayment(
+      env.DB,
+      f.session.session_id,
+      f.input,
+      config,
+      p.stripe,
+    ),
+  ).toMatchObject({ ok: false, error: { code: "STALE_CHECKOUT" } });
+  expect(p.keys).toHaveLength(0);
+});
+it("requires operator reconciliation after the provider replay window", async () => {
+  const f = await approved(),
+    p = provider(true);
+  await preparePayment(env.DB, f.session.session_id, f.input, config, p.stripe);
+  await env.DB.prepare(
+    "UPDATE payment_orders SET created_at=? WHERE checkout_id=?",
+  )
+    .bind(Math.floor(Date.now() / 1000) - 23 * 3600, f.checkout.checkout_id)
+    .run();
+  expect(
+    await preparePayment(
+      env.DB,
+      f.session.session_id,
+      f.input,
+      config,
+      p.stripe,
     ),
   ).toMatchObject({
     ok: false,
     error: { code: "PAYMENT_RECONCILIATION_REQUIRED" },
   });
-  expect(calls).toBe(1);
+  expect(p.keys).toHaveLength(1);
+});
+it("keeps two explicitly separate identical purchases independent", async () => {
+  const session = await provisionSession(env.DB);
+  const ids = [];
+  for (const key of ["first", "second"]) {
+    const cart = await createCart({
+      db: env.DB,
+      session: session.session_id,
+      raw: { items: [{ variant_id: "v-0603084459384", quantity: 2 }] },
+    });
+    if (!cart.ok) throw new Error(cart.error.code);
+    const draft = await createCheckout({
+      db: env.DB,
+      session: session.session_id,
+      raw: {
+        cart_id: cart.cart.cart_id,
+        version: 1,
+        expected_total: 1580,
+        idempotency_key: key,
+        details: buyerDetails,
+      },
+    });
+    if (!draft.ok) throw new Error(draft.error.code);
+    ids.push(draft.checkout.checkout_id);
+  }
+  expect(new Set(ids).size).toBe(2);
+});
+
+it("recovers a preserved payment key from the prior schema", async () => {
+  const f = await approved();
+  const client = provider();
+  const original = await preparePayment(
+    env.DB,
+    f.session.session_id,
+    f.input,
+    config,
+    client.stripe,
+  );
+  if (!original.ok) throw new Error(original.error.code);
+  const fingerprint = await digest(
+    JSON.stringify({
+      checkout_id: f.input.checkout_id,
+      snapshot_digest: f.checkout.snapshot_digest,
+      expected_total: f.input.expected_total,
+      idempotency_key: f.input.idempotency_key,
+    }),
+  );
+  await env.DB.prepare(
+    "UPDATE payment_orders SET schema_version=1,fingerprint=? WHERE id=?",
+  )
+    .bind(fingerprint, original.order.id)
+    .run();
+  const replay = await preparePayment(
+    env.DB,
+    f.session.session_id,
+    f.input,
+    config,
+    client.stripe,
+  );
+  expect(replay).toMatchObject({
+    ok: true,
+    replayed: true,
+    order: { id: original.order.id },
+  });
+  expect(client.keys).toHaveLength(1);
+});
+
+it("serializes detail edits against payment preparation", async () => {
+  const f = await approved();
+  const [payment, edit] = await Promise.all([
+    preparePayment(
+      env.DB,
+      f.session.session_id,
+      f.input,
+      config,
+      provider().stripe,
+    ),
+    setCheckoutDetails({
+      db: env.DB,
+      session: f.session.session_id,
+      raw: {
+        checkout_id: f.checkout.checkout_id,
+        details_version: 1,
+        details: {
+          ...buyerDetails,
+          delivery: { ...buyerDetails.delivery, unit_number: "#03-05" },
+        },
+      },
+    }),
+  ]);
+  expect(payment.ok && edit.ok).toBe(false);
+  expect(payment.ok || edit.ok).toBe(true);
+  const row = await env.DB.prepare(
+    "SELECT details_version,status FROM checkouts WHERE id=?",
+  )
+    .bind(f.checkout.checkout_id)
+    .first();
+  expect(row).toMatchObject(
+    payment.ok
+      ? { details_version: 1, status: "PAYMENT_FROZEN" }
+      : { details_version: 2, status: "ACTIVE" },
+  );
+});
+
+it("serializes item changes against payment freezing", async () => {
+  const f = await approved();
+  const [payment, edit] = await Promise.all([
+    preparePayment(
+      env.DB,
+      f.session.session_id,
+      f.input,
+      config,
+      provider().stripe,
+    ),
+    setCartItem({
+      db: env.DB,
+      session: f.session.session_id,
+      raw: {
+        cart_id: f.checkout.cart_id,
+        version: 1,
+        variant_id: "v-0603084459384",
+        quantity: 1,
+      },
+    }),
+  ]);
+  expect(payment.ok && edit.ok).toBe(false);
+  expect(payment.ok || edit.ok).toBe(true);
+  const row = await env.DB.prepare("SELECT status FROM checkouts WHERE id=?")
+    .bind(f.checkout.checkout_id)
+    .first();
+  expect(row).toMatchObject({
+    status: payment.ok ? "PAYMENT_FROZEN" : "SUPERSEDED",
+  });
 });

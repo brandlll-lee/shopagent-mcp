@@ -22,11 +22,13 @@ it("logs request outcome without credentials or payload (AC-013)", async () => {
     },
   );
   expect(response.status).toBe(404);
-  expect(log).toHaveBeenCalledTimes(1);
+  expect(
+    log.mock.calls.filter(([line]) => JSON.parse(line).event === "http"),
+  ).toHaveLength(1);
   const record = JSON.parse(log.mock.calls[0][0]);
   expect(record).toMatchObject({
     method: "POST",
-    path: "/missing",
+    path: "unknown",
     status: 404,
     error: "not_found",
   });
@@ -68,9 +70,14 @@ it("logs successful and rejected MCP HTTP requests (AC-013)", async () => {
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "ping" }),
     });
   }
-  expect(log).toHaveBeenCalledTimes(2);
-  expect(log.mock.calls.map(([line]) => JSON.parse(line).status)).toEqual([
-    200, 403,
-  ]);
+  expect(
+    log.mock.calls.filter(([line]) => JSON.parse(line).event === "http"),
+  ).toHaveLength(2);
+  expect(
+    log.mock.calls
+      .map(([line]) => JSON.parse(line))
+      .filter((r) => r.event === "http")
+      .map((r) => r.status),
+  ).toEqual([200, 403]);
   expect(JSON.stringify(log.mock.calls)).not.toContain("query-marker");
 });

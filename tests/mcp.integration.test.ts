@@ -3,6 +3,7 @@ import {
   Client,
   StreamableHTTPClientTransport,
 } from "@modelcontextprotocol/client";
+import { CfWorkerJsonSchemaValidator } from "@modelcontextprotocol/client/validators/cf-worker";
 import {
   afterEach,
   expect,
@@ -11,7 +12,6 @@ import {
   vi,
 } from "vitest";
 import { version } from "../package.json";
-import { CfWorkerJsonSchemaValidator } from "@modelcontextprotocol/client/validators/cf-worker";
 
 const clients: Client[] = [];
 const outputValidator = new CfWorkerJsonSchemaValidator();
@@ -28,8 +28,8 @@ it("declares business failures in the published output contract", async () => {
         tool.name === "get_product"
           ? { product: "missing" }
           : tool.name === "get_order"
-            ? { order_id: "missing" }
-            : {},
+            ? { order_id: "11111111-1111-4111-8111-111111111111" }
+            : { cart_id: "11111111-1111-4111-8111-111111111111" },
     });
     expect(result.isError).toBe(true);
     expect(validate(result.structuredContent).valid).toBe(true);
@@ -59,16 +59,18 @@ const toolNames = [
   "search_products",
   "search_products_batch",
   "get_product",
+  "create_cart",
   "get_cart",
   "set_cart_item",
-  "remove_cart_item",
-  "start_checkout",
+  "quote_cart",
+  "create_checkout",
   "get_checkout",
+  "set_checkout_details",
   "prepare_payment",
   "get_order",
 ];
 
-it("connects an official client and exposes ten shopping tools (AC-010)", async () => {
+it("connects an official client and exposes twelve shopping tools (AC-010)", async () => {
   const client = await connect();
   expect(client.getServerVersion()).toMatchObject({
     name: "shopagent-mcp",
@@ -226,7 +228,7 @@ it("supports a 2025-era stateless initialization (AC-003)", async () => {
       method: "initialize",
       params: {
         protocolVersion: "2025-11-25",
-        capabilities: {},
+        capabilities: { cart_id: "11111111-1111-4111-8111-111111111111" },
         clientInfo: { name: "legacy-check", version: "1.0.0" },
       },
     }),

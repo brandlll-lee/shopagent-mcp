@@ -1,4 +1,10 @@
 import { z } from "zod";
+import {
+  cartIdSchema,
+  checkoutIdSchema,
+  detailsVersionSchema,
+  keySchema,
+} from "../cart/contracts";
 
 export interface PaymentConfig {
   STRIPE_SECRET_KEY?: string;
@@ -6,17 +12,19 @@ export interface PaymentConfig {
   APP_URL?: string;
 }
 export const paymentInputSchema = z.strictObject({
-  checkout_id: z.string().min(1).max(100),
-  snapshot_digest: z.string().regex(/^[a-f0-9]{64}$/),
+  checkout_id: checkoutIdSchema,
+  details_version: detailsVersionSchema,
   expected_total: z.number().int().min(50).max(99_999_999),
-  idempotency_key: z.string().trim().min(8).max(128),
+  idempotency_key: keySchema,
 });
-export const orderInputSchema = z.strictObject({
-  order_id: z.string().min(1).max(100),
-});
+export const orderIdSchema = z.uuid().brand<"OrderId">();
+export const orderInputSchema = z.strictObject({ order_id: orderIdSchema });
 export const orderSchema = z.object({
-  id: z.string(),
-  checkout_id: z.string(),
+  id: orderIdSchema,
+  order_id: orderIdSchema,
+  cart_id: cartIdSchema,
+  details_version: detailsVersionSchema,
+  checkout_id: checkoutIdSchema,
   snapshot_digest: z.string(),
   state: z.enum([
     "PREPARING_PAYMENT",

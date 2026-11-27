@@ -3,182 +3,119 @@ import {
   Client,
   StreamableHTTPClientTransport,
 } from "@modelcontextprotocol/client";
-import { afterEach, expect, it, vi } from "vitest";
+import { expect, it, vi } from "vitest";
+import {
+  cartResultSchema,
+  checkoutStartResultSchema,
+} from "../src/cart/contracts";
 import { provisionSession } from "../src/cart/session";
+import { buyerDetails } from "./purchase-fixture";
 
-afterEach(() => vi.restoreAllMocks());
-
-it("shares authenticated cart and checkout outcomes across REST and real MCP HTTP", async () => {
-  const session = await provisionSession(env.DB);
-  const client = new Client({ name: "cart-test", version: "1.0.0" });
+it("shares owned resources and replay identity across real REST and MCP", async () => {
+  const session = await provisionSession(env.DB),
+    headers = {
+      Host: "localhost",
+      Authorization: `Bearer ${session.token}`,
+      "Content-Type": "application/json",
+    };
+  const client = new Client({ name: "lifecycle-test", version: "1" });
   await client.connect(
     new StreamableHTTPClientTransport(new URL("http://localhost/mcp"), {
       fetch: (input, init) => exports.default.fetch(input, init),
-      requestInit: {
-        headers: {
-          Host: "localhost",
-          Authorization: `Bearer ${session.token}`,
-        },
-      },
+      requestInit: { headers },
     }),
   );
   try {
-    expect((await client.listTools()).tools).toHaveLength(10);
-    const changed = await client.callTool({
-      name: "set_cart_item",
-      arguments: {
-        variant_id: "v-0603084459384",
-        quantity: 2,
-        expected_version: 0,
-      },
+    expect((await client.listTools()).tools).toHaveLength(12);
+    const c = await client.callTool({
+      name: "create_cart",
+      arguments: { items: [{ variant_id: "v-0603084459384", quantity: 2 }] },
     });
-    expect(changed.isError).not.toBe(true);
+    const created = cartResultSchema.parse(c.structuredContent);
     const response = await exports.default.fetch(
-      "http://localhost/agent/v1/cart",
-      {
-        headers: {
-          Host: "localhost",
-          Authorization: `Bearer ${session.token}`,
-        },
-      },
+      `http://localhost/agent/v1/carts/${created.cart.cart_id}`,
+      { headers },
     );
-    expect(response.status).toBe(200);
-    expect(changed.structuredContent).toEqual(await response.json());
-    expect(
-      await client.callTool({
-        name: "start_checkout",
-        arguments: { expected_version: 1, idempotency_key: "need-contact" },
-      }),
-    ).toMatchObject({
-      isError: true,
-      structuredContent: { error: { code: "CHECKOUT_FIELDS_REQUIRED" } },
-    });
-    const unauth = await exports.default.fetch(
-      "http://localhost/agent/v1/cart",
-      { headers: { Host: "localhost" } },
-    );
-    expect(unauth.status).toBe(401);
-    const prepared = await client.callTool({
-      name: "start_checkout",
-      arguments: {
-        expected_version: 1,
-        idempotency_key: "http-proposal",
-        contact: { recipient_name: "HTTP Shopper", email: "http@example.test" },
-        address: {
-          line1: "10 HTTP Road",
-          city: "Singapore",
-          country_code: "SG",
-          postal_code: "123456",
-        },
-      },
-    });
-    const proposal = prepared.structuredContent as {
-      ok: true;
-      checkout: { id: string };
+    expect(await response.json()).toEqual(created);
+    const input = {
+      version: 1,
+      expected_total: 1580,
+      idempotency_key: "cross-transport",
+      details: buyerDetails,
     };
-    expect(proposal.ok).toBe(true);
+    const draftResponse = await exports.default.fetch(
+      `http://localhost/agent/v1/carts/${created.cart.cart_id}/checkout`,
+      { method: "POST", headers, body: JSON.stringify(input) },
+    );
+    expect(draftResponse.status).toBe(200);
+    const draft = checkoutStartResultSchema.parse(await draftResponse.json());
     expect(
-      await client.callTool({
-        name: "get_checkout",
-        arguments: { checkout_id: proposal.checkout.id },
-      }),
+      (
+        await client.callTool({
+          name: "create_checkout",
+          arguments: { cart_id: created.cart.cart_id, ...input },
+        })
+      ).structuredContent,
     ).toMatchObject({
-      structuredContent: { ok: true, checkout: { id: proposal.checkout.id } },
-    });
-    const other = await provisionSession(env.DB);
-    const forbidden = await exports.default.fetch(
-      `http://localhost/agent/v1/checkouts/${proposal.checkout.id}`,
-      {
-        headers: { Host: "localhost", Authorization: `Bearer ${other.token}` },
-      },
-    );
-    expect(forbidden.status).toBe(404);
-    const removed = await client.callTool({
-      name: "remove_cart_item",
-      arguments: { variant_id: "v-0603084459384", expected_version: 1 },
-    });
-    expect(removed.structuredContent).toMatchObject({
       ok: true,
-      cart: { version: 2, items: [] },
+      replayed: true,
+      checkout: { checkout_id: draft.checkout.checkout_id },
     });
-    const badClient = new Client({ name: "credential-test", version: "1.0.0" });
-    await badClient.connect(
-      new StreamableHTTPClientTransport(new URL("http://localhost/mcp"), {
-        fetch: (input, init) => exports.default.fetch(input, init),
-        requestInit: {
-          headers: { Host: "localhost", Authorization: "Bearer invented" },
-        },
-      }),
-    );
-    try {
-      expect(
-        await badClient.callTool({ name: "get_cart", arguments: {} }),
-      ).toMatchObject({
-        isError: true,
-        structuredContent: { error: { code: "UNAUTHENTICATED" } },
-      });
-    } finally {
-      await badClient.close();
-    }
+    const stranger = await provisionSession(env.DB);
+    expect(
+      (
+        await exports.default.fetch(
+          `http://localhost/agent/v1/carts/${created.cart.cart_id}`,
+          {
+            headers: {
+              Host: "localhost",
+              Authorization: `Bearer ${stranger.token}`,
+            },
+          },
+        )
+      ).status,
+    ).toBe(404);
   } finally {
     await client.close();
   }
 });
-
-it("bounds REST bodies and keeps personal data and keys out of execution logs", async () => {
-  const session = await provisionSession(env.DB);
-  const headers = {
-    Host: "localhost",
-    Authorization: `Bearer ${session.token}`,
-    "Content-Type": "application/json",
-  };
+it("bounds bodies, rejects repeated path identifiers and redacts private fields", async () => {
+  const session = await provisionSession(env.DB),
+    headers = {
+      Host: "localhost",
+      Authorization: `Bearer ${session.token}`,
+      "Content-Type": "application/json",
+    };
   const log = vi.spyOn(console, "info").mockImplementation(() => {});
-  const call = (path: string, method: string, body: unknown) =>
-    exports.default.fetch(`http://localhost/agent/v1/${path}`, {
-      method,
-      headers,
-      body: JSON.stringify(body),
+  try {
+    const call = (path: string, body: unknown) =>
+      exports.default.fetch(`http://localhost/agent/v1/${path}`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(body),
+      });
+    const response = await call("carts", {
+      items: [{ variant_id: "v-0603084459384", quantity: 1 }],
     });
-  expect(
-    (
-      await call("cart/items/v-0603084459384", "PUT", {
-        quantity: 2,
-        expected_version: 0,
-      })
-    ).status,
-  ).toBe(200);
-  const request = {
-    expected_version: 1,
-    idempotency_key: "private-key-marker",
-    contact: {
-      recipient_name: "Private Name Marker",
-      email: "private-marker@example.test",
-    },
-    address: {
-      line1: "Private Address Marker",
-      city: "Singapore",
-      country_code: "SG",
-      postal_code: "654321",
-    },
-  };
-  expect((await call("checkouts", "POST", request)).status).toBe(200);
-  expect((await call("checkouts", "POST", request)).status).toBe(200);
-  expect(
-    (await call("checkouts", "POST", { ...request, extra: "x".repeat(33000) }))
-      .status,
-  ).toBe(413);
-  expect(JSON.stringify(log.mock.calls)).not.toMatch(
-    /Private Name Marker|private-marker|Private Address Marker|654321|private-key-marker/,
-  );
-  expect(JSON.stringify(log.mock.calls)).not.toContain(session.token);
-  const records = log.mock.calls.map(([line]) => JSON.parse(line));
-  const replay = records.find(
-    (r) => r.event === "operation" && r.replayed === true,
-  );
-  expect(replay).toMatchObject({ tool: "start_checkout", outcome: "success" });
-  expect(
-    records.some(
-      (r) => r.event === "http" && r.request_id === replay.request_id,
-    ),
-  ).toBe(true);
+    const c = cartResultSchema.parse(await response.json());
+    expect(
+      (
+        await call(`carts/${c.cart.cart_id}/checkout`, {
+          version: 1,
+          expected_total: 790,
+          idempotency_key: "private-key-marker",
+          details: buyerDetails,
+        })
+      ).status,
+    ).toBe(200);
+    expect((await call("carts", { extra: "x".repeat(33000) })).status).toBe(
+      413,
+    );
+    expect(JSON.stringify(log.mock.calls)).not.toMatch(
+      /buyer@example.test|private-key-marker|10 Test Road/,
+    );
+    expect(JSON.stringify(log.mock.calls)).not.toContain(session.token);
+  } finally {
+    log.mockRestore();
+  }
 });

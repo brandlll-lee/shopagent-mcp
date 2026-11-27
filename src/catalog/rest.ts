@@ -1,4 +1,5 @@
 import { readJsonBody } from "../http/json-body";
+import { type Span, traceDatabase } from "../telemetry/trace";
 import { type Failure, failure } from "./contracts";
 import { execute } from "./execute";
 import { getProduct, searchProducts, searchProductsBatch } from "./service";
@@ -17,7 +18,7 @@ function respond(result: { ok: boolean; error?: Failure["error"] }) {
 export async function catalogRest(
   request: Request,
   db: D1Database,
-  requestId: string,
+  requestId: string | Span,
 ): Promise<Response> {
   const url = new URL(request.url);
   if (url.pathname === "/agent/v1/products/batch") {
@@ -29,8 +30,8 @@ export async function catalogRest(
     const body = await readJsonBody(request);
     if ("response" in body) return body.response;
     return respond(
-      await execute(requestId, "search_products_batch", () =>
-        searchProductsBatch(db, body.input),
+      await execute(requestId, "search_products_batch", (span) =>
+        searchProductsBatch(traceDatabase(db, span), body.input),
       ),
     );
   }
@@ -66,8 +67,8 @@ export async function catalogRest(
       else input[key] = value;
     }
     return respond(
-      await execute(requestId, "search_products", () =>
-        searchProducts(db, input),
+      await execute(requestId, "search_products", (span) =>
+        searchProducts(traceDatabase(db, span), input),
       ),
     );
   }
@@ -76,7 +77,9 @@ export async function catalogRest(
     try {
       const input = { product: decodeURIComponent(match[1]) };
       return respond(
-        await execute(requestId, "get_product", () => getProduct(db, input)),
+        await execute(requestId, "get_product", (span) =>
+          getProduct(traceDatabase(db, span), input),
+        ),
       );
     } catch {
       return respond(

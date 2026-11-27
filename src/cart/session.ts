@@ -18,7 +18,6 @@ export async function provisionSession(db: D1Database) {
         "INSERT INTO sessions(id,token_digest,expires_at) VALUES (?,?,?)",
       )
       .bind(session_id, await digest(token), expires_at),
-    db.prepare("INSERT INTO carts(session_id) VALUES (?)").bind(session_id),
   ]);
   return { session_id, token, expires_at };
 }

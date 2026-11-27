@@ -9,7 +9,7 @@ const session_id = randomUUID();
 const hash = createHash("sha256").update(token).digest("hex");
 const expires_at = Math.floor(Date.now() / 1000) + 86400;
 await executeSql(
-  `INSERT INTO sessions(id,token_digest,expires_at) VALUES ('${session_id}','${hash}',${expires_at});\nINSERT INTO carts(session_id) VALUES ('${session_id}');`,
+  `INSERT INTO sessions(id,token_digest,expires_at) VALUES ('${session_id}','${hash}',${expires_at});`,
   target,
 );
 process.stdout.write(`${JSON.stringify({ session_id, token, expires_at })}\n`);

@@ -4,15 +4,14 @@ import {
   StreamableHTTPClientTransport,
 } from "@modelcontextprotocol/client";
 import { afterEach, expect, it, vi } from "vitest";
-import worker from "../src/index";
+import { provisionSession } from "../src/cart/session";
 import {
   detailResultSchema,
   searchResultSchema,
 } from "../src/catalog/contracts";
-import { provisionSession } from "../src/cart/session";
-import { setCartItem } from "../src/cart/service";
-import { startCheckout } from "../src/cart/checkout";
+import worker from "../src/index";
 import { createBuyerReview } from "../src/payment/review";
+import { purchaseFixture } from "./purchase-fixture";
 
 const origin = "https://shopagent-demo.example";
 const config = () => ({
@@ -235,28 +234,8 @@ it("returns catalogue failure instead of an empty successful feed during storage
 });
 
 it("publishes the same catalogue for any bearer and keeps owned records and private values out of responses and logs", async () => {
-  const session = await provisionSession(env.DB);
-  await setCartItem(env.DB, session.session_id, {
-    variant_id: "v-0603084459384",
-    quantity: 2,
-    expected_version: 0,
-  });
-  const c = await startCheckout(env.DB, session.session_id, {
-    expected_version: 1,
-    idempotency_key: "private-discovery-action",
-    contact: {
-      recipient_name: "Private Shopper",
-      email: "private-discovery@example.test",
-    },
-    address: {
-      line1: "10 Private Street",
-      city: "Singapore",
-      country_code: "SG",
-      postal_code: "123456",
-    },
-  });
-  if (!c.ok) throw new Error(c.error.code);
-  const grant = await createBuyerReview(env.DB, c.checkout.id);
+  const { session, checkout } = await purchaseFixture();
+  const grant = await createBuyerReview(env.DB, checkout.checkout_id);
   const order = crypto.randomUUID();
   await env.DB.prepare(
     "INSERT INTO payment_orders(id,session_id,checkout_id,key_digest,fingerprint,snapshot,snapshot_digest,total,app_url,created_at,state,payment_url) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
@@ -264,11 +243,11 @@ it("publishes the same catalogue for any bearer and keeps owned records and priv
     .bind(
       order,
       session.session_id,
-      c.checkout.id,
+      checkout.checkout_id,
       "private-key-digest",
       "private-fingerprint",
-      JSON.stringify(c.checkout),
-      c.checkout.snapshot_digest,
+      JSON.stringify(checkout),
+      checkout.snapshot_digest,
       1580,
       origin,
       1,
@@ -309,7 +288,7 @@ it("publishes the same catalogue for any bearer and keeps owned records and priv
   for (const value of [
     session.session_id,
     session.token,
-    c.checkout.id,
+    checkout.checkout_id,
     grant.token,
     order,
     "private-discovery-action",

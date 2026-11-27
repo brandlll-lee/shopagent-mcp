@@ -1,39 +1,19 @@
 import { env, exports } from "cloudflare:workers";
-import { expect, it, vi } from "vitest";
-import { provisionSession } from "../src/cart/session";
-import { setCartItem } from "../src/cart/service";
-import { startCheckout } from "../src/cart/checkout";
-import { createBuyerReview } from "../src/payment/review";
 import {
   Client,
   StreamableHTTPClientTransport,
 } from "@modelcontextprotocol/client";
+import { expect, it, vi } from "vitest";
+import { provisionSession } from "../src/cart/session";
+
+import { createBuyerReview } from "../src/payment/review";
+import { purchaseFixture } from "./purchase-fixture";
 
 it("serves a protected local review page and requires same-origin explicit approval", async () => {
   const log = vi.spyOn(console, "info");
-  const session = await provisionSession(env.DB);
-  await setCartItem(env.DB, session.session_id, {
-    variant_id: "v-0603084459384",
-    quantity: 2,
-    expected_version: 0,
-  });
-  const c = await startCheckout(env.DB, session.session_id, {
-    expected_version: 1,
-    idempotency_key: "http-payment",
-    contact: {
-      recipient_name: "<script>alert(1)</script>",
-      email: "http-payment@example.test",
-    },
-    address: {
-      line1: "10 Test Road",
-      city: "Singapore",
-      country_code: "SG",
-      postal_code: "123456",
-    },
-  });
-  if (!c.ok) throw new Error(c.error.code);
-  const grant = await createBuyerReview(env.DB, c.checkout.id);
-  const url = `http://localhost/checkout/review/${c.checkout.id}`;
+  const { session, checkout } = await purchaseFixture();
+  const grant = await createBuyerReview(env.DB, checkout.checkout_id);
+  const url = `http://localhost/checkout/review/${checkout.checkout_id}`;
   const page = await exports.default.fetch(url, {
     headers: { Host: "localhost" },
   });
@@ -57,7 +37,7 @@ it("serves a protected local review page and requires same-origin explicit appro
       },
       body: JSON.stringify(body),
     });
-  const path = `/checkout/review/${c.checkout.id}`;
+  const path = `/checkout/review/${checkout.checkout_id}`;
   expect(
     (await post(path, { token: grant.token }, "https://evil.example")).status,
   ).toBe(403);
@@ -65,7 +45,7 @@ it("serves a protected local review page and requires same-origin explicit appro
   expect(await review.json()).toMatchObject({ ok: true, confirmed: false });
   const approve = await post(`${path}/confirm`, {
     token: grant.token,
-    snapshot_digest: c.checkout.snapshot_digest,
+    snapshot_digest: checkout.snapshot_digest,
     expected_total: 1580,
   });
   expect(await approve.json()).toMatchObject({ ok: true, confirmed: true });
@@ -115,7 +95,7 @@ it("publishes strict payment tools and shared owner-scoped failures", async () =
   );
   try {
     const tools = (await client.listTools()).tools;
-    expect(tools).toHaveLength(10);
+    expect(tools).toHaveLength(12);
     expect(
       tools.find((t) => t.name === "prepare_payment")?.annotations,
     ).toMatchObject({
@@ -128,10 +108,10 @@ it("publishes strict payment tools and shared owner-scoped failures", async () =
     ).toMatchObject({ readOnlyHint: true });
     const mcp = await client.callTool({
       name: "get_order",
-      arguments: { order_id: "inaccessible" },
+      arguments: { order_id: "11111111-1111-4111-8111-111111111111" },
     });
     const rest = await exports.default.fetch(
-      "http://localhost/agent/v1/orders/inaccessible",
+      "http://localhost/agent/v1/orders/11111111-1111-4111-8111-111111111111",
       {
         headers: {
           Host: "localhost",
@@ -147,7 +127,7 @@ it("publishes strict payment tools and shared owner-scoped failures", async () =
         name: "prepare_payment",
         arguments: {
           checkout_id: "unknown",
-          snapshot_digest: "a".repeat(64),
+          details_version: 1,
           expected_total: 1580,
           idempotency_key: "tool-payment",
           confirmed: true,

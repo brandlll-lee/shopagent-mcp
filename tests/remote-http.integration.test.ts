@@ -1,11 +1,12 @@
 import { env } from "cloudflare:workers";
 import { expect, it, vi } from "vitest";
-import worker from "../src/index";
+import { createCart } from "../src/cart/service";
 import {
   provisionSession,
   resolveSession,
   revokeSession,
 } from "../src/cart/session";
+import worker from "../src/index";
 
 const origin = "https://shopagent-demo.example";
 const makeEnv = (success = true) => ({
@@ -94,8 +95,14 @@ it("rejects remote expired, revoked and unbounded credentials and keeps owners i
     (await worker.fetch(request("/agent/v1/cart", fresh.token), config)).status,
   ).toBe(401);
   const other = await provisionSession(env.DB);
+  const created = await createCart({
+    db: env.DB,
+    session: other.session_id,
+    raw: {},
+  });
+  if (!created.ok) throw new Error(created.error.code);
   const read = await worker.fetch(
-    request("/agent/v1/cart", other.token),
+    request(`/agent/v1/carts/${created.cart.cart_id}`, other.token),
     config,
   );
   expect(await read.json()).toMatchObject({ ok: true, cart: { items: [] } });

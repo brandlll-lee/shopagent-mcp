@@ -1,6 +1,8 @@
 import Stripe from "stripe";
+import { z } from "zod";
+import { databaseSpan } from "../telemetry/trace";
 import { type PaymentConfig, paymentFailure } from "./contracts";
-import type { OrderRow } from "./service";
+import { type OrderRow, orderRowSchema } from "./service";
 
 export async function paymentWebhook(
   request: Request,
@@ -69,7 +71,21 @@ export async function paymentWebhook(
     )
   )
     return Response.json({ ok: true, ignored: true });
-  const session = event.data.object as Stripe.Checkout.Session;
+  const parsedSession = z
+    .object({
+      id: z.string(),
+      metadata: z.record(z.string(), z.string()).nullable(),
+      client_reference_id: z.string().nullable(),
+      livemode: z.boolean(),
+      currency: z.string().nullable(),
+      amount_total: z.number().nullable(),
+      payment_status: z.string(),
+      status: z.string().nullable(),
+    })
+    .safeParse(event.data.object);
+  if (!parsedSession.success)
+    return new Response("Invalid payment event", { status: 400 });
+  const session = parsedSession.data;
   try {
     const id = session.metadata?.order_id;
     if (
@@ -80,16 +96,18 @@ export async function paymentWebhook(
       session.currency !== "sgd"
     )
       return new Response("Payment facts do not match", { status: 400 });
-    const row = await db
+    const rawRow = await db
       .prepare("SELECT * FROM payment_orders WHERE id=?")
       .bind(id)
-      .first<OrderRow>();
+      .first();
+    const row = rawRow ? orderRowSchema.parse(rawRow) : null;
     if (
       !row ||
       row.total !== session.amount_total ||
       (row.stripe_session_id && row.stripe_session_id !== session.id)
     )
       return new Response("Payment facts do not match", { status: 400 });
+    databaseSpan(db)?.link(row.origin_trace_id, row.origin_span_id);
     const paid =
       event.type === "checkout.session.completed" &&
       session.payment_status === "paid" &&
@@ -121,17 +139,26 @@ export async function paymentWebhook(
         )
         .bind(event.id, id, event.type, session.id, now),
       db.prepare("SELECT state FROM payment_orders WHERE id=?").bind(id),
+      db
+        .prepare(
+          "UPDATE carts SET state='CLOSED' WHERE id=? AND checkout_id=? AND EXISTS(SELECT 1 FROM payment_orders WHERE id=? AND state IN ('PAID','EXPIRED'))",
+        )
+        .bind(row.cart_id, row.checkout_id, id),
     ]);
-    console.info(
-      JSON.stringify({
-        event: "payment_event",
-        request_id: requestId,
-        stripe_event_id: event.id,
-        order_id: id,
-        payment_state: results[2].results[0]?.state,
-        replayed: results[1].meta.changes === 0,
-      }),
-    );
+    try {
+      console.info(
+        JSON.stringify({
+          event: "payment_event",
+          request_id: requestId,
+          stripe_event_id: event.id,
+          order_id: id,
+          payment_state: results[2].results[0]?.state,
+          replayed: results[1].meta.changes === 0,
+        }),
+      );
+    } catch {
+      // Logging cannot change the committed payment state.
+    }
     return Response.json({ ok: true });
   } catch {
     return new Response("Payment event storage unavailable", { status: 503 });

@@ -1,12 +1,11 @@
 import { env } from "cloudflare:workers";
 import Stripe from "stripe";
 import { expect, it, vi } from "vitest";
-import { provisionSession } from "../src/cart/session";
-import { setCartItem } from "../src/cart/service";
-import { startCheckout } from "../src/cart/checkout";
-import { createBuyerReview, confirmBuyerReview } from "../src/payment/review";
-import { preparePayment, getOrder } from "../src/payment/service";
+import { confirmBuyerReview, createBuyerReview } from "../src/payment/review";
+import { getOrder, preparePayment } from "../src/payment/service";
 import { paymentWebhook } from "../src/payment/webhook";
+import { requestSpan, traceDatabase } from "../src/telemetry/trace";
+import { purchaseFixture } from "./purchase-fixture";
 
 const secret = "whsec_fixture";
 const stripe = new Stripe("sk_test_fixture", {
@@ -27,39 +26,19 @@ const stripe = new Stripe("sk_test_fixture", {
   }),
 });
 async function prepared() {
-  const session = await provisionSession(env.DB);
-  await setCartItem(env.DB, session.session_id, {
-    variant_id: "v-0603084459384",
-    quantity: 2,
-    expected_version: 0,
-  });
-  const c = await startCheckout(env.DB, session.session_id, {
-    expected_version: 1,
-    idempotency_key: "webhook-checkout",
-    contact: {
-      recipient_name: "Webhook Shopper",
-      email: "webhook@example.test",
-    },
-    address: {
-      line1: "10 Webhook Road",
-      city: "Singapore",
-      country_code: "SG",
-      postal_code: "123456",
-    },
-  });
-  if (!c.ok) throw new Error(c.error.code);
-  const grant = await createBuyerReview(env.DB, c.checkout.id);
-  await confirmBuyerReview(env.DB, c.checkout.id, {
+  const { session, checkout } = await purchaseFixture();
+  const grant = await createBuyerReview(env.DB, checkout.checkout_id);
+  await confirmBuyerReview(env.DB, checkout.checkout_id, {
     token: grant.token,
-    snapshot_digest: c.checkout.snapshot_digest,
+    snapshot_digest: checkout.snapshot_digest,
     expected_total: 1580,
   });
   const p = await preparePayment(
     env.DB,
     session.session_id,
     {
-      checkout_id: c.checkout.id,
-      snapshot_digest: c.checkout.snapshot_digest,
+      checkout_id: checkout.checkout_id,
+      details_version: checkout.details_version,
       expected_total: 1580,
       idempotency_key: "webhook-payment",
     },
@@ -272,4 +251,52 @@ it("accepts a valid event before the session creation acknowledgement and rolls 
   expect(
     await getOrder(env.DB, session.session_id, { order_id: order.id }),
   ).toMatchObject({ ok: true, order: { state: "PAID" } });
+});
+
+it("links repeated signed events to their stored origin and closes only that cart", async () => {
+  const f = await prepared();
+  const origin = requestSpan(null, "origin");
+  await env.DB.prepare(
+    "UPDATE payment_orders SET origin_trace_id=?,origin_span_id=? WHERE id=?",
+  )
+    .bind(origin.trace_id, origin.span_id, f.order.id)
+    .run();
+  const logs = vi.spyOn(console, "info").mockImplementation(() => {});
+  try {
+    const request = await event(f.order.id);
+    for (let i = 0; i < 2; i++) {
+      const root = requestSpan(null, "event");
+      expect(
+        (
+          await paymentWebhook(request.clone(), traceDatabase(env.DB, root), {
+            STRIPE_WEBHOOK_SECRET: secret,
+          })
+        ).status,
+      ).toBe(200);
+      root.finish("success");
+    }
+    const spans = logs.mock.calls
+      .map(([value]) => JSON.parse(String(value)))
+      .filter((r) => r.event === "span" && r.name === "http.request");
+    expect(spans).toHaveLength(2);
+    for (const s of spans)
+      expect(s.links).toContainEqual({
+        trace_id: origin.trace_id,
+        span_id: origin.span_id,
+      });
+    expect(
+      await env.DB.prepare("SELECT state FROM carts WHERE id=?")
+        .bind(f.order.cart_id)
+        .first(),
+    ).toMatchObject({ state: "CLOSED" });
+    expect(
+      await env.DB.prepare(
+        "SELECT COUNT(*) AS n FROM payment_events WHERE order_id=?",
+      )
+        .bind(f.order.id)
+        .first(),
+    ).toMatchObject({ n: 1 });
+  } finally {
+    logs.mockRestore();
+  }
 });
