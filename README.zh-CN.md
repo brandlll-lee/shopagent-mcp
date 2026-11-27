@@ -138,7 +138,7 @@ specs/          英文需求、设计、状态和证据
 
 Host 和 Origin 检查允许 `localhost`、`127.0.0.1` 和 `[::1]`。命令行客户端可以省略 Origin。这些检查不是用户身份认证。云端接受配置的 HTTPS 地址和 Origin。MCP 与 Agent REST 均需有效邀请凭证。
 
-HTTP 请求与业务调用通过 ID 关联。应用日志记录耗时、结果和数据版本，不记录原始查询、正文、凭证或完整工具输出。MCP 的 HTTP 200 仍可能包含工具失败。本应用不存储 MCP 会话状态。
+HTTP 请求与业务调用通过请求 ID 关联。W3C 追踪上下文贯通客户端请求、Worker、业务函数、D1 和 Stripe 调用。后续买家确认和付款通知通过关联记录指向原操作。日志不记录原始查询、正文、凭证或完整工具输出。MCP 的 HTTP 200 仍可能包含工具失败。详见[追踪说明](./docs/tracing.md)。本应用不存储 MCP 会话状态。
 
 ## 交付方式
 
@@ -148,4 +148,4 @@ HTTP 请求与业务调用通过 ID 关联。应用日志记录耗时、结果�
 
 Spec 07 的 Terra 目标评测：开发集 **41/42**，保留集 **18/18**，无无效执行，开发集出现 1 次商品事实安全错误。详见[实际证据和限制](./specs/07-real-world-agent-evaluations/evidence.md)。这是固定 Demo 基线，不代表生产可靠性。
 
-下一步已起草 [Spec 08](./specs/08-purchase-lifecycle/spec.md)：独立购物车、结账幂等、购物车锁和工具契约对齐。目前尚未实现，上方工具说明仍对应当前服务。
+[Spec 08 实现](./specs/08-purchase-lifecycle/spec.md)加入独立购物车、结账幂等、购物车锁、收货资料版本和关联追踪。实际验收结果见[交付状态](./specs/08-purchase-lifecycle/status.md)。

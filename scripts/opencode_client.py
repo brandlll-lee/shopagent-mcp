@@ -118,7 +118,8 @@ def run(args):
     assert config["permission"]["*"] == "deny" and config["share"] == "disabled"
     (area / "effective-input.txt").write_bytes(prompt.encode("utf-8"))
     try:
-        process = subprocess.run([str(executable()), "run", "--pure", "--print-logs", "--log-level", "ERROR", "--format", "json", "--model", model, prompt], cwd=area, env=environment, stdin=subprocess.DEVNULL, capture_output=True, timeout=600)
+        continuation = ["--continue"] if settings.get("continue_session") else []
+        process = subprocess.run([str(executable()), "run", "--pure", "--print-logs", "--log-level", "ERROR", "--format", "json", "--model", model, *continuation, prompt], cwd=area, env=environment, stdin=subprocess.DEVNULL, capture_output=True, timeout=600)
     except subprocess.TimeoutExpired as error:
         (area / "events.jsonl").write_bytes(error.stdout or b"")
         (area / "stderr.log").write_bytes(error.stderr or b"")

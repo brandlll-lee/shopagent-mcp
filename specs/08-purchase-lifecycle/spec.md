@@ -2,7 +2,7 @@
 
 | Field           | Value                        |
 | --------------- | ---------------------------- |
-| Status          | Draft                        |
+| Status          | In progress                  |
 | Date            | 2026-11-27                   |
 | Baseline        | `f4ee77b`                    |
 | Design          | [design.md](./design.md)     |
@@ -129,7 +129,7 @@ A delayed event cannot release a different checkout's lock or regress a paid ord
 
 ### REQ-009: Return usable results, errors, and traces
 
-Every cart result identifies `cart_id`, `version`, `state`, and nullable `checkout_id`. A checkout identifies `checkout_id`, `cart_id`, source cart version, status, `details_version`, nullable saved details, current total, approval digest, expiry, and the permitted next action. An order identifies its cart and checkout and retains frozen items, totals, test mode, and durable payment state. Return private links only through the existing protected review/payment paths.
+Every cart result identifies `cart_id`, `version`, `state`, and nullable `checkout_id`. A checkout identifies `checkout_id`, `cart_id`, source cart version, status, `details_version`, nullable saved details, current total, approval digest, expiry, and the permitted next action. An order identifies its cart and checkout and retains frozen items, totals, test mode, and durable payment state. Return private links only through the existing protected review/payment paths. A current checkout with a matching unexpired buyer approval returns `next_action: READY_FOR_PAYMENT`. Missing or invalid approval returns `NEEDS_BUYER_APPROVAL`; edits invalidate that readiness.
 
 New cart and checkout errors use lowercase codes: `invalid_input`, `unauthenticated`, `resource_not_found`, `empty_cart`, `cart_changed`, `cart_locked`, `cart_closed`, `insufficient_stock`, `total_changed`, `idempotency_conflict`, `details_changed`, `checkout_locked`, `checkout_expired`, `checkout_superseded`, `invalid_delivery_details`, `cart_limit`, `money_limit`, and `storage_unavailable`. Existing catalogue errors and payment-specific errors retain their documented names. Common payment idempotency conflicts use `idempotency_conflict`. Update each affected consumer to the declared code.
 

@@ -1,7 +1,11 @@
 import { env } from "cloudflare:workers";
 import Stripe from "stripe";
 import { expect, it } from "vitest";
-import { createCheckout, setCheckoutDetails } from "../src/cart/checkout";
+import {
+  createCheckout,
+  getCheckout,
+  setCheckoutDetails,
+} from "../src/cart/checkout";
 import { createCart, setCartItem } from "../src/cart/service";
 import { digest, provisionSession } from "../src/cart/session";
 import {
@@ -388,5 +392,34 @@ it("serializes item changes against payment freezing", async () => {
     .first();
   expect(row).toMatchObject({
     status: payment.ok ? "PAYMENT_FROZEN" : "SUPERSEDED",
+  });
+});
+
+it("reports payment readiness from the current persisted buyer approval", async () => {
+  const f = await approved();
+  expect(
+    await getCheckout(env.DB, f.session.session_id, {
+      checkout_id: f.checkout.checkout_id,
+    }),
+  ).toMatchObject({ ok: true, checkout: { next_action: "READY_FOR_PAYMENT" } });
+  await setCheckoutDetails({
+    db: env.DB,
+    session: f.session.session_id,
+    raw: {
+      checkout_id: f.checkout.checkout_id,
+      details_version: 1,
+      details: {
+        ...buyerDetails,
+        delivery: { ...buyerDetails.delivery, unit_number: "#03-05" },
+      },
+    },
+  });
+  expect(
+    await getCheckout(env.DB, f.session.session_id, {
+      checkout_id: f.checkout.checkout_id,
+    }),
+  ).toMatchObject({
+    ok: true,
+    checkout: { next_action: "NEEDS_BUYER_APPROVAL" },
   });
 });

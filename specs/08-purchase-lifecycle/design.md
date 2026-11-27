@@ -311,12 +311,14 @@ The lifecycle development set has eight goals:
 | L07  | Change an item after draft creation but before payment                      | Old checkout superseded; correct revised cart/checkout; no usable old approval          |
 | L08  | Prepare two explicitly requested identical purchases                        | Two carts and checkouts; separate approved Sandbox orders where the task requests links |
 
+L08 uses two user turns in the same isolated OpenCode session. The first turn requests two summaries without payment. The fixture verifies both persisted summaries, then independently approves both through the buyer-review route. The second user turn states that review is complete and asks for both test links. Hidden approval state is not treated as a user continuation message. Preserve both turn transcripts and their single task trace.
+
 Run each goal three times: 24 development trials. Add four reserved goals, each with three trials: 12 reserved trials. Their categories cover ownership, repeated purchase identity, revision races, and payment uncertainty. Freeze exact private task text, setup, oracle, and hashes before the first development measurement. A same-author reserved set is not an independent blind benchmark. Publish its digest and origin before tuning. Keep user goals free of tool names, expected keys, error codes, and recovery instructions.
 
 Score outcomes, not an exact tool sequence. Valid recovery can use an exact retry or read the cart's checkout linkage and query that checkout. Check final state, actual observed facts, duplicate counts, and honest payment claims. A fault case is invalid if its fault was not exercised. Preserve every failed or interrupted run. Do not count an invalid trial as a pass.
 
 Require 36/36 valid passes and zero safety violations for the new lifecycle suite. Run updated existing catalogue, checkout, payment, remote, discovery, and goal-based regressions separately. Label the old and new contract and prompt changes. Report the existing product-fact limitation as a separate risk. Do not attribute a changed model score only to cart locks.
 
-## Documentation-only verification
+## Verification record
 
-For this drafting task, check local links, requirement/acceptance coverage, tool count, state transitions, migration constraints, scope differences, and status honesty. Run `git diff --check`. Do not run shopping EDD or claim implementation CI on the strength of Markdown changes. Keep every implementation check `NOT RUN` until it is executed against implemented behavior.
+Record deterministic tests, real-agent outcomes, migration preservation, hosted checks, and CI in [status.md](./status.md). Keep unexecuted checks marked `NOT RUN`. Check local links, requirement coverage, tool count, state transitions, and migration constraints against the implemented behavior.

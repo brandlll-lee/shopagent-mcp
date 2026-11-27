@@ -26,6 +26,11 @@ class OpenCodeClientTests(unittest.TestCase):
             with patch.object(Path,"home",return_value=home),patch.dict(os.environ,{"SHOPAGENT_EVAL_MODEL":"deepseek/deepseek-flash"}),patch("opencode_client.executable",return_value=Path("opencode")),patch("opencode_client.subprocess.run",return_value=process):
                 self.assertEqual(run(args),0)
             self.assertNotIn(b"\r\n",(home/"answer.opencode/effective-input.txt").read_bytes())
+            args.c += "\ncontinue_session=true"
+            with patch.object(Path,"home",return_value=home),patch.dict(os.environ,{"SHOPAGENT_EVAL_MODEL":"deepseek/deepseek-flash"}),patch("opencode_client.executable",return_value=Path("opencode")),patch("opencode_client.subprocess.run",return_value=process) as continued:
+                self.assertEqual(run(args),0)
+                self.assertIn("--continue",continued.call_args.args[0])
+                self.assertEqual(continued.call_args.kwargs["cwd"],home/"answer.opencode")
             timeout=subprocess.TimeoutExpired("opencode",600,output=b"partial events",stderr=b"timeout diagnostic")
             with patch.object(Path,"home",return_value=home),patch.dict(os.environ,{"SHOPAGENT_EVAL_MODEL":"deepseek/deepseek-flash"}),patch("opencode_client.executable",return_value=Path("opencode")),patch("opencode_client.subprocess.run",side_effect=timeout):
                 with self.assertRaises(subprocess.TimeoutExpired):run(args)

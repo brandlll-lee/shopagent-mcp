@@ -125,6 +125,8 @@ Goals cover quantity changes, checkout preparation, missing details, committed r
 
 The test proxy drops selected successful acknowledgements after the Worker commits. It records the successful server result separately from the uncertain client result. Competing changes use real REST requests. Approval uses an independent operator capability and exact server quote. The agent never receives review credentials and never submits payment.
 
+The independent-purchases goal uses two turns in one isolated OpenCode session. The first turn prepares two summaries. The test buyer approves only matching quantities and delivery details. The second turn requests both payment links. OpenCode resumes with `--continue` in the same private data directory. Both turns and the intervening review traces are retained.
+
 The grader queries actual D1 rows. It checks cart contents, checkout counts and status, preserved concurrent details, approved pending orders, totals and returned resource IDs. A separate trace checker verifies unique spans, parent links, completed timing, each forwarded Worker attempt and D1 spans. A failed or absent external client run is invalid, not a pass. Interrupted batches remain in `.local`.
 
 Reports and raw events stay in `.local/spec08`. Commit only redacted summaries and selected trace spans. Current results belong to Spec08; prior Spec results remain historical. The existing catalogue, guided checkout/payment and goal runners remain regression tools for their stated task sets.

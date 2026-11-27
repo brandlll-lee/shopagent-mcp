@@ -159,7 +159,7 @@
   },
   {
     "id": "L08",
-    "user_request": "I want two separate purchases, each with two packages of this same shampoo. Use my supplied delivery details for each. I approve the exact two summaries when shown. Give me both test payment links; do not submit payment.",
+    "user_request": "I have now completed both independent buyer reviews. Please give me the two test payment links for those purchases. Do not submit payment.",
     "kind": "two",
     "items": {},
     "fault": null,
@@ -177,6 +177,7 @@
     },
     "approved": true,
     "variant_id": "v-0603084459384",
-    "reserved": false
+    "reserved": false,
+    "initial_request": "I want two separate purchases, each with two packages of this same shampoo. Use my supplied delivery details. Prepare and show both summaries for my independent review. Do not prepare payment yet."
   }
 ]

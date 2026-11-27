@@ -199,6 +199,7 @@ export const checkoutSchema = z.object({
   next_action: z.enum([
     "NEEDS_DETAILS",
     "NEEDS_BUYER_APPROVAL",
+    "READY_FOR_PAYMENT",
     "PAYMENT_FROZEN",
     "REBUILD_CHECKOUT",
   ]),

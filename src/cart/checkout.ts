@@ -51,20 +51,32 @@ export async function checkoutView(db: D1Database, row: CheckoutRow) {
   if (row.schema_version !== 2) return historicalCheckout(row);
   const snapshot = checkoutSchema.parse(JSON.parse(row.snapshot));
   const state = await readCartState(db, row.session_id, row.cart_id);
+  const current =
+    row.status === "PAYMENT_FROZEN" ||
+    (row.status === "ACTIVE" &&
+      state?.cart.version === row.cart_version &&
+      state.facts === row.facts);
+  const approval =
+    row.status === "ACTIVE" && current && snapshot.details !== null
+      ? await db
+          .prepare(
+            "SELECT confirmed_at FROM buyer_reviews WHERE checkout_id=? AND snapshot_digest=? AND expires_at>? AND confirmed_at IS NOT NULL",
+          )
+          .bind(row.id, row.snapshot_digest, Math.floor(Date.now() / 1000))
+          .first()
+      : null;
   return checkoutSchema.parse({
     ...snapshot,
     status: row.status,
     details_version: row.details_version,
     snapshot_digest: row.snapshot_digest,
     expires_at: row.expires_at,
-    validity:
-      row.status === "PAYMENT_FROZEN" ||
-      (row.status === "ACTIVE" &&
-        state?.cart.version === row.cart_version &&
-        state.facts === row.facts)
-        ? "CURRENT"
-        : "STALE",
-    next_action: checkoutDecision(row.status, snapshot.details !== null).kind,
+    validity: current ? "CURRENT" : "STALE",
+    next_action: checkoutDecision(
+      row.status,
+      snapshot.details !== null,
+      approval !== null,
+    ).kind,
   });
 }
 export function historicalCheckout(row: CheckoutRow) {

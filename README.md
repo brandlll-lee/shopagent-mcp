@@ -139,7 +139,7 @@ specs/          English requirements, design, status, and evidence
 
 Host and Origin checks allow `localhost`, `127.0.0.1`, and `[::1]`. CLI clients can omit Origin. These checks do not provide user authentication. The hosted demo accepts its configured HTTPS authority and Origin. It requires an invited bearer credential for MCP and Agent REST.
 
-Request and operation logs share IDs. Logs include duration, outcome, count, and dataset version. They omit raw queries, bodies, credentials, and full outputs. MCP HTTP 200 can contain a tool failure. The application stores no MCP session state.
+HTTP requests and business calls share request IDs. W3C trace context connects client attempts, Worker requests, business operations, D1 queries, and Stripe requests. Later buyer-review and payment-event traces link to the originating operation. Logs omit raw queries, bodies, credentials, and full outputs. MCP HTTP 200 can contain a tool failure. See [trace coverage](./docs/tracing.md). The application stores no MCP session state.
 
 ## Delivery
 
@@ -149,4 +149,4 @@ Goal-based shopping evaluation and guided regression are documented in [evals/RE
 
 The Spec 07 Terra baseline is **41/42 development** and **18/18 reserved**, with zero invalid executions and one product-fact safety failure. See [the measured evidence](./specs/07-real-world-agent-evaluations/evidence.md). This is a fixed demo baseline, not production reliability.
 
-The next change is documented in the [Spec 08 draft](./specs/08-purchase-lifecycle/spec.md): independent carts, checkout idempotency, cart locks, and aligned shopping tools. It is not implemented. The tool instructions above describe the current service.
+The [Spec 08 implementation](./specs/08-purchase-lifecycle/spec.md) adds independent carts, checkout idempotency, cart locks, delivery revisions, and correlated traces. See its [delivery status](./specs/08-purchase-lifecycle/status.md) for current acceptance results.

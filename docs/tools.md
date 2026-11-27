@@ -30,7 +30,7 @@ Use one nonblank action key of 1–128 characters per checkout or payment action
 
 A checkout without details starts at details version 0. Complete details start at version 1. Replacing changed details increments that version and clears approval. An identical replacement is a no-op after the version check. Changing cart items before payment marks its draft `SUPERSEDED`, invalidates approval, and unlocks the cart. Quote again and create a new checkout with a new key. A no-op does not supersede a draft.
 
-Drafts expire after 24 hours if payment has not started. Expiry invalidates approval and releases only that draft's lock. The statuses are `ACTIVE`, `SUPERSEDED`, `EXPIRED`, and `PAYMENT_FROZEN`. `next_action` explains whether to collect details, obtain buyer approval, rebuild checkout, or inspect frozen payment.
+Drafts expire after 24 hours if payment has not started. Expiry invalidates approval and releases only that draft's lock. The statuses are `ACTIVE`, `SUPERSEDED`, `EXPIRED`, and `PAYMENT_FROZEN`. `next_action` explains whether to collect details, obtain buyer approval, rebuild checkout, or inspect frozen payment. `READY_FOR_PAYMENT` means the current snapshot has unexpired buyer approval. Payment preparation still validates that approval and the current business state.
 
 ### Payment and approval
 

@@ -30,7 +30,7 @@ The user approved full implementation. The code exposes twelve tools. It impleme
 ## Current evidence
 
 - The first five lifecycle tests failed because `createCart` was absent. The same tests passed after implementation.
-- `pnpm check`: 92 TypeScript tests, 52 Python tests and 4 operator tests passed. These are deterministic tests, not 144 agent trials.
+- `pnpm check`: 93 TypeScript tests, 52 Python tests and 4 operator tests passed. These are deterministic tests, not 149 agent trials.
 - `pnpm build`: Worker dry-run passed.
 - Local migration preserved all 117 original checkout records, 46 payment orders and one payment event. Stored snapshots, digests, key bindings and Stripe references match the backup. Foreign-key validation found no errors.
 - The hosted pre-migration inventory contains 108 sessions, 108 carts, one checkout, one approval, one payment order and one payment event. The affected tables were backed up privately before deployment.
@@ -41,3 +41,9 @@ The user approved full implementation. The code exposes twelve tools. It impleme
 Tanatasa tests describe observable behavior, not its internal database implementation. Spec07's 41/42 development and 18/18 reserved results remain historical. New results will be reported separately. The reserved cases share an author with development cases.
 
 No secrets, personal records or private links belong in committed evidence. Normal OpenCode and Codex configuration must remain unchanged. The project does not capture provider-internal timing or model reasoning.
+
+## Evaluation correction
+
+The first single-turn acceptance candidate included a valid task failure for L08: two correct checkout summaries and zero orders. The model correctly requested independent buyer approval. The fixture had approved privately but had not delivered a continuation message. The corrected case uses two user turns in the same isolated session, with actual independent review between them. Backend rules and final-state grading are unchanged. The original failed/interrupted batch is retained.
+
+The two-turn pilot then exposed a product defect: `get_checkout` returned `NEEDS_BUYER_APPROVAL` after persisted buyer approval. A new D1 test first failed with that result. The implementation now reads approval for the current snapshot and returns `READY_FOR_PAYMENT` only while approval is valid. The test also checks that changing delivery details invalidates readiness. All eleven payment integration tests passed. The repeated two-turn pilot created two independent pending orders and passed both task and trace checks. Payment authorization remains enforced in `prepare_payment`.

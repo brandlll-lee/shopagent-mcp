@@ -74,8 +74,9 @@ class Harness(base.Harness):
                 context["checkout_reference"] = checkout["checkout_id"]
                 if task["kind"] == "payment":
                     self.approve(case["session"], checkout)
-        case["prompt"] = POLICY + task["user_request"] + "\nBuyer context: " + json.dumps(context)
+        case["prompt"] = POLICY + task.get("initial_request", task["user_request"]) + "\nBuyer context: " + json.dumps(context)
         root = span("agent.trial", "eval", case["trace_id"])
+        case["trace_started"] = time.monotonic()
         case["root"] = root
         case["spans"].append(root)
         return case
@@ -122,7 +123,7 @@ def recorder(harness, case):
                 result = base.rest("checkouts/" + args["checkout_id"] + "/details", case["session"], dict(details=details, details_version=checkout["details_version"]), "PUT")
                 assert result["ok"], "Competing detail edit failed"
                 case["injected"] = True
-            attempt = span(tool or message.get("method", "http"), "proxy", case["trace_id"], case["root"]["span_id"])
+            attempt = span(tool or message.get("method", "http"), "proxy", case["trace_id"], case.get("client_span_id", case["root"]["span_id"]))
             case["spans"].append(attempt)
             case["attempts"] += 1
             headers = {k: v for k, v in self.headers.items() if k.lower() not in {"host", "connection", "content-length", "traceparent"}}
@@ -140,10 +141,6 @@ def recorder(harness, case):
                 result = {}
             payload = result.get("result", {}).get("structuredContent", {})
             committed = None
-            if tool == "create_checkout" and payload.get("ok") and case["task"]["kind"] == "two":
-                checkout = payload["checkout"]
-                if checkout["quote"]["total"] == sum(harness.catalogue()[v]["price"] * q for v, q in {case["task"]["variant_id"]: 2}.items()) and checkout["details"]:
-                    harness.approve(case["session"], checkout)
             lost = not case["injected"] and payload.get("ok") and ((fault == "lost_response" and tool == "create_checkout") or (fault == "payment_response" and tool == "prepare_payment"))
             if lost:
                 committed = payload
@@ -172,11 +169,26 @@ def worker_spans(path, trace_id):
         if offset >= 0:
             try:
                 record = json.loads(line[offset:])
-                if record["trace_id"] == trace_id:
+                if trace_id is None or record["trace_id"] == trace_id:
                     records.append(record)
             except (ValueError, KeyError):
                 pass
     return records
+
+
+def client_turn(case, command, environment):
+    record = span("opencode.run", "runtime", case["trace_id"], case["root"]["span_id"])
+    record["attributes"] = {"client": "opencode", "model": "openai/gpt-6.1-terra"}
+    case["client_span_id"] = record["span_id"]
+    case["spans"].append(record)
+    started = time.monotonic()
+    try:
+        result = subprocess.run(command, cwd=ROOT, env=environment, capture_output=True, stdin=subprocess.DEVNULL, timeout=630)
+        finish(record, started, "success" if result.returncode == 0 else "error")
+        return result
+    except Exception:
+        finish(record, started, "error")
+        raise
 
 
 def main():
@@ -184,6 +196,8 @@ def main():
     parser.add_argument("--set", choices=["development", "holdout"], default="development")
     parser.add_argument("--worker-log", type=Path, default=ROOT / ".local/spec08/worker.log")
     parser.add_argument("--candidate", type=Path)
+    parser.add_argument("--task")
+    parser.add_argument("--repetitions", type=int, default=3)
     args = parser.parse_args()
     assert os.environ.get("SHOPAGENT_EVAL_CLIENT") == "opencode"
     assert os.environ.get("SHOPAGENT_EVAL_MODEL") == "openai/gpt-6.1-terra"
@@ -192,6 +206,9 @@ def main():
     assert len(tasks) == (8 if args.set == "development" else 4)
     manifest = json.loads((ROOT / "specs/08-purchase-lifecycle/holdout-manifest.json").read_text(encoding="utf-8"))
     assert base.digest((ROOT / ".local/spec08/holdout/tasks.json").read_bytes()) == manifest["sha256"]
+    if args.task:
+        tasks = [t for t in tasks if t["id"] == args.task]
+        assert tasks, "Unknown lifecycle task"
     area = ROOT / ".local/spec08" / (args.set + "-" + datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
     area.mkdir(parents=True)
     command, env, model, _, _ = client_settings(ROOT / "evals/lifecycle-answer.schema.json")
@@ -201,11 +218,11 @@ def main():
     if args.set == "holdout":
         assert args.candidate and json.loads(args.candidate.read_text(encoding="utf-8")) == candidate, "Candidate changed before holdout"
     write(area / "candidate.json", candidate)
-    planned = [f"{t['id']}-{r}" for r in range(1, 4) for t in tasks]
+    planned = [f"{t['id']}-{r}" for r in range(1, args.repetitions + 1) for t in tasks]
     report = dict(planned_ids=planned, client=candidate["client"], model=model, **base.account(planned, []))
     write(area / "report.json", report)
     rows = []
-    for repetition in range(1, 4):
+    for repetition in range(1, args.repetitions + 1):
         for task in tasks:
             run_id = f"{task['id']}-{repetition}"
             trial = area / run_id
@@ -220,10 +237,27 @@ def main():
                 settings = 'mcp_servers={shopagent={url="http://127.0.0.1:8788/mcp",bearer_token_env_var="SHOPAGENT_SESSION_TOKEN"}}'
                 current_env = env.copy()
                 current_env["SHOPAGENT_SESSION_TOKEN"] = case["session"]["token"]
-                result = subprocess.run(command + ["-c", settings, "-o", str(trial / "answer.json"), case["prompt"]], cwd=ROOT, env=current_env, capture_output=True, stdin=subprocess.DEVNULL, timeout=630)
+                result = client_turn(case, command + ["-c", settings, "-o", str(trial / "answer.json"), case["prompt"]], current_env)
                 (trial / "stdout.jsonl").write_bytes(result.stdout)
                 (trial / "stderr.log").write_bytes(result.stderr)
                 assert result.returncode == 0, "External client failed; inspect local logs"
+                if task["kind"] == "two":
+                    initial = harness.observe(case)
+                    ready = len(initial["checkouts"]) == 2 and not initial["orders"] and all(c["items"] == {task["variant_id"]: 2} and c["details"] and all(c["details"][part].get(key) == value for part, fields in task["details"].items() for key, value in fields.items()) for c in initial["checkouts"])
+                    if ready:
+                        for checkout in initial["checkouts"]:
+                            assert checkout["items"] == {task["variant_id"]: 2}, "Review rejected incorrect package quantities"
+                            current = base.rest("checkouts/" + checkout["id"], case["session"])["checkout"]
+                            assert current["details"] and all(current["details"][part].get(key) == value for part, fields in task["details"].items() for key, value in fields.items()), "Review rejected incorrect delivery details"
+                            harness.approve(case["session"], current)
+                        (trial / "first-answer.json").write_bytes((trial / "answer.json").read_bytes())
+                        for name in ["events.jsonl", "stderr.log", "effective-input.txt", "isolation.json"]:
+                            source = trial / "answer.opencode" / name
+                            source.rename(source.with_name("first-" + name))
+                        result = client_turn(case, command + ["-c", settings + "\ncontinue_session=true", "-o", str(trial / "answer.json"), POLICY + task["user_request"]], current_env)
+                        (trial / "continuation-stdout.jsonl").write_bytes(result.stdout)
+                        (trial / "continuation-stderr.log").write_bytes(result.stderr)
+                        assert result.returncode == 0, "Continuation client failed; inspect local logs"
                 answer = json.loads((trial / "answer.json").read_text(encoding="utf-8"))
                 base.validate_answer(answer, json.loads((ROOT / "evals/lifecycle-answer.schema.json").read_text(encoding="utf-8")))
                 state = harness.observe(case)
@@ -238,9 +272,14 @@ def main():
                     server.shutdown()
                     server.server_close()
                 if case:
-                    finish(case["root"], started, "success" if row["pass"] else "error")
+                    finish(case["root"], case["trace_started"], "success" if row["pass"] else "error")
                     time.sleep(0.2)
-                    spans = case["spans"] + worker_spans(args.worker_log, case["trace_id"])
+                    observed = worker_spans(args.worker_log, None)
+                    spans = case["spans"] + [s for s in observed if s["trace_id"] == case["trace_id"]]
+                    linked = {s["trace_id"] for s in observed if any(link["trace_id"] == case["trace_id"] for link in s.get("links", []))}
+                    asynchronous = [s for s in observed if s["trace_id"] in linked]
+                    write(trial / "async-spans.json", asynchronous)
+                    row["async_trace_count"] = len(linked)
                     failures = trace_errors(spans, case["trace_id"], case["attempts"], case["calls"])
                     row["trace_errors"] = failures
                     if failures:
