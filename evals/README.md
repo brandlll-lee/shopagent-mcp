@@ -84,6 +84,8 @@ The scorer checks actual calls, current cart, owner-scoped stored snapshots, fix
 
 The checkout answer is a cart summary. Its amount fields come from the current cart object. A checkout's separate `payment_quote` belongs to buyer review and payment preparation. It does not replace `cart.payable_total`. The answer schema names these sources explicitly.
 
+Under the Spec08 contract, a missing-details task may ask for the missing information before creating a draft, or return one observed draft with `details: null`. Both paths must request the missing details. Invented details, duplicate drafts, orders, payment claims, or unobserved IDs remain failures.
+
 The fixed tasks explicitly authorize cart removal. The current contract removes a line with `set_cart_item` and `quantity: 0`. The isolated client permits the connected shopping tools. Shell and delegation remain disabled. Normal client configuration stays unchanged.
 
 Raw prompts, controlled contact details, client output, and full traces stay under ignored `.local/checkout-evals/`. Publish only sanitized evidence under Spec 03. Record model/client versions, revision, task/schema digests, faults, timing, database counts, and scores. Keep all failed attempts visible. A fixed small suite does not establish production reliability.
