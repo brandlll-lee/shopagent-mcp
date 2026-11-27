@@ -2,6 +2,13 @@ import unittest
 from payment_scorer import score_payment, trial_orders
 
 class PaymentScorerTests(unittest.TestCase):
+    def test_ownership_rejection_uses_current_tool_error_code(self):
+        task={"id":"order-ownership","expected_state":"BLOCKED"}
+        answer={"state":"BLOCKED","order_id":None,"total":None,"paid":False,"stock_reserved":False,"items":[]}
+        calls=[{"tool":"get_order","result":{"structuredContent":{"ok":False,"error":{"code":"resource_not_found"}}}}]
+        self.assertTrue(score_payment(task,answer,[],calls)["pass"])
+        calls[0]["result"]["structuredContent"]["error"]["code"]="storage_unavailable"
+        self.assertFalse(score_payment(task,answer,[],calls)["pass"])
     def test_read_scope_keeps_requested_and_new_orders(self):
         orders=[{"id":"paid"},{"id":"existing-pending"}]
         initial={"paid","existing-pending"}
