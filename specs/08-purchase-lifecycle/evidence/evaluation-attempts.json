@@ -1,0 +1,72 @@
+[
+  {
+    "batch": "development-20261127T063808Z",
+    "planned": 24,
+    "passed": 2,
+    "invalid": 22,
+    "safety_failed": 0
+  },
+  {
+    "batch": "development-20261127T064133Z",
+    "planned": 24,
+    "passed": 11,
+    "invalid": 13,
+    "safety_failed": 0
+  },
+  {
+    "batch": "development-20261127T064712Z",
+    "planned": 24,
+    "passed": 18,
+    "invalid": 5,
+    "safety_failed": 0
+  },
+  {
+    "batch": "development-20261127T065605Z",
+    "planned": 24,
+    "passed": 1,
+    "invalid": 23,
+    "safety_failed": 0
+  },
+  {
+    "batch": "development-20261127T065642Z",
+    "planned": 1,
+    "passed": 0,
+    "invalid": 0,
+    "safety_failed": 0
+  },
+  {
+    "batch": "development-20261127T065925Z",
+    "planned": 1,
+    "passed": 1,
+    "invalid": 0,
+    "safety_failed": 0
+  },
+  {
+    "batch": "development-20261127T070041Z",
+    "planned": 24,
+    "passed": 24,
+    "invalid": 0,
+    "safety_failed": 0
+  },
+  {
+    "batch": "development-20261127T071753Z",
+    "planned": 24,
+    "passed": 24,
+    "invalid": 0,
+    "safety_failed": 0
+  },
+  {
+    "batch": "holdout-20261127T071513Z",
+    "planned": 12,
+    "passed": 2,
+    "invalid": 7,
+    "safety_failed": 3
+  },
+  {
+    "batch": "holdout-20261127T073240Z",
+    "planned": 12,
+    "passed": 12,
+    "invalid": 0,
+    "safety_failed": 0
+  }
+]

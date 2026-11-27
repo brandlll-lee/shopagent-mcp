@@ -149,3 +149,5 @@ HTTP 请求与业务调用通过请求 ID 关联。W3C 追踪上下文贯通客�
 Spec 07 的 Terra 目标评测：开发集 **41/42**，保留集 **18/18**，无无效执行，开发集出现 1 次商品事实安全错误。详见[实际证据和限制](./specs/07-real-world-agent-evaluations/evidence.md)。这是固定 Demo 基线，不代表生产可靠性。
 
 [Spec 08 实现](./specs/08-purchase-lifecycle/spec.md)加入独立购物车、结账幂等、购物车锁、收货资料版本和关联追踪。实际验收结果见[交付状态](./specs/08-purchase-lifecycle/status.md)。
+
+Spec08 生命周期验收：开发集 **24/24**，保留集 **12/12**，追踪检查全部通过。两组由同一作者设计；修复评测程序时已查看保留用例，因此不属于独立盲测。详见[证据与限制](./specs/08-purchase-lifecycle/evidence.md)。

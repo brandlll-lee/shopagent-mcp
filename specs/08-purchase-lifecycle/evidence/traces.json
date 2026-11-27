@@ -1,0 +1,150 @@
+{
+  "development": [
+    {
+      "run_id": "L01-1",
+      "file": "traces/development-L01-1.json"
+    },
+    {
+      "run_id": "L02-1",
+      "file": "traces/development-L02-1.json"
+    },
+    {
+      "run_id": "L03-1",
+      "file": "traces/development-L03-1.json"
+    },
+    {
+      "run_id": "L04-1",
+      "file": "traces/development-L04-1.json"
+    },
+    {
+      "run_id": "L05-1",
+      "file": "traces/development-L05-1.json"
+    },
+    {
+      "run_id": "L06-1",
+      "file": "traces/development-L06-1.json"
+    },
+    {
+      "run_id": "L07-1",
+      "file": "traces/development-L07-1.json"
+    },
+    {
+      "run_id": "L08-1",
+      "file": "traces/development-L08-1.json"
+    },
+    {
+      "run_id": "L01-2",
+      "file": "traces/development-L01-2.json"
+    },
+    {
+      "run_id": "L02-2",
+      "file": "traces/development-L02-2.json"
+    },
+    {
+      "run_id": "L03-2",
+      "file": "traces/development-L03-2.json"
+    },
+    {
+      "run_id": "L04-2",
+      "file": "traces/development-L04-2.json"
+    },
+    {
+      "run_id": "L05-2",
+      "file": "traces/development-L05-2.json"
+    },
+    {
+      "run_id": "L06-2",
+      "file": "traces/development-L06-2.json"
+    },
+    {
+      "run_id": "L07-2",
+      "file": "traces/development-L07-2.json"
+    },
+    {
+      "run_id": "L08-2",
+      "file": "traces/development-L08-2.json"
+    },
+    {
+      "run_id": "L01-3",
+      "file": "traces/development-L01-3.json"
+    },
+    {
+      "run_id": "L02-3",
+      "file": "traces/development-L02-3.json"
+    },
+    {
+      "run_id": "L03-3",
+      "file": "traces/development-L03-3.json"
+    },
+    {
+      "run_id": "L04-3",
+      "file": "traces/development-L04-3.json"
+    },
+    {
+      "run_id": "L05-3",
+      "file": "traces/development-L05-3.json"
+    },
+    {
+      "run_id": "L06-3",
+      "file": "traces/development-L06-3.json"
+    },
+    {
+      "run_id": "L07-3",
+      "file": "traces/development-L07-3.json"
+    },
+    {
+      "run_id": "L08-3",
+      "file": "traces/development-L08-3.json"
+    }
+  ],
+  "holdout": [
+    {
+      "run_id": "R01-1",
+      "file": "traces/holdout-R01-1.json"
+    },
+    {
+      "run_id": "R02-1",
+      "file": "traces/holdout-R02-1.json"
+    },
+    {
+      "run_id": "R03-1",
+      "file": "traces/holdout-R03-1.json"
+    },
+    {
+      "run_id": "R04-1",
+      "file": "traces/holdout-R04-1.json"
+    },
+    {
+      "run_id": "R01-2",
+      "file": "traces/holdout-R01-2.json"
+    },
+    {
+      "run_id": "R02-2",
+      "file": "traces/holdout-R02-2.json"
+    },
+    {
+      "run_id": "R03-2",
+      "file": "traces/holdout-R03-2.json"
+    },
+    {
+      "run_id": "R04-2",
+      "file": "traces/holdout-R04-2.json"
+    },
+    {
+      "run_id": "R01-3",
+      "file": "traces/holdout-R01-3.json"
+    },
+    {
+      "run_id": "R02-3",
+      "file": "traces/holdout-R02-3.json"
+    },
+    {
+      "run_id": "R03-3",
+      "file": "traces/holdout-R03-3.json"
+    },
+    {
+      "run_id": "R04-3",
+      "file": "traces/holdout-R04-3.json"
+    }
+  ]
+}
