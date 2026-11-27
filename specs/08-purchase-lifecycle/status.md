@@ -71,3 +71,5 @@ Final local regressions passed: catalogue 12/12, checkout 8/8, payment 6/6, deve
 - Hosted MCP: <https://shopagent-mcp-demo.xlee33333.workers.dev/mcp>. Access still requires a current private invitation.
 
 All requested Spec08 implementation and acceptance checks passed. The user's pre-existing Spec06 working-tree edit was preserved and excluded from these commits. Normal client configuration was unchanged. Credentials and private raw evidence remain outside Git.
+
+The final documentation deployment exposed a rollout timing issue: the immediate smoke request still received the prior maintenance response. The workflow now performs a bounded, read-only health retry before full smoke validation. It does not retry cart or payment writes. The failed run is [45965040522](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45965040522); final workflow outcomes remain visible in [main-branch CI](https://github.com/brandlll-lee/shopagent-mcp/actions/workflows/ci.yml?query=branch%3Amain).
