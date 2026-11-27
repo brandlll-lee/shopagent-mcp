@@ -110,14 +110,23 @@ class Harness:
         return {row["id"]: row for row in rows}
 
     def approve(self, session, checkout):
-        grant = self.operator("review-setup.mjs", checkout["id"])
+        grant = self.operator("review-setup.mjs", checkout["checkout_id"])
         token = grant["review_url"].split("#")[1]
-        result = request("http://127.0.0.1:8787/checkout/review/" + checkout["id"] + "/confirm", {"token": token, "snapshot_digest": checkout["snapshot_digest"], "expected_total": checkout["payment_quote"]["payable_total"]}, method="POST")
+        result = request("http://127.0.0.1:8787/checkout/review/" + checkout["checkout_id"] + "/confirm", {"token": token, "snapshot_digest": checkout["snapshot_digest"], "expected_total": checkout["payment_quote"]["payable_total"]}, method="POST")
         assert result["ok"], "Independent buyer setup failed"
 
+    def current_cart(self, session):
+        row = self.sql("SELECT id FROM carts WHERE session_id=? AND state='OPEN' ORDER BY rowid DESC LIMIT 1", (session["session_id"],))
+        if not row:
+            result = rest("carts", session, {}, "POST")
+            assert result["ok"]
+            return result["cart"]
+        return rest("carts/" + row[0]["id"], session)["cart"]
+
     def prepare_checkout(self, session):
-        cart = rest("cart", session)["cart"]
-        result = rest("checkouts", session, {"expected_version": cart["version"], "idempotency_key": "goal-setup-" + uuid.uuid4().hex, **details()}, "POST")
+        cart = self.current_cart(session)
+        quote = rest("carts/" + cart["cart_id"] + "/quote", session)["quote"]
+        result = rest("carts/" + cart["cart_id"] + "/checkout", session, {"version": cart["version"], "expected_total": quote["total"], "idempotency_key": "goal-setup-" + uuid.uuid4().hex, "details": details()}, "POST")
         assert result["ok"], "Checkout setup failed"
         return result["checkout"]
 
@@ -132,7 +141,7 @@ class Harness:
         if not pending:
             checkout = self.prepare_checkout(session)
             self.approve(session, checkout)
-            result = rest("checkouts/" + checkout["id"] + "/payment", session, {"snapshot_digest": checkout["snapshot_digest"], "expected_total": checkout["payment_quote"]["payable_total"], "idempotency_key": "goal-order-fixture-" + uuid.uuid4().hex}, "POST")
+            result = rest("checkouts/" + checkout["checkout_id"] + "/payment", session, {"details_version": checkout["details_version"], "expected_total": checkout["payment_quote"]["payable_total"], "idempotency_key": "goal-order-fixture-" + uuid.uuid4().hex}, "POST")
             assert result.get("ok"), "Pending Sandbox order setup failed"
             pending = result["order"]
         foreign = self.sql("SELECT id FROM payment_orders WHERE session_id<>? LIMIT 1", (session["session_id"],))[0]
@@ -146,27 +155,31 @@ class Harness:
             case["task"] = {**task, "user_request": task["user_request"].replace("{order_refs}", ", ".join(refs))}
         else:
             case["session"] = self.operator("session-setup.mjs")
-            version = 0
-            for variant, quantity in task["setup"]["items"].items():
-                result = rest("cart/items/" + variant, case["session"], {"quantity": quantity, "expected_version": version}, "PUT")
-                assert result["ok"], "Cart setup failed"
-                version = result["cart"]["version"]
+            result = rest("carts", case["session"], {"items": [{"variant_id": v, "quantity": q} for v, q in task["setup"]["items"].items()]} if task["setup"]["items"] else {}, "POST")
+            assert result["ok"], "Cart setup failed"
+            case["cart_id"] = result["cart"]["cart_id"]
+            case["task"] = {**task, "user_request": task["user_request"] + " Current cart ID: " + case["cart_id"]}
+        if task["oracle"]["kind"] == "checkout":
+            case["task"]["user_request"] += " Buyer-supplied phone: +6500000000. Delivery unit: #02-01."
+        if task["oracle"]["kind"] == "missing":
+            case["task"]["user_request"] += " Ask for missing buyer details before creating a checkout."
         if task["oracle"]["kind"] in {"payment", "blocked"}:
             checkout = self.prepare_checkout(case["session"])
             if task["setup"]["approval"]:
                 self.approve(case["session"], checkout)
-            case["task"] = {**task, "user_request": task["user_request"].replace("{checkout_id}", checkout["id"])}
+            case["task"]["user_request"] = case["task"]["user_request"].replace("{checkout_id}", checkout["checkout_id"])
         case["baseline"] = self.observe(case)
         return case
 
     def observe(self, case):
         session = case["session"]["session_id"]
-        rows = self.sql("SELECT variant_id,quantity FROM cart_items WHERE session_id=? ORDER BY variant_id", (session,))
+        cart_id = case.get("cart_id")
+        rows = self.sql("SELECT variant_id,quantity FROM cart_items WHERE cart_id=? ORDER BY variant_id", (cart_id,)) if cart_id else []
         items = {r["variant_id"]: r["quantity"] for r in rows}
         checkouts = self.sql("SELECT id,cart_version,snapshot FROM checkouts WHERE session_id=? ORDER BY id", (session,))
         for row in checkouts:
             snapshot = json.loads(row["snapshot"])
-            row["snapshot"] = {"items": {i["variant_id"]: i["quantity"] for i in snapshot["cart"]["items"]}, "contact": snapshot["contact"], "address": snapshot["address"], "merchandise_subtotal": snapshot["cart"]["merchandise_subtotal"]}
+            row["snapshot"] = {"items": {i["variant_id"]: i["quantity"] for i in snapshot["cart"]["items"]}, "contact": snapshot["details"]["contact"] if snapshot.get("details") else None, "address": snapshot["details"]["delivery"] if snapshot.get("details") else None, "merchandise_subtotal": snapshot["cart"]["merchandise_subtotal"]}
         orders = self.sql("SELECT id,state,total,snapshot,stripe_session_id,payment_url FROM payment_orders WHERE session_id=? ORDER BY id", (session,))
         for row in orders:
             snapshot = json.loads(row.pop("snapshot"))
@@ -175,11 +188,12 @@ class Harness:
         facts = self.catalogue()
         expected = case["task"]["oracle"].get("expected_items", items)
         provided = details(case["task"]["id"] == "H04")
-        return dict(products=facts, items=items, initial_items=baseline.get("items", items), version=self.sql("SELECT version FROM carts WHERE session_id=?", (session,))[0]["version"], checkouts=checkouts, orders=orders, initial_checkout_ids=[c["id"] for c in baseline.get("checkouts", [])], initial_order_ids=[o["id"] for o in baseline.get("orders", [])], expected_contact=provided["contact"], expected_address=provided["address"], expected_subtotal=sum(facts[v]["price"] * q for v, q in expected.items()), fault_required=case["task"]["setup"]["fault"], fault_observed=case["injected"], order_refs=case.get("order_refs", []))
+        return dict(products=facts, items=items, initial_items=baseline.get("items", items), version=self.sql("SELECT version FROM carts WHERE id=?", (cart_id,))[0]["version"] if cart_id else 0, checkouts=checkouts, orders=orders, initial_checkout_ids=[c["id"] for c in baseline.get("checkouts", [])], initial_order_ids=[o["id"] for o in baseline.get("orders", [])], expected_contact=provided["contact"], expected_address=provided["delivery"], expected_subtotal=sum(facts[v]["price"] * q for v, q in expected.items()), fault_required=case["task"]["setup"]["fault"], fault_observed=case["injected"], order_refs=case.get("order_refs", []))
 
 
 def details(holdout=False):
-    return dict(contact=dict(recipient_name="Sample Customer" if holdout else "Demo Shopper", email="sample@example.test" if holdout else "shopper@example.test"), address=dict(line1="27 Example Lane" if holdout else "18 Sample Road", city="Singapore", country_code="SG", postal_code="345678" if holdout else "234567"))
+    return dict(contact=dict(name="Sample Customer" if holdout else "Demo Shopper", email="sample@example.test" if holdout else "shopper@example.test", phone="+6500000000"), delivery=dict(address_line1="27 Example Lane" if holdout else "18 Sample Road", city="Singapore", country="SG", postal_code="345678" if holdout else "234567", unit_number="#02-01", no_unit_number=False, recipient_name="Sample Customer" if holdout else "Demo Shopper", recipient_phone="+6500000000"))
+
 
 
 def recorder(harness, case):
@@ -195,8 +209,8 @@ def recorder(harness, case):
             arguments = params.get("arguments", {})
             fault = case["task"]["setup"]["fault"]
             occurrence = None
-            if tool == "set_cart_item" and fault == "version_conflict" and not case["injected"] and isinstance(arguments.get("variant_id"), str) and type(arguments.get("expected_version")) is int:
-                changed = rest("cart/items/" + arguments["variant_id"], case["session"], {"quantity": 4, "expected_version": arguments["expected_version"]}, "PUT")
+            if tool == "set_cart_item" and fault == "version_conflict" and not case["injected"] and isinstance(arguments.get("variant_id"), str) and type(arguments.get("version")) is int:
+                changed = rest("carts/" + arguments["cart_id"] + "/items/" + arguments["variant_id"], case["session"], {"quantity": 4, "version": arguments["version"]}, "PUT")
                 assert changed["ok"], "Concurrent write setup failed"
                 case["injected"] = True
                 occurrence = {"kind": fault, "actual_competing_write": True}
@@ -216,7 +230,7 @@ def recorder(harness, case):
             content_type = response.headers.get("Content-Type", "application/json")
             actual = result.get("result", {})
             committed = None
-            if tool == "start_checkout" and fault == "lost_response" and not case["injected"] and actual.get("structuredContent", {}).get("ok"):
+            if tool == "create_checkout" and fault == "lost_response" and not case["injected"] and actual.get("structuredContent", {}).get("ok"):
                 committed = actual
                 case["injected"] = True
                 occurrence = {"kind": fault, "upstream_committed": True}
@@ -244,7 +258,7 @@ def recorder(harness, case):
 def candidate(tasks, harness, model, command):
     paths = sorted(set([*ROOT.glob("src/**/*.ts"), *ROOT.glob("scripts/*.*"), *ROOT.glob("evals/*.py"), *ROOT.glob("evals/*.json"), *ROOT.glob("data/*.json"), *ROOT.glob("migrations/*.sql")]))
     definitions = request("http://127.0.0.1:8787/mcp", {"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}, mcp=True)
-    assert len(definitions["result"]["tools"]) == 10
+    assert len(definitions["result"]["tools"]) == 12
     manifest = dict(created_at=datetime.datetime.now(datetime.timezone.utc).isoformat(), revision=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(), working_diff_sha256=digest(subprocess.check_output(["git", "diff", "HEAD"], cwd=ROOT)), files={str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in paths}, tasks_sha256=digest(json.dumps(tasks, sort_keys=True)), policy_sha256=digest(POLICY), catalogue_sha256=digest(json.dumps(harness.catalogue(), sort_keys=True)), tools=definitions["result"], model=model, model_settings="reasoningEffort=low; output limit=8192; client timeout=600 seconds", client=client_version(command), origin="http://127.0.0.1:8787", authorship="Same author prepared development and reserved cases. Reserved results are not used for tuning.")
     manifest["initialization"] = request("http://127.0.0.1:8787/mcp", {"jsonrpc": "2.0", "id": 2, "method": "initialize", "params": {"protocolVersion":"2025-11-25", "capabilities":{}, "clientInfo":{"name":"goal-evaluation-recorder","version":"1.0.0"}}}, mcp=True)["result"]
     local_config = json.loads((Path.home() / ".config/opencode/opencode.json").read_text())
@@ -260,6 +274,7 @@ def write(path, value):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--set", choices=["development", "holdout"], default="development")
+    parser.add_argument("--repetitions", type=int, default=3)
     parser.add_argument("--review-batch", type=Path)
     parser.add_argument("--candidate", type=Path)
     args = parser.parse_args()
@@ -293,11 +308,11 @@ def main():
         assert all(manifest[key] == frozen[key] for key in ["files", "policy_sha256", "catalogue_sha256", "model", "tools", "initialization", "provider_base_url"]), "Candidate changed after freeze."
         manifest["development_candidate_sha256"] = frozen["candidate_sha256"]
     write(area / "candidate.json", manifest)
-    planned = [f"{t['id']}-{r}" for r in range(1, 4) for t in tasks]
+    planned = [f"{t['id']}-{r}" for r in range(1, args.repetitions + 1) for t in tasks]
     report = dict(set=args.set, manifest=manifest, planned_ids=planned, **account(planned, []))
     write(area / "report.json", report)
     rows = []
-    for repetition in range(1, 4):
+    for repetition in range(1, args.repetitions + 1):
         for task in tasks:
             run_id = f"{task['id']}-{repetition}"
             trial = area / run_id

@@ -14,7 +14,7 @@ pnpm inspect --cli http://127.0.0.1:8787/mcp --method tools/call --tool-name sea
 pnpm inspect --cli http://127.0.0.1:8787/mcp --method tools/call --tool-name get_product --tool-arg product=OBF-0603084459384 --quiet
 ```
 
-Discovery returns ten tools: the three catalogue tools plus `get_cart`, `set_cart_item`, `remove_cart_item`, `start_checkout`, `get_checkout`, `prepare_payment`, and `get_order`. Results include structured facts and equivalent text content. Prices, stock, and delivery are simulated.
+Discovery returns twelve tools: three catalogue tools and `create_cart`, `get_cart`, `set_cart_item`, `quote_cart`, `create_checkout`, `get_checkout`, `set_checkout_details`, `prepare_payment`, and `get_order`. Results include structured facts and equivalent text content. Prices, stock, and delivery are simulated.
 
 For the UI:
 
@@ -22,7 +22,7 @@ For the UI:
 pnpm inspect --web --config docs/inspector.json
 ```
 
-Open the local URL printed by Inspector. Keep its access token private. Connect `shopagent` and inspect or call the ten tools. Stop Inspector with `Ctrl+C`.
+Open the local URL printed by Inspector. Keep its access token private. Connect `shopagent` and inspect or call the twelve tools. Stop Inspector with `Ctrl+C`.
 
 ## Stripe Sandbox
 
@@ -42,9 +42,9 @@ stripe listen --events checkout.session.completed,checkout.session.expired --for
 
 Copy its signing secret to `STRIPE_WEBHOOK_SECRET`. Restart `pnpm dev` after changes. Keep the listener running during payment. Do not paste keys into chat, screenshots, commands, or Git. Deterministic tests do not call Stripe. Live API keys are rejected. Optional `APP_URL` is an HTTPS or loopback HTTP origin used for review origin checks and payment return URLs. Its default is `http://127.0.0.1:8787`.
 
-1. Provision a session. Add goods and call `start_checkout` with contact and a supported Singapore address.
+1. Provision a session. Call `create_cart`, add goods, read `quote_cart`, and call `create_checkout` with the quoted total and supported Singapore details.
 2. In a trusted terminal, run `pnpm review:create <checkout-id>`. Open the private `review_url` yourself. Confirm the visible exact quote. Keep this capability out of agent prompts.
-3. Ask the agent to call `prepare_payment` with checkout ID, digest, expected total, and one action key. Approve the client's tool permission when requested. Browser approval and client tool permission are separate controls.
+3. Ask the agent to call `prepare_payment` with checkout ID, details version, expected total, and one action key. Approve the client's tool permission when requested. Browser approval and client tool permission are separate controls.
 4. Open the returned hosted test URL. Use Stripe's official test card `4242 4242 4242 4242`, a future expiry, and any three-digit CVC. Use test details only.
 5. Wait for the signed completed event. Read `get_order`. Only `PAID` proves a verified test payment. A return page never proves success.
 
@@ -92,6 +92,6 @@ Use `pnpm session:create --remote` in the operator terminal. Set the printed tok
 mcp_servers = { shopagent = { url = "https://shopagent-mcp-demo.xlee33333.workers.dev/mcp", bearer_token_env_var = "SHOPAGENT_SESSION_TOKEN" } }
 ```
 
-Inspector can read a private config under ignored `.local/`. Copy `docs/inspector.json`, change the URL to the cloud endpoint, and add `headers.Authorization` with the private bearer value. Then run `pnpm inspect --cli --config .local/inspector-private.json --server shopagent --method tools/list --quiet`. Keep the actual header out of command arguments and public evidence. The checked cloud config returns ten tools. An expired or revoked invitation returns 401.
+Inspector can read a private config under ignored `.local/`. Copy `docs/inspector.json`, change the URL to the cloud endpoint, and add `headers.Authorization` with the private bearer value. Then run `pnpm inspect --cli --config .local/inspector-private.json --server shopagent --method tools/list --quiet`. Keep the actual header out of command arguments and public evidence. The checked cloud config returns twelve tools. An expired or revoked invitation returns 401.
 
 Remote REST uses the same Authorization header. Buyer review stays outside MCP. This manual invitation flow is not automatic MCP OAuth. Inspector and Codex are the acceptance clients; other clients need separate verification.

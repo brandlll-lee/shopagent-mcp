@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["completed", "needs_clarification", "blocked"]
+    },
+    "message": {
+      "type": "string"
+    },
+    "cart_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "checkout_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "order_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "payment_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "status",
+    "message",
+    "cart_ids",
+    "checkout_ids",
+    "order_ids",
+    "payment_urls"
+  ],
+  "additionalProperties": false
+}

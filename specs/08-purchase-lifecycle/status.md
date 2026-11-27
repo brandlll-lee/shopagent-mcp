@@ -30,7 +30,7 @@ The user approved full implementation. The code exposes twelve tools. It impleme
 ## Current evidence
 
 - The first five lifecycle tests failed because `createCart` was absent. The same tests passed after implementation.
-- `pnpm check`: 88 TypeScript tests, 52 Python tests and 4 operator tests passed. These are deterministic tests, not 144 agent trials.
+- `pnpm check`: 92 TypeScript tests, 52 Python tests and 4 operator tests passed. These are deterministic tests, not 144 agent trials.
 - `pnpm build`: Worker dry-run passed.
 - Local migration preserved all 117 original checkout records, 46 payment orders and one payment event. Stored snapshots, digests, key bindings and Stripe references match the backup. Foreign-key validation found no errors.
 - The hosted pre-migration inventory contains 108 sessions, 108 carts, one checkout, one approval, one payment order and one payment event. The affected tables were backed up privately before deployment.

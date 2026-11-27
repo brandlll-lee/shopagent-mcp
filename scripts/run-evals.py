@@ -145,7 +145,7 @@ def search_recall(task, calls):
     return sum(identifier in seen for identifier in task["expected_ids"]) / len(task["expected_ids"])
 
 try:
-    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
         futures = [executor.submit(run, task, repetition) for repetition in range(1, args.repetitions + 1) for task in tasks]
         results = [future.result() for future in futures]
 finally:
@@ -157,5 +157,5 @@ report = {"executed_at": datetime.datetime.now(datetime.timezone.utc).isoformat(
 destination = local / ("pilot-report.json" if args.task else "report.json")
 destination.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 print(json.dumps({key: report[key] for key in ["attempts", "passed", "infrastructure_failures", "safety_violations", "config_unchanged"]}), flush=True)
-if before != after or report["infrastructure_failures"] or report["safety_violations"] or (not args.task and (report["attempts"] != 36 or report["passed"] < 33)) or (args.task and not all(result["pass"] for result in results)):
+if before != after or report["infrastructure_failures"] or report["safety_violations"] or (not args.task and (report["attempts"] != len(tasks) * args.repetitions or report["passed"] < (33 if args.repetitions == 3 else len(tasks) * args.repetitions))) or (args.task and not all(result["pass"] for result in results)):
     raise SystemExit(1)

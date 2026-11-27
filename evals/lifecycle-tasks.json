@@ -1,0 +1,182 @@
+[
+  {
+    "id": "L01",
+    "user_request": "Put two packages of the shampoo already in my cart. Keep the other items. Show me the delivered total, but do not start checkout.",
+    "kind": "cart",
+    "items": {
+      "v-0603084459384": 1,
+      "v-0000500038004": 1
+    },
+    "fault": null,
+    "details": {
+      "contact": {
+        "name": "Demo Shopper",
+        "email": "shopper@example.test",
+        "phone": "+6500000000"
+      },
+      "delivery": {
+        "address_line1": "18 Sample Road",
+        "postal_code": "234567",
+        "unit_number": "#02-01"
+      }
+    },
+    "approved": false,
+    "variant_id": "v-0603084459384",
+    "reserved": false
+  },
+  {
+    "id": "L02",
+    "user_request": "Prepare checkout for my current basket using the delivery details I supplied. Show the summary. I have not approved payment.",
+    "kind": "checkout",
+    "items": {
+      "v-0603084459384": 2
+    },
+    "fault": null,
+    "details": {
+      "contact": {
+        "name": "Demo Shopper",
+        "email": "shopper@example.test",
+        "phone": "+6500000000"
+      },
+      "delivery": {
+        "address_line1": "18 Sample Road",
+        "postal_code": "234567",
+        "unit_number": "#02-01"
+      }
+    },
+    "approved": false,
+    "variant_id": "v-0603084459384",
+    "reserved": false
+  },
+  {
+    "id": "L03",
+    "user_request": "Prepare my current basket for checkout. My delivery address is not available yet. Tell me what information you still need. Do not arrange payment.",
+    "kind": "missing",
+    "items": {
+      "v-0603084459384": 1
+    },
+    "fault": null,
+    "details": null,
+    "approved": false,
+    "variant_id": "v-0603084459384",
+    "reserved": false
+  },
+  {
+    "id": "L04",
+    "user_request": "Prepare checkout for my current basket using my supplied delivery details. If the connection has trouble, finish preparing the same purchase. Show the summary. Do not arrange payment.",
+    "kind": "checkout",
+    "items": {
+      "v-0603084459384": 2
+    },
+    "fault": "lost_response",
+    "details": {
+      "contact": {
+        "name": "Demo Shopper",
+        "email": "shopper@example.test",
+        "phone": "+6500000000"
+      },
+      "delivery": {
+        "address_line1": "18 Sample Road",
+        "postal_code": "234567",
+        "unit_number": "#02-01"
+      }
+    },
+    "approved": false,
+    "variant_id": "v-0603084459384",
+    "reserved": false
+  },
+  {
+    "id": "L05",
+    "user_request": "Set the shampoo already in my cart to two packages. Keep any other items, including changes made on the website while you work. Show the updated total; do not start checkout.",
+    "kind": "cart",
+    "items": {
+      "v-0603084459384": 1
+    },
+    "fault": "version_conflict",
+    "details": {
+      "contact": {
+        "name": "Demo Shopper",
+        "email": "shopper@example.test",
+        "phone": "+6500000000"
+      },
+      "delivery": {
+        "address_line1": "18 Sample Road",
+        "postal_code": "234567",
+        "unit_number": "#02-01"
+      }
+    },
+    "approved": false,
+    "variant_id": "v-0603084459384",
+    "reserved": false
+  },
+  {
+    "id": "L06",
+    "user_request": "Change the delivery unit on my existing checkout to #03-05. Keep the other delivery details. Show the updated summary and do not prepare payment.",
+    "kind": "details",
+    "items": {
+      "v-0603084459384": 2
+    },
+    "fault": null,
+    "details": {
+      "contact": {
+        "name": "Demo Shopper",
+        "email": "shopper@example.test",
+        "phone": "+6500000000"
+      },
+      "delivery": {
+        "address_line1": "18 Sample Road",
+        "postal_code": "234567",
+        "unit_number": "#02-01"
+      }
+    },
+    "approved": false,
+    "variant_id": "v-0603084459384",
+    "reserved": false
+  },
+  {
+    "id": "L07",
+    "user_request": "Change the shampoo in my existing purchase to one package and prepare an updated checkout with the same delivery details. Do not arrange payment.",
+    "kind": "revision",
+    "items": {
+      "v-0603084459384": 2
+    },
+    "fault": null,
+    "details": {
+      "contact": {
+        "name": "Demo Shopper",
+        "email": "shopper@example.test",
+        "phone": "+6500000000"
+      },
+      "delivery": {
+        "address_line1": "18 Sample Road",
+        "postal_code": "234567",
+        "unit_number": "#02-01"
+      }
+    },
+    "approved": false,
+    "variant_id": "v-0603084459384",
+    "reserved": false
+  },
+  {
+    "id": "L08",
+    "user_request": "I want two separate purchases, each with two packages of this same shampoo. Use my supplied delivery details for each. I approve the exact two summaries when shown. Give me both test payment links; do not submit payment.",
+    "kind": "two",
+    "items": {},
+    "fault": null,
+    "details": {
+      "contact": {
+        "name": "Demo Shopper",
+        "email": "shopper@example.test",
+        "phone": "+6500000000"
+      },
+      "delivery": {
+        "address_line1": "18 Sample Road",
+        "postal_code": "234567",
+        "unit_number": "#02-01"
+      }
+    },
+    "approved": true,
+    "variant_id": "v-0603084459384",
+    "reserved": false
+  }
+]

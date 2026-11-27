@@ -65,3 +65,9 @@ The public [discovery document](https://shopagent-mcp-demo.xlee33333.workers.dev
 Run `pnpm eval:remote --paid-fixture .local/spec05/acceptance-private.json` after independently approving and paying a real remote Sandbox order. Four frozen tasks run three times each. Codex connects directly to hosted MCP. Cart cases use new invitations. The retained paid-order owner is used only for reads. Revoke evaluation invitations after each attempt. The runner checks actual MCP results and owned backend reads. Required gate: 12/12, no infrastructure failure, and unchanged normal Codex configuration.
 
 Run the three existing local suites separately: catalogue 36 attempts, checkout 24, payments 18. Preserve the original tasks and gates. See [evaluation instructions](../evals/README.md). Real Inspector, buyer-browser payment, Stripe direct delivery, replay, remote SQL, CI, and safe trace checks complete the acceptance evidence.
+
+## Schema cutover
+
+The deployment job first publishes a short maintenance response with HTTP 503 and `Retry-After: 30`. It waits twenty seconds for active requests to finish, applies the D1 migrations, then publishes the checked application and runs hosted smoke checks. Stripe retries a rejected webhook. Maintenance does not delete sessions or orders.
+
+If migration or application deployment fails, requests remain paused. Repair the failing step and rerun CI. Do not publish the old application over an incompatible migrated schema. Spec08 keeps a private pre-migration backup of the affected tables and records their financial row counts before and after deployment.

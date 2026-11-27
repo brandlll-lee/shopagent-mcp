@@ -54,6 +54,13 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Require deployment credential
         run: test -n "$CLOUDFLARE_API_TOKEN"
+      - name: Pause requests for the schema cutover
+        run: |
+          cat > "$RUNNER_TEMP/shopagent-maintenance.mjs" <<'EOF'
+          export default { fetch() { return new Response("Deployment in progress. Retry shortly.", { status: 503, headers: { "Retry-After": "30", "Cache-Control": "no-store" } }); } };
+          EOF
+          pnpm exec wrangler deploy "$RUNNER_TEMP/shopagent-maintenance.mjs" --config wrangler.demo.jsonc --message "Pause requests for GitHub main $GITHUB_SHA"
+          sleep 20
       - name: Apply reviewed demo migrations
         run: pnpm exec wrangler d1 migrations apply shopagent-demo --remote --config wrangler.demo.jsonc
       - name: Deploy checked Worker

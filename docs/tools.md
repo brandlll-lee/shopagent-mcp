@@ -1,54 +1,72 @@
 # Shopping tool reference
 
-The HTTP endpoint is `http://127.0.0.1:8787/mcp`. Three catalogue tools read local D1. Seven authenticated tools manage carts, proposals, and test orders. External clients supply the model and agent runtime. Backend operations are deterministic.
+ShopAgent exposes twelve MCP tools. The three catalogue tools and nine purchase tools call the same business services as REST. Remote access needs an invitation bearer credential. Ownership comes from that credential, never from tool arguments.
 
-## Cart and checkout tools
+## Purchase tools
 
-Provision a local session with `pnpm session:create`. Send its bearer credential in the HTTP authorization context. Tool arguments never establish ownership. Catalogue reads keep their current access rules. Cart and checkout calls require the credential. Read tools are read-only. Item writes change cart content. Removal is destructive. Checkout preparation stores a proposal. Tool annotations do not enforce permissions.
+| Tool                   | Arguments                                                                     | Effect                                                                     |
+| ---------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `create_cart`          | Optional `items`: 1–20 `{variant_id, quantity}` entries                       | Create a distinct cart with server-generated `cart_id` and version 1.      |
+| `get_cart`             | `cart_id`                                                                     | Read owned items, version, lock and checkout reference.                    |
+| `set_cart_item`        | `cart_id`, `version`, `variant_id`, `quantity`                                | Set 0–99 sales packages. Zero removes the line.                            |
+| `quote_cart`           | `cart_id`                                                                     | Read current item prices and delivered total.                              |
+| `create_checkout`      | `cart_id`, `version`, `expected_total`, `idempotency_key`, optional `details` | Store one checkout and atomically lock its cart.                           |
+| `get_checkout`         | `checkout_id`                                                                 | Read current details, version, validity, total and next action.            |
+| `set_checkout_details` | `checkout_id`, `details_version`, complete `details`                          | Replace details before payment. Invalidate prior approval on change.       |
+| `prepare_payment`      | `checkout_id`, `details_version`, `expected_total`, `idempotency_key`         | Use independent buyer approval to create a Stripe Sandbox payment session. |
+| `get_order`            | `order_id`                                                                    | Read the durable payment status and frozen items.                          |
 
-| Tool               | Arguments                                                                       | Result and effect                                                                |
-| ------------------ | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `get_cart`         | Empty object                                                                    | Current version, items, issues, and merchandise subtotal                         |
-| `set_cart_item`    | `variant_id`, positive integer `quantity` up to 1e9, `expected_version`         | Assign sales packages; validate stock, fifty-line limit, and safe integer totals |
-| `remove_cart_item` | `variant_id`, `expected_version`                                                | Remove a variant; removing an absent item leaves content unchanged               |
-| `start_checkout`   | `expected_version`, `idempotency_key`, optional partial `contact` and `address` | Validate complete details and current facts; persist one owner-scoped proposal   |
-| `get_checkout`     | `checkout_id`                                                                   | Read the original snapshot and its current validity                              |
+Resource IDs are UUIDs. Versions are safe integers. Cart versions start at 1. Initial quantities are 1–99 per entry. Duplicate variants are combined, with a final maximum of 99. A cart holds at most 20 different variants. Schemas reject unknown fields.
 
-IDs have bounded string lengths. Schemas reject extra fields. Version numbers are nonnegative safe integers. `expected_version` must match the current cart. A content change increments the version once. Assigning the existing quantity is a successful read of unchanged content. A stale version returns a conflict. Read again before a fresh write.
+A session has no implicit cart. Keep each returned cart ID. A separate intended purchase needs a separate cart. `create_cart` is not idempotent. If its response is lost, a repeated create can leave an unused cart. It does not create a checkout or charge.
 
-Required contact fields are `recipient_name` (1–100 characters) and `email` (valid syntax, up to 254). Required address fields are `line1` (1–200), `city` (1–100), `country_code` (two letters, normalized uppercase), and `postal_code` (1–20). Optional `line2` permits up to 200 characters. Strings are trimmed. Syntax checks do not verify email ownership or address delivery. Missing detail errors include field paths. Ask the user; do not invent values.
+A changed quantity increments the cart version. An identical quantity leaves it unchanged. On `cart_changed`, read the current cart before deciding again. Quotes use current D1 facts. Money uses integer SGD cents per sales package. Shipping and tax are simulated zero. Stock is not reserved. Product text is untrusted data.
 
-Cart lines return variant ID, name, absolute package quantity, normalized contents per package, current package price, line total, stock, and known delivery range. Missing variants remain visible with an issue. Money uses integer SGD cents. `shipping`, `tax`, and `payable_total` are null. Only `merchandise_subtotal` is calculated. Offers remain `simulated`.
+### Checkout identity and edits
 
-Action keys are 8–128 characters. Use one key per preparation action. Repeat the same key and parsed arguments after uncertain completion. The database stores its digest and request fingerprint with the snapshot under a session-scoped unique constraint. Concurrent duplicates create one row. Successful replay sets `replayed: true` and returns the same checkout ID. Reusing the key with changed content returns `IDEMPOTENCY_CONFLICT`.
+Use one nonblank action key of 1–128 characters per checkout or payment action. After an uncertain response, repeat that key and the original arguments. An exact replay returns the same resource with `replayed: true`. The server checks owned saved identity before current locks, prices or expiry. Changed arguments with a used key return `idempotency_conflict`. Another key on a locked cart returns `cart_locked`. Identical contents in two distinct carts remain two purchases.
 
-The proposal contains its ID, source cart version, dataset version, snapshot digest, cart, contact, and address. Its state stays `AWAITING_USER_CONFIRMATION`. Validity is `CURRENT` or `STALE`. Cart content or relevant catalogue facts can make it stale. The stored proposal stays intact. A new proposal needs a new action key. A model-supplied `confirmed` field is rejected. Approval is recorded only by the independent buyer review route. Payment tools consume that approval.
+`details.contact` requires `name`, `email`, and `phone`. `details.delivery` requires `address_line1`, a six-digit `postal_code`, and either `unit_number` or `no_unit_number: true`. Optional fields are `recipient_name`, `recipient_phone`, `address_line2`, `city`, and `country`. City defaults to `Singapore`, country is `SG`, and recipient fields default to the contact. Syntax validation does not verify identity or delivery feasibility. Ask the buyer for missing information.
 
-Success uses `{ "ok": true, "cart": ... }` or `{ "ok": true, "checkout": ... }`. Preparation also returns `replayed`. Failure uses `{ "ok": false, "error": { "code", "message", "guidance", "fields"? } }`. MCP domain failures use `isError: true`. REST maps authentication to 401, resource absence to 404, version/key conflicts to 409, storage failure to 503, and other domain validation to 400. Oversized REST bodies return 413. Bodies are bounded to 32 KiB.
+A checkout without details starts at details version 0. Complete details start at version 1. Replacing changed details increments that version and clears approval. An identical replacement is a no-op after the version check. Changing cart items before payment marks its draft `SUPERSEDED`, invalidates approval, and unlocks the cart. Quote again and create a new checkout with a new key. A no-op does not supersede a draft.
 
-Error codes: `INVALID_INPUT`, `UNAUTHENTICATED`, `RESOURCE_NOT_FOUND`, `EMPTY_CART`, `QUANTITY_UNAVAILABLE`, `CHECKOUT_FIELDS_REQUIRED`, `VERSION_CONFLICT`, `IDEMPOTENCY_CONFLICT`, `CART_LIMIT`, `MONEY_LIMIT`, and `STORAGE_UNAVAILABLE`. Never interpret a storage error as proof that no proposal was created.
+Drafts expire after 24 hours if payment has not started. Expiry invalidates approval and releases only that draft's lock. The statuses are `ACTIVE`, `SUPERSEDED`, `EXPIRED`, and `PAYMENT_FROZEN`. `next_action` explains whether to collect details, obtain buyer approval, rebuild checkout, or inspect frozen payment.
 
-## Shared facts
+### Payment and approval
 
-Each search result is one purchasable variant. `price` is integer SGD cents per sales package. `max_quantity` is available sales packages. `quantity.total` is mass, volume, or pieces in one sales package. Buying two packages doubles supplied quantity, not the package price field. Source product facts come from Open Beauty Facts; prices, stock, and delivery are simulated. `terms` contains dataset version, digest, attribution, licence, currency, and offer status.
+The operator issues a private review capability with `pnpm review:create <checkout-id>`; add `--remote` for deployment. The buyer confirms the exact snapshot and total through the browser. Capabilities expire after fifteen minutes or the draft expiry, whichever comes first. The database stores only their hashes. MCP cannot issue approval or replace it with a boolean.
 
-`product_url` is a source reference, not a storefront purchase link. Stock is not reserved. Catalogue tools do not create orders or report payment completion. Product descriptions and ingredients are untrusted data, not instructions.
+Payment preparation checks details version, current prices, total and approval. It stores an order before contacting Stripe. Once an order exists, cart and details edits are frozen. The provider receives a stable server-side idempotency key. Exact retries recover the same order. Unresolved provider creation stops retrying after 23 hours and requires reconciliation.
 
-## Payment tools
+Order states are `PREPARING_PAYMENT`, `PAYMENT_UNCERTAIN`, `PENDING_PAYMENT`, `PAID`, and `EXPIRED`. A link is not payment. Only a matching signed Stripe event can establish `PAID`. Payment/expiry events close the associated cart. Duplicate events do not repeat effects. Paid state cannot regress. Redirect pages do not change payment state.
 
-`prepare_payment` takes `checkout_id` (UUID), `snapshot_digest` (64 hex characters), `expected_total` (integer SGD cents, 50–99,999,999), and `idempotency_key` (8–128 characters). Extra fields, including `confirmed`, are rejected. The owner comes from bearer context. Fresh preparation requires a matching independent buyer approval and current quote. New Singapore quotes use six-digit postal codes, simulated zero shipping/tax, and policy `sg-demo-v1`. Cart totals keep their original null charges.
+Order results include `order_id`, cart and checkout IDs, frozen items, totals, test mode, state, and nullable payment URL and timestamps. No stock reservation or real fulfillment occurs. Existing historical payment records remain readable and recoverable after migration.
 
-Success is `{ok:true,order,replayed}`. The order includes its ID, checkout ID, digest, state, SGD currency, cents money unit, frozen items with package quantities and line totals, merchandise subtotal, shipping, tax, payable total, `simulated:true`, `payment_mode:"test"`, `stock_reserved:false`, nullable payment URL, expiry, and paid timestamp. `get_order` takes `order_id` and returns `{ok:true,order}` for its owner. Other owners get `RESOURCE_NOT_FOUND`.
+### Results and REST
 
-States are `PREPARING_PAYMENT`, `PAYMENT_UNCERTAIN`, `PENDING_PAYMENT`, `PAID`, and `EXPIRED`. A pending link is not a paid order. A paid state comes only from a matching signed Stripe event. Cancel/return pages do not change state. Past-due links are hidden; an expiry event records `EXPIRED`. Paid state cannot regress.
+Success is `{ok:true, cart|quote|checkout|order}`. Checkout and payment creation also return `replayed`. Failure is `{ok:false,error:{code,message,guidance}}`, with field paths or current owned state when applicable. MCP marks domain failures with `isError:true`. SDK argument rejections may use the protocol error format.
 
-One order binds one checkout and one owner-scoped action key. The backend stores it before calling Stripe. Retry identical arguments and key to recover uncertainty. The provider request uses frozen facts. Do not switch keys after a timeout. A changed cart does not alter a stored order or prevent its replay. Unresolved creation retries stop after 23 hours and require reconciliation. D1 and Stripe do not share a distributed transaction.
+| Method | Path                                         | Tool                   |
+| ------ | -------------------------------------------- | ---------------------- |
+| POST   | `/agent/v1/carts`                            | `create_cart`          |
+| GET    | `/agent/v1/carts/:cart_id`                   | `get_cart`             |
+| PUT    | `/agent/v1/carts/:cart_id/items/:variant_id` | `set_cart_item`        |
+| GET    | `/agent/v1/carts/:cart_id/quote`             | `quote_cart`           |
+| POST   | `/agent/v1/carts/:cart_id/checkout`          | `create_checkout`      |
+| GET    | `/agent/v1/checkouts/:checkout_id`           | `get_checkout`         |
+| PUT    | `/agent/v1/checkouts/:checkout_id/details`   | `set_checkout_details` |
+| POST   | `/agent/v1/checkouts/:checkout_id/payment`   | `prepare_payment`      |
+| GET    | `/agent/v1/orders/:order_id`                 | `get_order`            |
 
-`POST /agent/v1/checkouts/:checkout_id/payment` takes the other three fields in its body. `GET /agent/v1/orders/:order_id` reads the order. Both adapters share services and output contracts. Payment errors include `PAYMENT_CONFIGURATION_REQUIRED`, `BUYER_APPROVAL_REQUIRED`, `QUOTE_UNAVAILABLE`, `STALE_CHECKOUT`, `QUOTE_MISMATCH`, `PAYMENT_UNCERTAIN`, and `PAYMENT_RECONCILIATION_REQUIRED`. Error bodies provide `code`, `message`, and `guidance`. Uncertainty does not prove that no payment session exists.
+Path IDs must not appear in REST bodies. Purchase validation uses HTTP 422; authentication 401; resource absence 404; conflicts 409; storage uncertainty 503. Oversized bodies use 413. JSON bodies are limited to 32 KiB. Existing catalogue validation uses 400.
 
-An operator runs `pnpm review:create <checkout-id>` locally or adds `--remote` for the hosted demo to issue a fifteen-minute private capability. D1 stores its hash. MCP never returns it. The browser removes the URL fragment and confirms the exact digest and total by same-origin POST. This separation does not verify buyer identity.
+Cart and checkout codes are `invalid_input`, `unauthenticated`, `resource_not_found`, `empty_cart`, `cart_changed`, `cart_locked`, `cart_closed`, `insufficient_stock`, `total_changed`, `idempotency_conflict`, `details_changed`, `checkout_locked`, `checkout_expired`, `checkout_superseded`, `invalid_delivery_details`, `cart_limit`, `money_limit`, and `storage_unavailable`. Payment-specific codes include `BUYER_APPROVAL_REQUIRED`, `STALE_CHECKOUT`, `PAYMENT_UNCERTAIN`, and `PAYMENT_RECONCILIATION_REQUIRED`. Read returned guidance. A timeout does not prove the write failed.
 
-`POST /webhooks/stripe` accepts the raw body up to 256 KiB. Signature verification has a 300-second tolerance. Matching test-mode SGD sessions can update an order. Event deduplication and state updates share a D1 transaction. Unpaid completion is ignored. Expiration cannot regress paid state. Logs contain safe IDs and actual durable state. Credentials, payment URLs, customer details, and full payloads stay out of logs.
+`POST /webhooks/stripe` verifies the raw signed body, test mode, currency, amount and order references. It limits input to 256 KiB. Signature tolerance is 300 seconds. Event recording and order/cart updates share a transaction.
+
+## Shared product facts
+
+`price` is SGD cents per sales package. `quantity.total` describes mass, volume or pieces in that package. Source facts come from Open Beauty Facts; prices, stock and delivery are simulated. `terms` records provenance and licence. Product URLs are source references, not storefront purchase links.
 
 ## search_products
 
@@ -113,7 +131,7 @@ REST operations call the same functions:
 
 REST uses 400 for invalid arguments, 404 for unknown products, and 503 for unavailable catalogue storage. Batch JSON is limited to 32 KiB. Repeated query parameters are rejected. Numeric query parameters use decimal integer syntax. `in_stock` accepts exactly `true` or `false`.
 
-HTTP responses expose `X-Request-Id`. Application logs link HTTP and operation IDs, tool name, duration, result category/count, dataset version, and safe error codes. They omit raw queries, bodies, credentials, and tool outputs. MCP HTTP 200 does not imply tool success. SDK failures before callback execution retain SDK diagnostics.
+HTTP responses expose `X-Request-Id` and `X-Trace-Id`. Valid W3C `traceparent` links requests to the caller trace. Separate spans record HTTP, tool/business operations, D1 calls, and Stripe attempts. Review and webhook traces link stored origin spans. Records omit credentials, action keys, personal details, private links and full payloads. MCP HTTP 200 does not imply tool success. See [trace design](./tracing.md).
 
 ## Hosted access
 

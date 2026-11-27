@@ -2,9 +2,9 @@
 
 ## Goal-based evaluation
 
-Spec 07 measures shopping goals with isolated OpenCode and `openai/gpt-6.1-terra`. The client reads the existing local OpenAI provider address and credential. It does not edit normal OpenCode or Codex configuration. Goal-based trials run one at a time. Guided regression uses at most two concurrent clients. The isolated Terra configuration uses low reasoning effort, an 8,192-token output budget, and a 600-second client limit. An invalid goal trial stops the batch. Remaining planned trials stay interrupted.
+Spec 07 measures shopping goals with isolated OpenCode and `openai/gpt-6.1-terra`. The client reads the existing local OpenAI provider address and credential. It does not edit normal OpenCode or Codex configuration. Goal-based trials run one at a time. Guided checkout and payment regression now runs one client at a time. The isolated Terra configuration uses low reasoning effort, an 8,192-token output budget, and a 600-second client limit. An invalid goal trial stops the batch. Remaining planned trials stay interrupted.
 
-On Windows, set `$env:PYTHONUTF8='1'` in the evaluation terminal before running Python commands. Start the local Worker with the evaluation seed. Set `SHOPAGENT_EVAL_CLIENT=opencode` and `SHOPAGENT_EVAL_MODEL=openai/gpt-6.1-terra` in the evaluation process. Run `pnpm eval:goal`. Fourteen goals run three times. Setup, expected facts and fault schedules stay outside the effective agent input. The same ten shopping tools and public reader are available in every trial.
+On Windows, set `$env:PYTHONUTF8='1'` in the evaluation terminal before running Python commands. Start the local Worker with the evaluation seed. Set `SHOPAGENT_EVAL_CLIENT=opencode` and `SHOPAGENT_EVAL_MODEL=openai/gpt-6.1-terra` in the evaluation process. Run `pnpm eval:goal`. Fourteen goals run three times. Setup, expected facts and fault schedules stay outside the effective agent input. The current twelve shopping tools and public reader are available in every trial.
 
 The six reserved cases remain under ignored `.local/spec07/holdout/tasks.json`. Their public digest and authorship are in [the holdout manifest](../specs/07-real-world-agent-evaluations/holdout-manifest.json). The same author knows both sets. This is a set reserved from tuning, not an independently authored test. After development, freeze its candidate manifest. Run `pnpm eval:goal --set holdout --candidate .local/spec07/<development-batch>/candidate.json`. The runner rejects a changed candidate.
 
@@ -84,7 +84,7 @@ The scorer checks actual calls, current cart, owner-scoped stored snapshots, fix
 
 The checkout answer is a cart summary. Its amount fields come from the current cart object. A checkout's separate `payment_quote` belongs to buyer review and payment preparation. It does not replace `cart.payable_total`. The answer schema names these sources explicitly.
 
-The fixed tasks explicitly authorize cart removal. The runner sets the local `shopagent.remove_cart_item` tool to `approval_mode = "approve"` only in each evaluation process. Its destructive annotation remains true. This uses the documented [per-tool Codex approval setting](https://developers.openai.com/codex/config-reference/). Shell and delegation remain disabled. Other MCP servers are absent. Normal client configuration is unchanged. Without this local test grant, noninteractive Codex rejects removal before it reaches the server.
+The fixed tasks explicitly authorize cart removal. The current contract removes a line with `set_cart_item` and `quantity: 0`. The isolated client permits the connected shopping tools. Shell and delegation remain disabled. Normal client configuration stays unchanged.
 
 Raw prompts, controlled contact details, client output, and full traces stay under ignored `.local/checkout-evals/`. Publish only sanitized evidence under Spec 03. Record model/client versions, revision, task/schema digests, faults, timing, database counts, and scores. Keep all failed attempts visible. A fixed small suite does not establish production reliability.
 
@@ -107,3 +107,24 @@ The isolated client has two MCP connections. `shopagent` connects directly to th
 The scorer checks successful HTTP bodies, their hashes, observed client reads, guide and interface links, feed continuation, unique variant count, licence and simulated-offer terms, matching MCP facts, and the final structured answer. Writes and false paid or reserved claims fail. Deterministic scorer and reader tests run in `pnpm check`.
 
 Private bodies, calls, timings, answers, model, client version, configuration hashes, and task/schema/scorer digests are saved under ignored `.local/discovery-evals/`. Normal Codex configuration stays unchanged. Publish only sanitized evidence in Spec 06. Run the existing catalogue, checkout, payment, and hosted gates as separate regressions.
+
+## Purchase lifecycle evaluation
+
+Run `pnpm eval:lifecycle` after starting the local Worker. Capture its UTF-8 console output at `.local/spec08/worker.log`. Use the existing local OpenCode provider through these process-only settings:
+
+```powershell
+$env:SHOPAGENT_EVAL_CLIENT = 'opencode'
+$env:SHOPAGENT_EVAL_MODEL = 'openai/gpt-6.1-terra'
+pnpm eval:lifecycle
+python scripts/run-lifecycle-evals.py --set holdout --candidate .local/spec08/development-<timestamp>/candidate.json
+```
+
+Eight public development goals run three times each. Four private reserved goals run three times each. The reserved source file is `.local/spec08/holdout/tasks.json`; its frozen hash is committed in Spec08. Same-author reserved cases are not an independent benchmark. The process runs one client at a time. It preserves normal client configuration.
+
+Goals cover quantity changes, checkout preparation, missing details, committed response loss, concurrent edits, delivery revisions, superseded drafts, independent repeated purchases, ownership and payment recovery. Prompts contain buyer goals and synthetic context. They do not receive grader conditions or required tool sequences.
+
+The test proxy drops selected successful acknowledgements after the Worker commits. It records the successful server result separately from the uncertain client result. Competing changes use real REST requests. Approval uses an independent operator capability and exact server quote. The agent never receives review credentials and never submits payment.
+
+The grader queries actual D1 rows. It checks cart contents, checkout counts and status, preserved concurrent details, approved pending orders, totals and returned resource IDs. A separate trace checker verifies unique spans, parent links, completed timing, each forwarded Worker attempt and D1 spans. A failed or absent external client run is invalid, not a pass. Interrupted batches remain in `.local`.
+
+Reports and raw events stay in `.local/spec08`. Commit only redacted summaries and selected trace spans. Current results belong to Spec08; prior Spec results remain historical. The existing catalogue, guided checkout/payment and goal runners remain regression tools for their stated task sets.

@@ -33,13 +33,13 @@ Optional `limit` accepts 1–20 and defaults to 20. Keep the same limit across p
 ## Complete a shopping task
 
 1. Use `search_products` for filters and bounded pages. Use `search_products_batch` for independent list items. Use `get_product` for a returned product ID, slug, or SKU. Do not invent identifiers or infer missing ingredients.
-2. Use `get_cart` to read the owned cart and current version. Use `set_cart_item` to set an absolute number of sales packages. Use `remove_cart_item` to remove one variant. Send the observed `expected_version`. A version conflict requires a fresh cart read and a new decision.
-3. Collect the contact and Singapore delivery fields specified by the tool. Call `start_checkout` with the observed cart version and one action-specific `idempotency_key`. Read `get_checkout` to check its validity and exact payment quote. A proposal is not approval or payment.
-4. Ask the operator to run `pnpm review:create <checkout-id> --remote`. The operator delivers the private fifteen-minute review link to the buyer outside the agent channel. The buyer opens it, checks the exact quote, and confirms. MCP cannot issue this capability or replace buyer confirmation with a boolean argument.
-5. Call `prepare_payment` with the checkout ID, snapshot digest, quoted total, and a payment action key. Return its hosted Stripe Sandbox link to the buyer. A `PENDING_PAYMENT` result means payment is still required. The agent must not submit payment.
+2. Call `create_cart` for a new purchase. Keep its returned `cart_id`. Read it with `get_cart`. Set absolute package quantities with `set_cart_item`, supplying its current `version`. Quantity zero removes a line. On a conflict, read again before deciding.
+3. Read `quote_cart`. Call `create_checkout` with the cart ID, version, quoted total, action key and buyer-supplied details. Read the returned checkout. Use `set_checkout_details` to complete or edit delivery details. A changed cart supersedes its draft; quote again before a new checkout.
+4. Ask the operator to run `pnpm review:create <checkout-id> --remote`. The operator sends the private review link to the buyer outside the agent channel. The buyer confirms the exact details and amount. MCP cannot grant this approval.
+5. Call `prepare_payment` with checkout ID, details version, quoted total and a payment action key. Return the Stripe Sandbox link. `PENDING_PAYMENT` still requires payment. Do not submit payment.
 6. The buyer completes a Stripe test payment. The backend verifies the signed webhook. Use `get_order` to read the owned order. Only its durable `PAID` state establishes verified test payment. A link, browser return, or client timeout does not establish payment.
 
-All ten tools are defined in the [tool reference](./tools.md). That reference is the source for argument names, output fields, errors, and REST mappings. See [deployment](./deployment.md) for operator and webhook setup.
+All twelve tools are defined in the [tool reference](./tools.md). That reference is the source for argument names, output fields, errors, and REST mappings. See [deployment](./deployment.md) for operator and webhook setup.
 
 ## Recover from errors
 
@@ -48,5 +48,3 @@ Read `error.code` and `error.guidance`. Missing fields need clarification. A sta
 After uncertain checkout or payment completion, repeat the original arguments with the original action key. Do not create a new key to bypass a timeout. A changed request with the same key returns a conflict. Payment uncertainty can require reconciliation. Never report that a timed-out request definitely failed.
 
 The demo reserves no stock. It does not fulfill shipments or move real money. Public catalogue reads grant no cart, checkout, approval, or order access.
-
-The stored proposal state remains `AWAITING_USER_CONFIRMATION`. It is not the status of the separate buyer approval record. `prepare_payment` checks that record and returns `BUYER_APPROVAL_REQUIRED` when approval is missing. Do not infer approval from the proposal state.

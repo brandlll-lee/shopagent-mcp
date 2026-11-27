@@ -1,4 +1,5 @@
 """Run frozen discovery tasks against published HTTP and authenticated MCP."""
+import argparse
 import concurrent.futures
 import datetime
 import hashlib
@@ -79,8 +80,11 @@ def run(task, repetition):
 
 
 if __name__ == "__main__":
-    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
-        futures = [executor.submit(run, task, repetition) for repetition in range(1, 4) for task in tasks]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repetitions", type=int, default=3)
+    args = parser.parse_args()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
+        futures = [executor.submit(run, task, repetition) for repetition in range(1, args.repetitions + 1) for task in tasks]
         results = [future.result() for future in futures]
     after = hashlib.sha256(config_path.read_bytes()).hexdigest()
     report = {"executed_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(), "model": model, "reasoning_effort": "provider_default" if model == "deepseek/deepseek-flash" else "low", "client": client_version(command), "origin": origin, "transport": "public HTTPS reader and direct authenticated HTTPS MCP", "task_sha256": hashlib.sha256((ROOT / "evals/discovery-tasks.json").read_bytes()).hexdigest(), "schema_sha256": hashlib.sha256((ROOT / "evals/discovery-answer.schema.json").read_bytes()).hexdigest(), "scorer_sha256": hashlib.sha256((ROOT / "evals/discovery_scorer.py").read_bytes()).hexdigest(), "config_sha256_before": before, "config_sha256_after": after, "config_unchanged": before == after, "attempts": len(results), "passed": sum(r["pass"] for r in results), "infrastructure_failures": sum(bool(r.get("infrastructure_error")) for r in results), "results": results}
