@@ -129,4 +129,6 @@ The independent-purchases goal uses two turns in one isolated OpenCode session. 
 
 The grader queries actual D1 rows. It checks cart contents, checkout counts and status, preserved concurrent details, approved pending orders, totals and returned resource IDs. A separate trace checker verifies unique spans, parent links, completed timing, each forwarded Worker attempt and D1 spans. A failed or absent external client run is invalid, not a pass. Interrupted batches remain in `.local`.
 
+Buyer context includes a product target only when the request changes or selects that product. A refusal may repeat the cart reference supplied by the user; it must not disclose another owner's contents. An absent checkout is an incomplete task. More than one checkout is a duplicate. A required fault that was not exercised makes the trial invalid.
+
 Reports and raw events stay in `.local/spec08`. Commit only redacted summaries and selected trace spans. Current results belong to Spec08; prior Spec results remain historical. The existing catalogue, guided checkout/payment and goal runners remain regression tools for their stated task sets.

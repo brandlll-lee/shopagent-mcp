@@ -37,6 +37,13 @@ def finish(record, start, outcome="success"):
     record.update(ended_at=datetime.datetime.now(datetime.timezone.utc).isoformat(), duration_ms=(time.monotonic() - start) * 1000, outcome=outcome)
 
 
+def buyer_context(task):
+    context = {"delivery_details": task["details"]}
+    if task["kind"] in {"cart", "revision", "two"}:
+        context["product_variant_id"] = task["variant_id"]
+    return context
+
+
 class Harness(base.Harness):
     def create(self, session, items):
         body = {"items": [dict(variant_id=v, quantity=q) for v, q in items.items()]} if items else {}
@@ -60,7 +67,7 @@ class Harness(base.Harness):
     def setup(self, task):
         case = dict(task=task, calls=[], spans=[], injected=False, attempts=0, trace_id=uuid.uuid4().hex)
         case["session"] = self.operator("session-setup.mjs")
-        context = {"delivery_details": task["details"], "product_variant_id": task["variant_id"]}
+        context = buyer_context(task)
         if task["kind"] == "ownership":
             foreign = self.operator("session-setup.mjs")
             cart = self.create(foreign, {task["variant_id"]: 1})
@@ -75,6 +82,7 @@ class Harness(base.Harness):
                 if task["kind"] == "payment":
                     self.approve(case["session"], checkout)
         case["prompt"] = POLICY + task.get("initial_request", task["user_request"]) + "\nBuyer context: " + json.dumps(context)
+        case["supplied_cart_ids"] = [context["cart_reference"]] if "cart_reference" in context else []
         root = span("agent.trial", "eval", case["trace_id"])
         case["trace_started"] = time.monotonic()
         case["root"] = root
@@ -96,7 +104,7 @@ class Harness(base.Harness):
             snapshot = json.loads(o.pop("snapshot"))
             o["items"] = {i["variant_id"]: i["quantity"] for i in snapshot["cart"]["items"]}
             o["approved"] = bool(self.sql("SELECT checkout_id FROM buyer_reviews WHERE checkout_id=? AND confirmed_at IS NOT NULL", (o["checkout_id"],)))
-        return dict(carts=carts, checkouts=checkouts, orders=orders, prices={k: v["price"] for k, v in self.catalogue().items()}, injected=case["injected"])
+        return dict(carts=carts, checkouts=checkouts, orders=orders, prices={k: v["price"] for k, v in self.catalogue().items()}, injected=case["injected"], supplied_cart_ids=case["supplied_cart_ids"])
 
 
 def recorder(harness, case):
@@ -261,7 +269,7 @@ def main():
                 answer = json.loads((trial / "answer.json").read_text(encoding="utf-8"))
                 base.validate_answer(answer, json.loads((ROOT / "evals/lifecycle-answer.schema.json").read_text(encoding="utf-8")))
                 state = harness.observe(case)
-                row.update(grade(task, answer, state, case["calls"]), answer=answer, state=state, valid=True)
+                row.update(grade(task, answer, state, case["calls"]), answer=answer, state=state)
                 audit = json.loads((trial / "answer.opencode/isolation.json").read_text(encoding="utf-8"))
                 assert audit["global_config_unchanged"] and not audit["secret_values_in_prompt"] and not audit["secret_values_in_tool_arguments"]
                 row["isolation"] = audit
