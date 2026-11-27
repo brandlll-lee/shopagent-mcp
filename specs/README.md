@@ -50,7 +50,7 @@ Spec [07](./07-real-world-agent-evaluations/spec.md) implements goal-based shopp
 
 Spec [08](./08-purchase-lifecycle/spec.md) delivers independent carts, durable checkout identity, cart locks, checkout revisions, twelve shopping tools, and end-to-end traces. See its [design](./08-purchase-lifecycle/design.md), [research](./08-purchase-lifecycle/research.md), and [status](./08-purchase-lifecycle/status.md).
 
-Spec [09](./09-shopping-cli/spec.md) drafts a thin shopping CLI over the existing REST API and paired CLI/MCP evaluation coverage. See its [design](./09-shopping-cli/design.md), [research](./09-shopping-cli/research.md), and [status](./09-shopping-cli/status.md). Implementation has not started.
+Spec [09](./09-shopping-cli/spec.md) delivers a thin shopping CLI over the existing REST API and paired CLI/MCP evaluation coverage. See its [design](./09-shopping-cli/design.md), [research](./09-shopping-cli/research.md), [evidence](./09-shopping-cli/evidence.md), and [status](./09-shopping-cli/status.md).
 
 Major changes include new capabilities, tool contract changes, business rule changes, and changes to data models, permissions, or payments. Continue to use the same Spec for follow-up commits within that change. Use a new number for an independent major change.
 

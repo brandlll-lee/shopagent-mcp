@@ -1,6 +1,6 @@
 {
   "files": {
-    "cli\\bin\\shopagent.mjs": "f49f7dcfeb289811e20995f434eda59fea3d737d9dfbf0905c4aa911c9b332f5",
+    "cli\\bin\\shopagent.mjs": "78022972479f4c13c4ace7ed1c57feaff1f5c23dcd93c494885dff50cc9fd70c",
     "cli\\package.json": "f9733890d7b846a587ccd4ceff6810497e544b0d24c0552961ea65dc79073d55",
     "cli\\test\\cli.test.mjs": "5f3bf5802592a09cf0be69e43f52299368d0a33f2119131086648e996da460dc",
     "evals\\checkout_scorer.py": "41a9aa730b31c2f92f1d05cedcfbb44005ba6ee8970a36d641f0dbdfb77fca81",
@@ -61,7 +61,7 @@
     "src\\http\\json-body.ts": "48ef7a1e43f9581995d21f250c0936fabc60e684ab8e0a47dee3f16866fb4e9e",
     "src\\index.test.ts": "c9c32bc6fef9e5170657485c1f27b0c5fccbb81b1e608da3508260adc936fa0e",
     "src\\index.ts": "c88ab1a48a1d4d5a6f1ac058c4bba49d56af42c758040f30ed4fc90aac5384d0",
-    "src\\mcp\\server.ts": "a45040310dd8b85edbceb491d65dced39ced8f8f4165610cd7f801c08529b996",
+    "src\\mcp\\server.ts": "962fb4beb4900d5798d8c911ebffa5b7c389f2114f86f8099269668e97b78f19",
     "src\\payment\\contracts.ts": "d50a958107d0e5ee0afa02bd3f717cb73593b9393caa8bb5f8216d39cc5f7f7b",
     "src\\payment\\http.ts": "d091b1e6c7e32e17f94d97884e34c22f0238850f2f2848bf4edb21b8d2fc87c3",
     "src\\payment\\review.ts": "600924624c285914d20123ec980b6b4f10c0211218f64a70248a0c6fdbea734b",

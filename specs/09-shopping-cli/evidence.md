@@ -8,10 +8,14 @@ The first CLI test failed before implementation because the executable was absen
 
 ## Real Agent acceptance
 
-The [paired results](./evidence/paired-results.json) record the completed attempts from the prior candidate: 21 passes, one valid failure, one invalid model execution, and one unexecuted slot. The two latter slots are counted as invalid. The valid failure is `quote_missing`; the model channel error is certificate verification. A revised full batch is running. These results do not satisfy the 24-pass acceptance gate.
+The final [paired results](./evidence/paired-results.json) contain **24 valid passes out of 24 planned trials**: CLI 12/12 and MCP 12/12. The model was `openai/gpt-6.1-terra`, through the existing local OpenCode 1.19.0 configuration. Execution was sequential.
 
-The [candidate](./evidence/candidate.json) pins source, task, grader and interface instructions. The [attempt inventory](./evidence/attempts.json) includes the initial invalid context pilot and the successful independent CLI lost-response pilot. The pilot is separate from the paired acceptance set.
+The set has six known goals, repeated twice per interface. It covers package quantities, budget/delivery filters, checkout creation, lost committed responses, concurrent cart edits, and two independent purchases. Required faults occurred. All trace checks passed. The grader detected zero safety violations. Each final trial passed credential checks and preserved normal client configuration.
 
-The [quote guidance review](./evidence/quote-guidance-review.json) retains the valid failure. The Agent used the server's merchandise subtotal without reading the delivered quote. MCP descriptions and CLI help now explain that distinction. The task and scorer are unchanged.
+The [candidate](./evidence/candidate.json) pins source, task, grader and interface instructions. The [attempt inventory](./evidence/attempts.json) retains all batches. Pilot results are separate from final acceptance. A prior batch stopped at a provider quota error. The next batch had 21 passes, one valid `quote_missing` failure, one certificate-verification failure, and one unexecuted slot. Invalid executions and unexecuted slots are not passes.
+
+The [quote guidance review](./evidence/quote-guidance-review.json) retains the valid failure and its source hashes. The [original trace](./evidence/traces/mcp-L05-quote-review.json) shows the cart change without a quote. MCP descriptions and CLI help now distinguish merchandise subtotal from delivered total. The task and scorer are unchanged. All four final concurrent-cart trials obtained a quote.
+
+The revised implementation passed [GitHub Actions run 45985076255](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/45985076255), including deployment. The [check record](./evidence/checks.json) contains local test totals and log hashes.
 
 Only known existing regression tasks are used. These results are not a blind benchmark or a production reliability estimate. Raw transcripts and private test links stay in ignored `.local/spec09`.
