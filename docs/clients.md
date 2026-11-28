@@ -99,3 +99,15 @@ Remote REST uses the same Authorization header. Buyer review stays outside MCP. 
 ## Shopping CLI
 
 The dedicated `shopagent` CLI calls REST, independently of an Agent runtime. Start with `pnpm cli --help`. It uses the existing invitation and independent buyer-review flow. See [CLI installation and commands](./cli.md).
+
+## Operator access
+
+Ask the repository maintainer for a private invitation. The operator runs `pnpm session:create --remote`. The invitation expires after 24 hours. Store it in `SHOPAGENT_SESSION_TOKEN`; keep it out of URLs and prompts. Public documentation does not issue tokens.
+
+## OpenCode
+
+The evaluation runner uses the installed OpenCode client and the existing provider configuration. It starts a separate process with isolated configuration directories and passes MCP credentials through environment variables. Run `pnpm eval:cli` for the recorded task suite. See [evaluation setup](../evals/README.md).
+
+## Cursor
+
+Use the remote MCP URL above with a private Authorization header. Follow [Cursor MCP configuration](https://cursor.com/docs/context/mcp). Cursor has not been included in this project's recorded client acceptance. Keep any local MCP configuration containing a token outside Git.

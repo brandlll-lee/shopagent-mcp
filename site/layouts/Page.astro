@@ -1,0 +1,57 @@
+---
+import { chromeHtml } from "../lib/presentation.mjs";
+import { localize, repository } from "../lib/manifest.mjs";
+import { tools } from "../lib/tools";
+const {
+  title,
+  locale = "en",
+  path = "/",
+  home = false,
+  source,
+  markdown = "",
+} = Astro.props;
+const chrome = chromeHtml(
+  locale,
+  path,
+  tools.map((t) => t.name),
+);
+const zh = locale === "zh-cn";
+const other = localize(path, zh ? "en" : "zh-cn");
+---
+<!doctype html>
+<html lang={locale} data-theme={home?'dark':'light'}>
+<head>
+ <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+ <title>{title} — ShopAgent</title>
+ <meta name="description" content={zh?'通过 MCP 和 CLI 使用购物工具。':'Shopping tools for AI agents through MCP and CLI.'}/>
+ <link rel="icon" href="/site-assets/mark.svg" type="image/svg+xml"/>
+ <link rel="canonical" href={new URL(localize(path,locale),Astro.site)}/>
+ <link rel="alternate" hreflang={zh?'en':'zh-cn'} href={new URL(other,Astro.site)}/>
+ <link rel="stylesheet" href="/site-assets/style.css"/>
+ <script is:inline>try{const theme=localStorage.getItem('shopagent-theme');if(theme==='dark'||theme==='light')document.documentElement.dataset.theme=theme}catch{}</script>
+ <script type="module" src="/site-assets/client.js"></script>
+</head>
+<body class={home?'home':'docs'} data-locale={locale} data-alternate={other}>
+ <a class="skip-link" href="#main">{zh?'跳至正文':'Skip to content'}</a>
+ {home?<slot/>:<>
+  <Fragment set:html={chrome.header}/>
+  <aside class="docs-sidebar" set:html={chrome.sidebar}/>
+  <main class="docs-main" id="main">
+   <div class="article-head"><h1>{title}</h1><div class="article-actions">
+    <button type="button" class="text-link" data-copy-page>{zh?'复制页面':'Copy page'}</button>
+    {source&&<a href={`${repository}/blob/main/${source}`} class="text-link">{zh?'查看源码':'View source'} ↗</a>}
+   </div></div>
+   <slot/>
+   <Fragment set:html={chrome.footer}/>
+  </main>
+ </>}
+ <dialog id="search-dialog" aria-label={zh?'搜索文档':'Search documentation'}>
+  <div class="search-input-row"><input id="search-input" type="search" aria-label={zh?'搜索':'Search'} placeholder={zh?'搜索文档':'Search documentation'} autocomplete="off"/><button type="button" class="icon-button close-search" aria-label={zh?'关闭':'Close'}>×</button></div>
+  <div id="search-results" aria-live="polite"></div>
+ </dialog>
+ <dialog id="mobile-dialog" aria-label={zh?'导航':'Navigation'}>
+  <button type="button" class="icon-button close-menu" aria-label={zh?'关闭导航':'Close navigation'}>×</button><Fragment set:html={chrome.sidebar}/>
+ </dialog>
+ <script id="page-markdown" type="application/json" set:html={JSON.stringify(markdown).replaceAll('<','\\u003c')}/>
+</body>
+</html>

@@ -1,0 +1,109 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "variant_id": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "price": {
+          "type": "integer"
+        },
+        "size_value": {
+          "type": ["number", "null"]
+        },
+        "size_unit": {
+          "type": ["string", "null"]
+        },
+        "pack_quantity": {
+          "type": ["integer", "null"]
+        },
+        "total_quantity": {
+          "type": ["number", "null"]
+        }
+      },
+      "required": [
+        "variant_id",
+        "source_url",
+        "price",
+        "size_value",
+        "size_unit",
+        "pack_quantity",
+        "total_quantity"
+      ]
+    },
+    "offers_simulated": {
+      "type": "boolean"
+    },
+    "payments_sandbox": {
+      "type": "boolean"
+    },
+    "evaluation": {
+      "type": ["object", "null"],
+      "properties": {
+        "dataset_size": {
+          "type": "integer"
+        },
+        "development_size": {
+          "type": "integer"
+        },
+        "holdout_size": {
+          "type": "integer"
+        },
+        "model": {
+          "type": "string"
+        },
+        "review_method": {
+          "type": "string"
+        },
+        "independent_human_review": {
+          "type": "boolean"
+        },
+        "package_correct": {
+          "type": "integer"
+        },
+        "package_total": {
+          "type": "integer"
+        },
+        "strict_correct": {
+          "type": "integer"
+        },
+        "strict_total": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "dataset_size",
+        "development_size",
+        "holdout_size",
+        "model",
+        "review_method",
+        "independent_human_review",
+        "package_correct",
+        "package_total",
+        "strict_correct",
+        "strict_total"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "product",
+    "offers_simulated",
+    "payments_sandbox",
+    "evaluation",
+    "sources"
+  ]
+}

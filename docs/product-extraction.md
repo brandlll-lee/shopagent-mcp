@@ -49,15 +49,3 @@ For each field, precision is `correct_known / predicted_known`. Correct known co
 The original and corrected parsers only compete on package extraction. Their unsupported ingredient, category, attribute, and claim fields are not scored as correct. The report separates first output from final output after correction. Review edits do not increase the model's score.
 
 See [Spec 10 status](../specs/10-product-extraction/status.md) for the measured results and limits.
-
-## 中文操作说明
-
-运行 `pnpm catalog:extract development`，模型会读取公开原文并提取标准字段。程序校验格式、数值和原文引用。校验失败时，最多允许模型纠正两次。网络失败会停止，已完成的商品可以续跑。
-
-参考答案与发布审核分开。先运行 `pnpm catalog:review reference`，只看原文填写并冻结参考答案。再运行保留集和评分。之后运行 `pnpm catalog:review publication`，检查模型候选，修正错误并导出审核结果。
-
-审核记录明确区分真人审核和 AI 辅助审核。本次由用户授权 AI 协助逐条审核，不能称为独立真人金标准。
-
-`pnpm catalog:publish` 校验全部 100 条决定后写入本地 D1。`pnpm catalog:release` 可重放已提交的审核版本。现有价格、库存、配送条件和订单快照保持不变。新商品使用模拟报价。
-
-完整匹配分数比较六个字段。文字较长、同义表达或遗漏信息都可能导致不匹配。因此，完整匹配分数不等于人工判断的语义准确率。人工修正后的数据不会算成模型原本答对。

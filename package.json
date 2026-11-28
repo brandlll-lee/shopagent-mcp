@@ -10,15 +10,15 @@
     "pnpm": "10.20.0"
   },
   "scripts": {
-    "dev": "wrangler dev --local --ip 127.0.0.1 --port 8787",
+    "dev": "pnpm site:build && wrangler dev --local --ip 127.0.0.1 --port 8787",
     "format:check": "biome format .",
     "lint": "biome lint --error-on-warnings .",
     "types": "wrangler types worker-configuration.d.ts",
     "typecheck": "pnpm types && tsc --noEmit",
     "test": "vitest run",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm test:evals && pnpm test:operators && pnpm test:cli && pnpm test:cli-package && pnpm test:extraction",
+    "check": "pnpm site:build && pnpm site:check && pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm test:evals && pnpm test:operators && pnpm test:cli && pnpm test:cli-package && pnpm test:extraction",
     "test:evals": "python -m unittest discover -s evals -p test_*.py",
-    "build": "wrangler deploy --dry-run --outdir dist",
+    "build": "pnpm site:build && wrangler deploy --dry-run --outdir dist",
     "inspect": "mcp-inspector",
     "catalog:prepare": "node --experimental-strip-types scripts/catalog-seed.mjs",
     "db:migrate": "wrangler d1 migrations apply shopagent-catalog --local",
@@ -47,7 +47,11 @@
     "catalog:publish": "node --experimental-strip-types scripts/publish-catalog.mjs",
     "test:extraction": "node --experimental-strip-types --test scripts/extract-catalog.test.mjs scripts/catalog-review.test.mjs scripts/extraction-scorer.test.mjs",
     "eval:extraction": "node --experimental-strip-types scripts/extraction-scorer.mjs",
-    "catalog:release": "node --experimental-strip-types scripts/publish-catalog.mjs --release"
+    "catalog:release": "node --experimental-strip-types scripts/publish-catalog.mjs --release",
+    "site:dev": "astro dev --root site",
+    "site:build": "astro build --root site && node scripts/site-check.mjs",
+    "site:check": "node --test scripts/site.test.mjs",
+    "eval:site": "python scripts/run-site-evals.py"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",
@@ -55,11 +59,13 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@astrojs/markdown-remark": "7.3.10",
     "@biomejs/biome": "2.6.9",
     "@cloudflare/vitest-plugin": "1.9.2",
     "@modelcontextprotocol/client": "2.4.0",
     "@modelcontextprotocol/inspector": "2.16.0",
     "@types/node": "22.20.6",
+    "astro": "7.4.13",
     "typescript": "7.0.2",
     "vitest": "5.1.1",
     "wrangler": "4.168.0"

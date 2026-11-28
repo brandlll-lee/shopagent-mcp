@@ -1,0 +1,10 @@
+[
+  {
+    "id": "find-product",
+    "prompt": "Find an in-stock shampoo for at most SGD 15 that can arrive within four working days. Report its source, package, price, and whether the sales conditions and payment are simulated."
+  },
+  {
+    "id": "extraction-evidence",
+    "prompt": "Find the published product-extraction evaluation. Report its dataset size, split, model, review method, package score, and strict six-field score. Then read a product detail through the assigned shopping interface. Report its source and package fields."
+  }
+]

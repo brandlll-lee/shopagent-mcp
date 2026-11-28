@@ -73,3 +73,11 @@ The deployment job first publishes a short maintenance response with HTTP 503 an
 If migration or application deployment fails, requests remain paused. Repair the failing step and rerun CI. Do not publish the old application over an incompatible migrated schema. Spec08 keeps a private pre-migration backup of the affected tables and records their financial row counts before and after deployment.
 
 The catalogue release updates product facts and search entries together. Existing offer amounts and order snapshots remain stored. A draft can become stale when its current product facts change. Read it again and rebuild it when the server requests a refresh.
+
+## Website assets
+
+`pnpm site:build` compiles English and Chinese Markdown into `site/dist/`. The Worker serves these assets after the host and origin check. Public pages do not query D1. Business routes retain their existing handlers.
+
+`pnpm dev` builds the site before starting the local Worker. `pnpm site:dev` runs the standalone page preview. `pnpm site:check` tests link mapping, search, and copy logic. `pnpm check` also builds and validates all published routes.
+
+The production origin serves `/`, `/docs/`, `/zh-cn/docs/`, and `/mcp`. GitHub Actions builds the site before deployment and verifies public pages and shopping behavior afterward. Worker requests and D1 use the current account quotas. Check usage before increasing traffic or changing the account plan.

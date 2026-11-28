@@ -9,3 +9,6 @@ coverage/
 .local/
 *.log
 __pycache__/
+
+site/dist/
+site/.astro/

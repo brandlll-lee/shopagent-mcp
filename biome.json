@@ -6,9 +6,20 @@
       "!worker-configuration.d.ts",
       "!dist",
       "!.wrangler",
-      "!.local"
+      "!.local",
+      "!site/dist",
+      "!site/.astro"
     ]
   },
-  "formatter": { "indentStyle": "space" },
-  "linter": { "rules": { "preset": "recommended" } }
+  "formatter": {
+    "indentStyle": "space"
+  },
+  "linter": {
+    "rules": {
+      "preset": "recommended"
+    }
+  },
+  "html": {
+    "experimentalFullSupportEnabled": true
+  }
 }

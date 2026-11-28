@@ -23,9 +23,9 @@ assert.match(
 const text = await discovery.text();
 assert.ok(text.includes(`${origin}/mcp`));
 assert.ok(text.includes(`${origin}/products.json`));
-const links = [
-  ...text.matchAll(/\]\((https:\/\/raw\.githubusercontent\.com\/[^)]+)\)/g),
-].map((match) => match[1]);
+const links = [...text.matchAll(/\]\((https:\/\/[^)]+\/docs\/[^)]+)\)/g)].map(
+  (match) => match[1],
+);
 assert.equal(links.length, 4);
 for (const link of links) {
   const response = await fetch(link);

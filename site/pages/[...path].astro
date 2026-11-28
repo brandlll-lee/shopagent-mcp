@@ -1,0 +1,97 @@
+---
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import Page from "../layouts/Page.astro";
+import { homeHtml } from "../lib/presentation.mjs";
+import { pageManifest, sourceFor, localize } from "../lib/manifest.mjs";
+import { tools } from "../lib/tools";
+const modules = import.meta.glob("../../docs/**/*.md", { eager: true });
+const data = import.meta.glob("../../data/README.md", { eager: true });
+export function getStaticPaths() {
+  return ["en", "zh-cn"].flatMap((locale) => [
+    {
+      params: { path: locale === "en" ? undefined : "zh-cn" },
+      props: {
+        locale,
+        home: true,
+        path: "/",
+        title: "Shopping tools for AI agents",
+      },
+    },
+    ...pageManifest.map((page) => ({
+      params: { path: localize(page.path, locale).slice(1, -1) },
+      props: {
+        locale,
+        home: false,
+        path: page.path,
+        title: locale === "en" ? page.title : page.zh,
+        source: sourceFor(page, locale),
+      },
+    })),
+    ...tools.map((tool) => ({
+      params: {
+        path: localize("/docs/tools/" + tool.name + "/", locale).slice(1, -1),
+      },
+      props: {
+        locale,
+        home: false,
+        path: "/docs/tools/" + tool.name + "/",
+        title: tool.name,
+        source: locale === "en" ? "docs/tools.md" : "docs/zh-cn/tools.md",
+        tool,
+      },
+    })),
+  ]);
+}
+const { locale, home, path, title, source, tool } = Astro.props;
+const mod = source
+  ? modules["../../" + source] || data["../../" + source]
+  : null;
+if (source && !mod) throw Error(`Missing Markdown source ${source}`);
+const Content = mod?.Content;
+const markdown = source ? readFileSync(resolve(source), "utf8") : "";
+const zh = locale === "zh-cn";
+function format(value) {
+  return JSON.stringify(value, null, 2);
+}
+function fieldType(property) {
+  return (
+    property.type ||
+    (property.anyOf ? "union" : property.enum ? "enum" : "object")
+  );
+}
+function fieldRules(property) {
+  return Object.entries(property)
+    .filter(([key]) =>
+      [
+        "default",
+        "minimum",
+        "maximum",
+        "minLength",
+        "maxLength",
+        "minItems",
+        "maxItems",
+        "format",
+        "enum",
+      ].includes(key),
+    )
+    .map(([key, value]) => key + ": " + JSON.stringify(value))
+    .join(" · ");
+}
+---
+<Page {...{locale,home,path,title,source,markdown}}>
+ {home?<Fragment set:html={homeHtml(locale)}/>:tool?<section class="reference-grid">
+  <div class="reference-description">
+   <p>{tool.description}</p><p>{zh?'远程调用需要邀请凭证。资源权限由该凭证决定。':'Remote calls require an invitation. The credential determines resource ownership.'}</p>
+   <h2 id="parameters">{zh?'参数':'Parameters'}<a class="heading-anchor" href="#parameters">#</a></h2>
+   {Object.entries(tool.input.properties||{}).map(([name,property])=><div class="field"><h3><code>{name}</code> <span>{fieldType(property)} · {tool.input.required?.includes(name)?(zh?'必填':'required'):(zh?'可选':'optional')}</span></h3><p>{property.description}</p><p>{fieldRules(property)}</p>{(property.properties||property.items)&&<details><summary>{zh?'字段结构':'Field structure'}</summary><pre><code>{format(property)}</code></pre></details>}</div>)}
+   <p><a href={localize('/docs/tools/',locale)}>{zh?'业务规则与错误恢复':'Business rules and error recovery'} →</a></p>
+   <details><summary>{zh?'完整输入 Schema':'Complete input schema'}</summary><pre><code>{format(tool.input)}</code></pre></details>
+   <details><summary>{zh?'完整输出 Schema（成功与失败）':'Complete output schema (success and failure)'}</summary><pre><code>{format(tool.output)}</code></pre></details>
+  </div>
+  <div class="reference-examples"><div class="code-tabs" data-tabset={tool.name}>
+   <div class="code-header"><div role="tablist" aria-label="Interface">{Object.keys(tool.examples).map((name,i)=><button type="button" role="tab" id={`${tool.name}-tab-${i}`} aria-selected={i===0?'true':'false'} aria-controls={`${tool.name}-panel-${i}`} tabindex={i===0?0:-1}>{name}</button>)}</div><button type="button" class="icon-button tab-copy" data-copy={`${tool.name}-code-0`} aria-label={zh?'复制示例':'Copy example'}>⧉</button></div>
+   {Object.values(tool.examples).map((code,i)=><div role="tabpanel" id={`${tool.name}-panel-${i}`} aria-labelledby={`${tool.name}-tab-${i}`} hidden={i!==0}><pre><code id={`${tool.name}-code-${i}`}>{code}</code></pre></div>)}
+  </div><h2>{zh?'失败响应示例':'Failure response example'}</h2><pre><code>{format(tool.response)}</code></pre><p>{zh?'ID 与动作键仅作格式示例。用实际返回的 ID、版本和报价替换。CLI 需要将 JSON 保存到 .local/input.json。':'IDs and action keys illustrate the format. Use returned IDs, current versions, and the quoted total. For CLI, save the JSON as .local/input.json.'}</p></div>
+ </section>:<article class="markdown-content"><Content/>{path==='/docs/tools/'&&<div class="tool-links">{tools.map(tool=><a id={['search_products','search_products_batch','get_product'].includes(tool.name)?undefined:tool.name} href={localize('/docs/tools/'+tool.name+'/',locale)}><code>{tool.name}</code> →</a>)}</div>}</article>}
+</Page>

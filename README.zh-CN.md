@@ -1,5 +1,9 @@
 # ShopAgent MCP
 
+官网：https://shopagent-mcp-demo.xlee33333.workers.dev/
+
+使用文档：[简体中文](https://shopagent-mcp-demo.xlee33333.workers.dev/zh-cn/docs/) · [English](https://shopagent-mcp-demo.xlee33333.workers.dev/docs/)
+
 [English](./README.md)
 
 本地购物 MCP Server，支持商品搜索、会话独立购物车、结账摘要和 Stripe Sandbox 测试付款。Codex 等外部客户端提供 Agent 运行时。MCP 与 REST 共用业务函数、本地 D1 数据库和调用追踪。

@@ -1,5 +1,9 @@
 # ShopAgent MCP
 
+Website: https://shopagent-mcp-demo.xlee33333.workers.dev/
+
+Documentation: [English](https://shopagent-mcp-demo.xlee33333.workers.dev/docs/) · [简体中文](https://shopagent-mcp-demo.xlee33333.workers.dev/zh-cn/docs/)
+
 [简体中文](./README.zh-CN.md)
 
 An MCP server for product search, session-owned carts, checkout proposals, and verified Stripe Sandbox payments. Codex or another MCP client provides the agent runtime. MCP and REST share business services, D1 storage, and correlated execution logs.

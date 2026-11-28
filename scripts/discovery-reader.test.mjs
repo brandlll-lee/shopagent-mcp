@@ -41,6 +41,13 @@ test("reads actual public HTTP, records the response, and sends no credential", 
       readPublicUrl("https://other.example/llms.txt", origin, log),
     );
     assert.equal((await readFile(log, "utf8")).trim().split("\n").length, 1);
+    for (const path of ["/docs/", "/docs/evaluations/", "/zh-cn/docs/connect/"])
+      assert.equal(
+        (await readPublicUrl(origin + path, origin, log)).status,
+        200,
+      );
+    for (const path of ["/docs/private/", "/docs/?token=x", "/docs/#secret"])
+      await assert.rejects(readPublicUrl(origin + path, origin, log));
   } finally {
     await new Promise((resolve) => server.close(resolve));
     await rm(directory, { recursive: true });

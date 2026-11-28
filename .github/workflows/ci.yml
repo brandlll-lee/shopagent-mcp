@@ -52,6 +52,8 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Build published website
+        run: pnpm site:build
       - name: Require deployment credential
         run: test -n "$CLOUDFLARE_API_TOKEN"
       - name: Pause requests for the schema cutover
