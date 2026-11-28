@@ -1,6 +1,6 @@
 # Spec 10 status
 
-Local acceptance is complete. Main-branch CI is pending.
+Complete. Local acceptance, [main-branch CI](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/46140008757), and hosted verification passed on 2026-11-28.
 
 ## Delivery
 
@@ -55,17 +55,17 @@ The configured GPT-6.1-Terra channel rejected the model before execution. Two ea
 | ---------------------------------- | ----------------------------------------------- |
 | TypeScript and D1 tests            | 106 passed                                      |
 | Python tests                       | 62 passed                                       |
-| Operator tests                     | 4 passed                                        |
+| Operator tests                     | 5 passed                                        |
 | CLI tests                          | 18 passed                                       |
-| Extraction runner and scorer tests | 8 passed                                        |
+| Extraction runner and scorer tests | 9 passed                                        |
 | Isolated CLI package check         | Passed                                          |
 | Format, lint, and type checks      | Passed                                          |
 | Worker build                       | Passed                                          |
 | Browser review-page checks         | Passed                                          |
 | Comment review                     | No new comments, suppressions, or open findings |
-| Main CI and hosted release         | Pending                                         |
+| Main CI and hosted release         | Passed                                         |
 
-The [check record](./evidence/checks.json) contains local log hashes. The user-owned Spec06 edit stays outside this delivery.
+The [check record](./evidence/checks.json) contains the successful CI run and local log hashes. The [hosted verification](./evidence/hosted.json) records 100 feed variants across five pages, 12 MCP tools, cart locking, and exact checkout replay. The user-owned Spec06 edit stays outside this delivery.
 
 ## Scope
 

@@ -1,9 +1,9 @@
 {
   "typescript_tests": 106,
   "python_tests": 62,
-  "operator_tests": 4,
+  "operator_tests": 5,
   "cli_tests": 18,
-  "extraction_runner_and_scorer_tests": 8,
+  "extraction_runner_and_scorer_tests": 9,
   "worker_build": "passed",
   "comment_review": {
     "new_comments": 0,
@@ -18,6 +18,38 @@
     ".local/spec10-tdd-red.log": "9bfa66a24912ba7b279b8d4fb6090f96590151bd15473872a2d8b6af08cd0e7d",
     ".local/spec10-tdd-green.log": "868fb0df606e85a069190f93792c7025144980460308c96e12189518156e97ea",
     ".local/spec10/fixture-red.log": "1ca09c97ff79aacf39097a7e94caa5b1221d28ac39794c3bec9f8e4bb5e097bf",
-    ".local/spec10/fixture-green.log": "4a203f958ef9d765ff1f89816631e1bdf553b4acf1d56449f1d10ad92bb46ff3"
+    ".local/spec10/fixture-green.log": "4a203f958ef9d765ff1f89816631e1bdf553b4acf1d56449f1d10ad92bb46ff3",
+    ".local/spec10/operator-red.log": "4906e263ab7a48ffc686d012842a99bfbf4a78fd5ee2c271816a1494992f6a96",
+    ".local/spec10/operator-green.log": "e3ce026dff903f7ddb276f53dea34e1ff2aa7305fb43356e23a2be37c04b7981",
+    ".local/spec10/node-contract-red.log": "7f6ed690d005c73c425453a846cf03f9ef703b3cf6c2df8ce754874e82b5292c",
+    ".local/spec10/node-contract-green.log": "c73863eaab7665ebf223e4d92c75def698f1cfb2ae7e5c080a3502f8fafa251c",
+    ".local/spec10/hosted-smoke.log": "78eeccfd625e91a652a4421ed61e8eb0670283294bf767a5707b27a1c8bc6018"
+  },
+  "ci": {
+    "headSha": "749356782c42fcd5d6aa326cee6a26fde3e747d9",
+    "url": "https://github.com/brandlll-lee/shopagent-mcp/actions/runs/46140008757",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "check",
+        "conclusion": "success"
+      },
+      {
+        "name": "deploy",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "hosted": {
+    "origin": "https://shopagent-mcp-demo.xlee33333.workers.dev",
+    "version": "0.8.0",
+    "health": 200,
+    "catalogue": 401,
+    "mcp": 401,
+    "foreign_origin": 403,
+    "discovery": 200,
+    "published_documents": 4,
+    "feed_variants": 100,
+    "feed_pages": 5
   }
 }

@@ -4,7 +4,7 @@
 
 Extract product facts from 100 fixed Open Beauty Facts records with DeepSeek Flash. Validate each candidate, request bounded corrections, and require a recorded review of the result before publication. Measure extraction against separately reviewed references. Keep the existing shopping interfaces and order history usable.
 
-Status: In progress. Implementation approved on 2026-11-28.
+Status: Complete. Implemented and verified on 2026-11-28. See [acceptance evidence](./status.md).
 
 ## Requirements
 
