@@ -30,6 +30,14 @@ export async function operatorTarget(args) {
 }
 
 export async function executeSql(sql, target) {
+  return JSON.parse(await runSql(sql, target, false));
+}
+
+export async function importSql(sql, target) {
+  await runSql(sql, target, true);
+}
+
+async function runSql(sql, target, importFile) {
   const path = new URL(
     `../.local/operator-${randomUUID()}.sql`,
     import.meta.url,
@@ -37,32 +45,28 @@ export async function executeSql(sql, target) {
   await mkdir(new URL("../.local/", import.meta.url), { recursive: true });
   await writeFile(path, sql, { mode: 0o600 });
   try {
-    return JSON.parse(
-      execFileSync(
-        process.execPath,
-        [
-          fileURLToPath(
-            new URL(
-              "../node_modules/wrangler/bin/wrangler.js",
-              import.meta.url,
-            ),
-          ),
-          "d1",
-          "execute",
-          target.database,
-          "--config",
-          target.config,
-          target.remote ? "--remote" : "--local",
-          "--file",
-          fileURLToPath(path),
-          ...(!target.remote && process.env.SHOPAGENT_LOCAL_STATE
-            ? ["--persist-to", process.env.SHOPAGENT_LOCAL_STATE]
-            : []),
-          "--json",
-        ],
-        { stdio: "pipe", cwd: fileURLToPath(new URL("../", import.meta.url)) },
-      ).toString(),
-    );
+    return execFileSync(
+      process.execPath,
+      [
+        fileURLToPath(
+          new URL("../node_modules/wrangler/bin/wrangler.js", import.meta.url),
+        ),
+        "d1",
+        "execute",
+        target.database,
+        "--config",
+        target.config,
+        target.remote ? "--remote" : "--local",
+        ...(target.remote && !importFile
+          ? ["--command", sql]
+          : ["--file", fileURLToPath(path)]),
+        ...(!target.remote && process.env.SHOPAGENT_LOCAL_STATE
+          ? ["--persist-to", process.env.SHOPAGENT_LOCAL_STATE]
+          : []),
+        "--json",
+      ],
+      { stdio: "pipe", cwd: fileURLToPath(new URL("../", import.meta.url)) },
+    ).toString();
   } finally {
     await unlink(path);
   }

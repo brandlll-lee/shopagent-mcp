@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { publicationPlan } from "../src/catalog/publication.ts";
-import { executeSql, operatorTarget } from "./operator-db.mjs";
+import { executeSql, importSql, operatorTarget } from "./operator-db.mjs";
 
 const root = new URL("../", import.meta.url);
 const source = JSON.parse(
@@ -50,7 +50,7 @@ const plan = await publicationPlan({
   ...bundle,
   offers: response.flatMap((item) => item.results),
 });
-await executeSql(plan.queries.join("\n"), target);
+await importSql(plan.queries.join("\n"), target);
 if (!saved)
   await writeFile(
     new URL("data/catalog-release.json", root),
