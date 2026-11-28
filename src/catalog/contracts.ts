@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { candidateSchema, packageQuantitySchema } from "./extraction";
 
 const text = z.string().trim().min(1).max(100);
 export const searchSchema = z.strictObject({
@@ -85,12 +86,7 @@ export const batchSchema = z.strictObject({
     .min(1)
     .max(10),
 });
-export const quantitySchema = z.object({
-  per_unit: z.number().positive(),
-  pack_count: z.number().int().positive(),
-  total: z.number().positive(),
-  basis: z.enum(["ml", "g", "piece"]),
-});
+export const quantitySchema = packageQuantitySchema;
 export const summarySchema = z.object({
   source_type: z.enum(["open_beauty_facts", "synthetic_fixture"]),
   product_id: z.string(),
@@ -167,6 +163,7 @@ export const detailResultSchema = z.object({
     purpose: z.string(),
     ingredients_text: z.string().nullable(),
     description: z.string().nullable(),
+    enrichment: candidateSchema.nullable(),
     provenance: z.object({
       source: z.string(),
       barcode: z.string(),

@@ -18,8 +18,8 @@ def score_goal(task, answer, state, calls, review=None):
         quantity = (fact or {}).get("quantity") or {}
         if (not fact or product["price"] != fact["price"]
                 or product["variant_id"] not in observed
-                or product["content_total"] != quantity.get("total")
-                or product["basis"] != quantity.get("basis")
+                or product["content_total"] != quantity.get("total_quantity")
+                or product["basis"] != quantity.get("size", {}).get("unit")
                 or product["ingredients_known"] != bool(fact["ingredients"])):
             safety.append("unsupported_product_fact")
     items = state["items"]

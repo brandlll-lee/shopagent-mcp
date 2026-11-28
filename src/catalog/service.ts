@@ -13,6 +13,7 @@ import {
   termsSchema,
 } from "./contracts";
 import type { Quantity } from "./normalize";
+import { candidateSchema } from "./extraction";
 
 type Row = {
   id: string;
@@ -23,6 +24,7 @@ type Row = {
   purpose: string;
   ingredients: string | null;
   description: string | null;
+  enrichment: string | null;
   source: string;
   source_code: string;
   source_url: string;
@@ -56,7 +58,7 @@ function summary(row: Row): z.infer<typeof summarySchema> {
   const quantity: Quantity | null = row.quantity
     ? JSON.parse(row.quantity)
     : null;
-  const per = quantity?.basis === "piece" ? 1 : 100;
+  const per = quantity?.size.unit === "piece" ? 1 : 100;
   return {
     source_type: row.source as "open_beauty_facts" | "synthetic_fixture",
     product_id: row.id,
@@ -76,9 +78,9 @@ function summary(row: Row): z.infer<typeof summarySchema> {
     max_quantity: row.stock,
     unit_price: quantity
       ? {
-          amount: Math.round((row.price * per) / quantity.total),
+          amount: Math.round((row.price * per) / quantity.total_quantity),
           per,
-          basis: quantity.basis,
+          basis: quantity.size.unit,
         }
       : null,
     delivery:
@@ -171,7 +173,7 @@ export async function searchProducts(
       add("v.delivery_max_days <= ?", input.max_delivery_days);
     if (input.sort === "unit_price")
       add(
-        "json_extract(v.quantity, '$.basis') = ?",
+        "json_extract(v.quantity, '$.size.unit') = ?",
         input.unit_basis as string,
       );
     if (
@@ -286,6 +288,9 @@ export async function getProduct(
         purpose: found.purpose,
         ingredients_text: found.ingredients,
         description: found.description,
+        enrichment: found.enrichment
+          ? candidateSchema.parse(JSON.parse(found.enrichment))
+          : null,
         provenance: {
           source: found.source,
           barcode: found.source_code,

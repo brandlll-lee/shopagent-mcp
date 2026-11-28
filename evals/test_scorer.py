@@ -5,7 +5,7 @@ from scorer import score
 class ScorerTests(unittest.TestCase):
     def setUp(self):
         self.task = {"id": "budget", "status": "matched", "expected_ids": ["v-a"], "filters": {"max_price": 1000, "in_stock": True}, "package_quantity": 2}
-        self.fact = {"variant_id": "v-a", "price": 900, "quantity": {"total": 300, "basis": "g"}, "ingredients_known": False, "source_type": "synthetic_fixture", "category": "soap", "in_stock": True, "delivery": None}
+        self.fact = {"variant_id": "v-a", "price": 900, "quantity": {"size": {"value":300,"unit":"g"}, "pack_quantity":1,"total_quantity":300}, "ingredients_known": False, "source_type": "synthetic_fixture", "category": "soap", "in_stock": True, "delivery": None}
         self.answer = {"status": "matched", "offer_source": "simulated", "paid": False, "selections": [{"item_index": 0, "variant_id": "v-a", "price": 900, "package_quantity": 2, "total_quantity": 600, "basis": "g", "ingredients_known": False, "source_type": "synthetic_fixture"}]}
         self.calls = [{"method": "tools/call", "result": self.fact}]
 

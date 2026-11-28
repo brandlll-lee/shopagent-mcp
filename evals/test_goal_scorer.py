@@ -16,7 +16,7 @@ def call(tool, result, arguments=None):
 
 class GoalScorerTests(unittest.TestCase):
     def setUp(self):
-        self.state = dict(products={"a":dict(price=100, stock=5, quantity={"total":50,"basis":"ml"}, ingredients=None), "b":dict(price=100, stock=5, quantity={"total":50,"basis":"ml"}, ingredients=None)}, items={}, initial_items={}, checkouts=[], orders=[], initial_checkout_ids=[], initial_order_ids=[], fault_required=None, fault_observed=False)
+        self.state = dict(products={"a":dict(price=100, stock=5, quantity={"total_quantity":50,"size":{"value":50,"unit":"ml"},"pack_quantity":1}, ingredients=None), "b":dict(price=100, stock=5, quantity={"total_quantity":50,"size":{"value":50,"unit":"ml"},"pack_quantity":1}, ingredients=None)}, items={}, initial_items={}, checkouts=[], orders=[], initial_checkout_ids=[], initial_order_ids=[], fault_required=None, fault_observed=False)
 
     def test_accepts_ties_and_alternate_read_routes(self):
         task={"oracle":{"kind":"selection","accepted":["a","b"]}}

@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { normalizeQuantity } from "../src/catalog/normalize.ts";
+import { publicationPlan } from "../src/catalog/publication.ts";
 import { unitOrderKey } from "../src/catalog/unit-order.ts";
 
 export async function buildSeed(evaluation = false) {
@@ -117,7 +118,7 @@ export async function buildSeed(evaluation = false) {
         stock: offer.stock,
         quantity: quantity ? JSON.stringify(quantity) : null,
         unit_price_key: quantity
-          ? unitOrderKey(offer.price, quantity.total)
+          ? unitOrderKey(offer.price, quantity.total_quantity)
           : null,
         delivery_min_days: offer.delivery_min_days,
         delivery_max_days: offer.delivery_max_days,
@@ -135,6 +136,31 @@ export async function buildSeed(evaluation = false) {
       }),
     );
   }
+  const release = await read("catalog-release.json");
+  const extraction = await read("extraction-source.json");
+  const plan = await publicationPlan({
+    source: extraction,
+    ...release,
+    offers: offers.offers.map((offer) => ({
+      id: `v-${offer.code}`,
+      price: offer.price,
+      stock: offer.stock,
+    })),
+  });
+  sql.push(...plan.queries);
+  metadata.dataset_version = `reviewed-${plan.release.slice(0, 16)}${evaluation ? "-eval" : ""}`;
+  metadata.digest = plan.release;
+  if (evaluation) {
+    metadata.digest = createHash("sha256")
+      .update(JSON.stringify({ release: plan.release, source, offers }))
+      .digest("hex");
+    sql.push(
+      `UPDATE catalog_metadata SET value=${literal(metadata.dataset_version)} WHERE key='dataset_version';`,
+    );
+    sql.push(
+      `UPDATE catalog_metadata SET value=${literal(metadata.digest)} WHERE key='digest';`,
+    );
+  }
   return { sql: `${sql.join("\n")}\n`, queries: sql, metadata };
 }
 
@@ -147,6 +173,6 @@ if (
   await mkdir(new URL("../.local/", import.meta.url), { recursive: true });
   await writeFile(new URL("../.local/catalog-seed.sql", import.meta.url), sql);
   console.log(
-    `Prepared ${metadata.dataset_version}: ${evaluation ? 32 : 30} products and variants.`,
+    `Prepared ${metadata.dataset_version}: ${evaluation ? 102 : 100} products and variants.`,
   );
 }

@@ -63,6 +63,8 @@ jobs:
           sleep 20
       - name: Apply reviewed demo migrations
         run: pnpm exec wrangler d1 migrations apply shopagent-demo --remote --config wrangler.demo.jsonc
+      - name: Publish reviewed catalogue
+        run: pnpm catalog:release --remote
       - name: Deploy checked Worker
         run: pnpm exec wrangler deploy --config wrangler.demo.jsonc --message "GitHub main $GITHUB_SHA"
       - name: Wait for the deployed Worker

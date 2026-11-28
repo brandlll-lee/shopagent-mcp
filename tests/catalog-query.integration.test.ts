@@ -66,7 +66,7 @@ it("uses exact SQL unit ordering for close ratios, equal ratios and decimal limi
   ]);
   const product = "p-ratio";
   await env.DB.prepare(
-    "INSERT INTO products VALUES (?,'ratio','ratio','[]','soap','body_washing',NULL,NULL,'synthetic_fixture','ratio','urn:ratio',0,'ratio')",
+    "INSERT INTO products (id,slug,name,brands,category,purpose,ingredients,description,source,source_code,source_url,source_modified_at,source_quantity) VALUES (?,'ratio','ratio','[]','soap','body_washing',NULL,NULL,'synthetic_fixture','ratio','urn:ratio',0,'ratio')",
   )
     .bind(product)
     .run();
@@ -86,10 +86,9 @@ it("uses exact SQL unit ordering for close ratios, equal ratios and decimal limi
         r.id,
         r.price,
         JSON.stringify({
-          per_unit: r.total,
-          pack_count: 1,
-          total: r.total,
-          basis: "g",
+          size: { value: r.total, unit: "g" },
+          pack_quantity: 1,
+          total_quantity: r.total,
         }),
         unitOrderKey(r.price, r.total),
       ),

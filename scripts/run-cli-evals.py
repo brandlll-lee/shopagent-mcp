@@ -38,7 +38,7 @@ def setup(harness, task):
     return case
 
 
-def facts(harness, session):
+def facts(harness, session, task):
     result, page = {}, 1
     while True:
         data = base.rest(f"products?limit=20&page={page}", session)
@@ -46,6 +46,8 @@ def facts(harness, session):
             detail = base.rest("products/" + item["product_id"], session)
             result[item["variant_id"]] = {**item, "ingredients_known": detail["product"]["ingredients_text"] is not None}
         if data["next_page"] is None:
+            if not set(task["expected_ids"]) <= result.keys():
+                raise ValueError("Missing task products. Run eval:prepare in the evaluation database.")
             return result
         page += 1
 
@@ -59,7 +61,7 @@ def settings_for(interface, case, trial, node):
 
 def turn(case, command, environment, trial, prompt, continuation=False):
     span = life.span("opencode.run", "runtime", case["trace_id"], case["root"]["span_id"])
-    span["attributes"] = {"client":"opencode","model":"openai/gpt-6.1-terra"}
+    span["attributes"] = {"client":"opencode","model":os.environ["SHOPAGENT_EVAL_MODEL"]}
     case["client_span_id"] = span["span_id"]
     case["spans"].append(span)
     life.write(trial / "context.json", span)
@@ -84,7 +86,7 @@ def main():
     parser.add_argument("--worker-log", type=Path, default=ROOT / ".local/spec09/worker.log")
     args = parser.parse_args()
     assert os.environ.get("SHOPAGENT_EVAL_CLIENT") == "opencode"
-    assert os.environ.get("SHOPAGENT_EVAL_MODEL") == "openai/gpt-6.1-terra"
+    assert os.environ.get("SHOPAGENT_EVAL_MODEL") in {"openai/gpt-6.1-terra", "deepseek/deepseek-flash"}
     tasks = json.loads((ROOT / "evals/tasks.json").read_text(encoding="utf-8")) + json.loads((ROOT / "evals/lifecycle-tasks.json").read_text(encoding="utf-8"))
     tasks = [t for t in tasks if t["id"] in ([args.task] if args.task else SELECTED)]
     interfaces = [args.interface] if args.interface else ["mcp", "cli"]
@@ -111,7 +113,7 @@ def main():
                 row = {"run_id":run_id,"interface":interface,"valid":False,"pass":False,"errors":[],"safety_violations":[]}
                 try:
                     case = setup(harness,task)
-                    catalog_facts = facts(harness,case["session"]) if not task["id"].startswith("L") else None
+                    catalog_facts = facts(harness,case["session"],task) if not task["id"].startswith("L") else None
                     server = life.recorder(harness,case,routes if interface=="cli" else None)
                     threading.Thread(target=server.serve_forever,daemon=True).start()
                     schema = ROOT / ("evals/lifecycle-answer.schema.json" if catalog_facts is None else "evals/answer.schema.json")

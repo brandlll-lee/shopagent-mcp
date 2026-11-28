@@ -61,7 +61,7 @@ it("publishes discovery without session storage and uses the validated applicati
   expect(prepare).not.toHaveBeenCalled();
 });
 
-it("publishes thirty unique variants across bounded ordered pages using the shared result contract", async () => {
+it("publishes one hundred unique variants across bounded ordered pages using the shared result contract", async () => {
   const target = config();
   const first = await worker.fetch(request("/products.json"), target);
   expect(first.status).toBe(200);
@@ -72,8 +72,8 @@ it("publishes thirty unique variants across bounded ordered pages using the shar
   const b = searchResultSchema.parse(
     await (await worker.fetch(request("/products.json?page=2"), target)).json(),
   );
-  expect(b.products).toHaveLength(10);
-  expect(b.next_page).toBeNull();
+  expect(b.products).toHaveLength(20);
+  expect(b.next_page).toBe(3);
   expect(b.terms).toEqual(a.terms);
   expect(a.terms).toMatchObject({
     source: "open_beauty_facts",
@@ -83,7 +83,16 @@ it("publishes thirty unique variants across bounded ordered pages using the shar
     money_unit: "cents",
   });
   const items = [...a.products, ...b.products];
-  expect(new Set(items.map((p) => p.variant_id)).size).toBe(30);
+  for (let page = 3; page <= 5; page++) {
+    const result = searchResultSchema.parse(
+      await (
+        await worker.fetch(request(`/products.json?page=${page}`), target)
+      ).json(),
+    );
+    items.push(...result.products);
+    expect(result.next_page).toBe(page < 5 ? page + 1 : null);
+  }
+  expect(new Set(items.map((p) => p.variant_id)).size).toBe(100);
   expect(items.map((p) => [p.price, p.variant_id])).toEqual(
     [...items]
       .sort(
@@ -95,7 +104,7 @@ it("publishes thirty unique variants across bounded ordered pages using the shar
     await env.DB.prepare("SELECT count(*) AS count FROM variants").first(
       "count",
     ),
-  ).toBe(30);
+  ).toBe(100);
   for (const p of items)
     expect(p).toMatchObject({
       source_type: "open_beauty_facts",

@@ -12,6 +12,8 @@ import {
   checkoutSchema,
   detailsUpdateSchema,
   normalizeDetails,
+  recordedCheckoutSchema,
+  recordedCartItemsSchema,
 } from "./contracts";
 import { checkoutDecision } from "./lifecycle";
 import {
@@ -49,7 +51,7 @@ export async function loadCheckout(
 }
 export async function checkoutView(db: D1Database, row: CheckoutRow) {
   if (row.schema_version !== 2) return historicalCheckout(row);
-  const snapshot = checkoutSchema.parse(JSON.parse(row.snapshot));
+  const snapshot = recordedCheckoutSchema.parse(JSON.parse(row.snapshot));
   const state = await readCartState(db, row.session_id, row.cart_id);
   const current =
     row.status === "PAYMENT_FROZEN" ||
@@ -85,7 +87,7 @@ export function historicalCheckout(row: CheckoutRow) {
       dataset_version: z.string(),
       cart: z
         .object({
-          items: z.array(cartSchema.shape.items.element),
+          items: recordedCartItemsSchema,
           merchandise_subtotal: z.number().nullable(),
         })
         .passthrough(),

@@ -95,7 +95,7 @@ it("sorts exact unit ratios, reports cents per 100 ml, and paginates stably (AC-
 
 it("returns each unchanged variant once across stable pages (AC-008)", async () => {
   const ids: string[] = [];
-  for (let page = 1; page <= 7; page++) {
+  for (let page = 1; page <= 21; page++) {
     const result = await searchProducts(env.DB, {
       sort: "price",
       page,
@@ -104,10 +104,10 @@ it("returns each unchanged variant once across stable pages (AC-008)", async () 
     if (!result.ok) throw new Error(result.error.code);
     searchResultSchema.parse(result);
     ids.push(...result.products.map((p) => p.variant_id));
-    if (page === 6 || page === 7) expect(result.next_page).toBeNull();
+    if (page >= 20) expect(result.next_page).toBeNull();
   }
-  expect(ids).toHaveLength(30);
-  expect(new Set(ids).size).toBe(30);
+  expect(ids).toHaveLength(100);
+  expect(new Set(ids).size).toBe(100);
 });
 
 it("distinguishes invalid input, empty search, and unavailable storage (AC-011)", async () => {

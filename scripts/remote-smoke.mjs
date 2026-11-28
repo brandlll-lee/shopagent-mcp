@@ -43,12 +43,12 @@ do {
   assert.equal(result.page, page);
   if (terms) assert.deepEqual(result.terms, terms);
   terms = result.terms;
-  assert.equal(result.products.length, page === 1 ? 20 : 10);
+  assert.equal(result.products.length, 20);
   products.push(...result.products);
-  assert.equal(result.next_page, page === 1 ? 2 : null);
+  assert.equal(result.next_page, page < 5 ? page + 1 : null);
   page = result.next_page;
 } while (page !== null);
-assert.equal(new Set(products.map((p) => p.variant_id)).size, 30);
+assert.equal(new Set(products.map((p) => p.variant_id)).size, 100);
 assert.equal(terms.offer_source, "simulated");
 assert.deepEqual(
   products,

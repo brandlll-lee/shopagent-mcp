@@ -208,6 +208,33 @@ export const checkoutReadResultSchema = z.object({
   ok: z.literal(true),
   checkout: checkoutSchema,
 });
+const recordedQuantitySchema = z.union([
+  quantitySchema,
+  z
+    .object({
+      per_unit: z.number().positive(),
+      pack_count: z.number().int().positive(),
+      total: z.number().positive(),
+      basis: z.enum(["ml", "g", "piece"]),
+    })
+    .transform((quantity) =>
+      quantity.basis === "piece"
+        ? null
+        : {
+            size: { value: quantity.per_unit, unit: quantity.basis },
+            pack_quantity: quantity.pack_count,
+            total_quantity: quantity.total,
+          },
+    ),
+]);
+const recordedLineSchema = lineSchema.extend({
+  package_quantity: recordedQuantitySchema.nullable(),
+});
+export const recordedCheckoutSchema = checkoutSchema.extend({
+  cart: cartSchema.extend({ items: z.array(recordedLineSchema) }),
+  quote: quoteSchema.extend({ items: z.array(recordedLineSchema) }),
+});
+export const recordedCartItemsSchema = z.array(recordedLineSchema);
 export const checkoutStartResultSchema = checkoutReadResultSchema.extend({
   replayed: z.boolean(),
 });

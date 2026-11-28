@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import unittest
 import importlib.util
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from cli_eval_support import decode_request
@@ -16,6 +16,11 @@ spec.loader.exec_module(runner)
 
 
 class CliEvaluationTests(unittest.TestCase):
+    def test_missing_fixture_stops_before_the_agent_runs(self):
+        with patch.object(runner.base, "rest", return_value={"products": [], "next_page": None}):
+            with self.assertRaisesRegex(ValueError, "eval:prepare"):
+                runner.facts(Mock(), {"token": "fixture"}, {"expected_ids": ["v-eval-soap"]})
+
     def test_catalogue_case_has_complete_observation_context(self):
         harness = Mock()
         harness.operator.return_value = {"session_id":"test"}

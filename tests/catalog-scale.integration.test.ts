@@ -50,11 +50,11 @@ for (const count of [300, 30_000]) {
       env.DB.prepare("DELETE FROM variants"),
       env.DB.prepare("DELETE FROM products"),
       env.DB.prepare(`WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i < ?)
-        INSERT INTO products SELECT printf('p-%06d',i),printf('s-%06d',i),'scale soap','["Scale"]','soap','body_washing','aqua','scale fixture','synthetic_fixture',printf('%06d',i),'urn:scale',0,'100 g' FROM n`).bind(
+        INSERT INTO products (id,slug,name,brands,category,purpose,ingredients,description,source,source_code,source_url,source_modified_at,source_quantity) SELECT printf('p-%06d',i),printf('s-%06d',i),'scale soap','["Scale"]','soap','body_washing','aqua','scale fixture','synthetic_fixture',printf('%06d',i),'urn:scale',0,'100 g' FROM n`).bind(
         count,
       ),
       env.DB.prepare(
-        `INSERT INTO variants (id,product_id,sku,slug,price,stock,quantity,delivery_min_days,delivery_max_days,unit_price_key) SELECT replace(id,'p-','v-'),id,slug,slug,(CAST(source_code AS INTEGER)*37)%1000,10,'{"per_unit":100,"pack_count":1,"total":100,"basis":"g"}',1,3,printf('%018d',(CAST(source_code AS INTEGER)*37)%1000)||'000000000000000000000000000000000000' FROM products`,
+        `INSERT INTO variants (id,product_id,sku,slug,price,stock,quantity,delivery_min_days,delivery_max_days,unit_price_key) SELECT replace(id,'p-','v-'),id,slug,slug,(CAST(source_code AS INTEGER)*37)%1000,10,'{"size":{"value":100,"unit":"g"},"pack_quantity":1,"total_quantity":100}',1,3,printf('%018d',(CAST(source_code AS INTEGER)*37)%1000)||'000000000000000000000000000000000000' FROM products`,
       ),
       env.DB.prepare(
         "INSERT INTO product_search SELECT id,name,brands,category,purpose,ingredients,description FROM products",

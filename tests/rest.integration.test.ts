@@ -87,15 +87,14 @@ it("links HTTP and operation outcomes without recording queries or credentials (
 it("preserves source identities after repeating the seed (AC-002)", async () => {
   const bindings = env as typeof env & { TEST_SEED: string[] };
   await env.DB.batch(bindings.TEST_SEED.map((sql) => env.DB.prepare(sql)));
-  const response = await get("?limit=20");
-  const first = searchResultSchema.parse(await response.json());
-  const second = searchResultSchema.parse(
-    await (await get("?limit=20&page=2")).json(),
-  );
-  expect(
-    new Set([...first.products, ...second.products].map((p) => p.variant_id))
-      .size,
-  ).toBe(30);
+  const ids: string[] = [];
+  for (let page = 1; page <= 5; page++) {
+    const result = searchResultSchema.parse(
+      await (await get(`?limit=20&page=${page}`)).json(),
+    );
+    ids.push(...result.products.map((product) => product.variant_id));
+  }
+  expect(new Set(ids).size).toBe(100);
 });
 
 it("reports database failure as 503 rather than an empty result", async () => {

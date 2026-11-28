@@ -16,7 +16,7 @@
     "types": "wrangler types worker-configuration.d.ts",
     "typecheck": "pnpm types && tsc --noEmit",
     "test": "vitest run",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm test:evals && pnpm test:operators && pnpm test:cli && pnpm test:cli-package",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm test:evals && pnpm test:operators && pnpm test:cli && pnpm test:cli-package && pnpm test:extraction",
     "test:evals": "python -m unittest discover -s evals -p test_*.py",
     "build": "wrangler deploy --dry-run --outdir dist",
     "inspect": "mcp-inspector",
@@ -40,7 +40,14 @@
     "cli": "node cli/bin/shopagent.mjs",
     "test:cli": "node --test cli/test/cli.test.mjs scripts/cli-evaluator.test.mjs",
     "test:cli-package": "node scripts/check-cli-package.mjs",
-    "eval:cli": "python scripts/run-cli-evals.py"
+    "eval:cli": "python scripts/run-cli-evals.py",
+    "catalog:source": "python scripts/prepare-extraction.py .local/beauty.csv.gz",
+    "catalog:extract": "node --experimental-strip-types scripts/extract-catalog.mjs",
+    "catalog:review": "node --experimental-strip-types scripts/catalog-review.mjs",
+    "catalog:publish": "node --experimental-strip-types scripts/publish-catalog.mjs",
+    "test:extraction": "node --experimental-strip-types --test scripts/extract-catalog.test.mjs scripts/catalog-review.test.mjs scripts/extraction-scorer.test.mjs",
+    "eval:extraction": "node --experimental-strip-types scripts/extraction-scorer.mjs",
+    "catalog:release": "node --experimental-strip-types scripts/publish-catalog.mjs --release"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",
