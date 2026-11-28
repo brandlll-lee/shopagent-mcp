@@ -63,7 +63,7 @@ The configured GPT-6.1-Terra channel rejected the model before execution. Two ea
 | Worker build                       | Passed                                          |
 | Browser review-page checks         | Passed                                          |
 | Comment review                     | No new comments, suppressions, or open findings |
-| Main CI and hosted release         | Passed                                         |
+| Main CI and hosted release         | Passed                                          |
 
 The [check record](./evidence/checks.json) contains the successful CI run and local log hashes. The [hosted verification](./evidence/hosted.json) records 100 feed variants across five pages, 12 MCP tools, cart locking, and exact checkout replay. The user-owned Spec06 edit stays outside this delivery.
 
