@@ -61,6 +61,11 @@ class OpenCodeClientTests(unittest.TestCase):
         self.assertEqual(config["plugin"], [])
         self.assertEqual(config["share"], "disabled")
 
+    def test_sol_uses_selected_openai_transport(self):
+        config = configuration({"mcp_servers": {}}, "openai/gpt-6.1-sol", "https://api.example.test/v1")
+        self.assertEqual(config["model"], "openai/gpt-6.1-sol")
+        self.assertEqual(config["provider"]["openai"]["options"]["baseURL"], "https://api.example.test/v1")
+
     def test_completed_events_preserve_real_results(self):
         events = [{"type": "tool_use", "part": {"tool": "public_reader_read_public_url", "state": {"status": "completed", "input": {"url": "https://demo.example/llms.txt"}, "output": '{"status":200,"text":"observed"}'}}}]
         event = completed_calls(events)[0]["item"]

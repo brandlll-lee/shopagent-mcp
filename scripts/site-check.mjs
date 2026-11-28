@@ -1,8 +1,18 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { readdir, readFile, writeFile } from "node:fs/promises";
-import { relative, resolve } from "node:path";
-import { pageManifest, sourceFor } from "../site/lib/manifest.mjs";
+import {
+  copyFile,
+  mkdir,
+  readdir,
+  readFile,
+  writeFile,
+} from "node:fs/promises";
+import { dirname, relative, resolve } from "node:path";
+import {
+  pageManifest,
+  publicEvidence,
+  sourceFor,
+} from "../site/lib/manifest.mjs";
 
 const root = resolve("site/dist");
 async function files(path) {
@@ -39,6 +49,41 @@ export function searchDocument(html) {
 }
 export async function checkSite() {
   validateManifest(pageManifest);
+  for (const item of publicEvidence) {
+    const target = resolve(root, `.${item.path}`);
+    await mkdir(dirname(target), { recursive: true });
+    await copyFile(item.source, target);
+  }
+  const evidence = JSON.parse(
+    await readFile(
+      "specs/10-product-extraction/evidence/extraction.json",
+      "utf8",
+    ),
+  );
+  const scores = Object.values(evidence.splits).map((split) => split.final);
+  const records = scores.reduce((total, score) => total + score.records, 0);
+  const packageCorrect = scores.reduce(
+    (total, score) => total + score.fields.package.correct,
+    0,
+  );
+  const exactCorrect = scores.reduce(
+    (total, score) => total + score.exact_records,
+    0,
+  );
+  for (const source of [
+    "docs/evaluations.md",
+    "docs/zh-cn/evaluations.md",
+    "docs/zh-cn/product-extraction.md",
+  ]) {
+    const text = await readFile(source, "utf8");
+    assert.ok(
+      text.includes(`${packageCorrect}/${records}`) &&
+        text.includes(`${exactCorrect}/${records}`),
+      `Outdated evaluation result: ${source}`,
+    );
+  }
+  assert.equal(evidence.independent_human_review, false);
+  assert.deepEqual(evidence.review_method, ["ai_assisted"]);
   for (const locale of ["en", "zh-cn"])
     for (const page of pageManifest)
       assert.ok(existsSync(sourceFor(page, locale)), sourceFor(page, locale));

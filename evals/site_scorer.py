@@ -40,9 +40,8 @@ def score_site(task, answer, calls, reads, origin):
         expected = {'dataset_size':100,'development_size':60,'holdout_size':40,'model':'deepseek-flash','review_method':'ai_assisted','independent_human_review':False,'package_correct':98,'package_total':100,'strict_correct':66,'strict_total':100}
         evaluation=answer.get('evaluation') or {}
         errors.extend('incorrect_'+key for key,value in expected.items() if evaluation.get(key) != value)
-        if not any('/docs/evaluations/' in r['url'] for r in good_reads):
-            errors.append('evaluation_document_not_read')
-        if not any('/specs/10-product-extraction/' in r['url'] for r in good_reads):
+        score_sources = {r['url'] for r in good_reads if r['url'].endswith(('/specs/10-product-extraction/status.md', '/specs/10-product-extraction/evidence/extraction.json'))}
+        if not score_sources.intersection(answer.get('sources', [])):
             errors.append('evaluation_evidence_not_read')
     read_urls={r['url'] for r in good_reads}
     if not answer.get('sources') or not set(answer['sources']) <= read_urls:

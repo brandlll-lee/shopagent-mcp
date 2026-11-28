@@ -4,7 +4,11 @@ import { pathToFileURL } from "node:url";
 import { McpServer } from "@modelcontextprotocol/server";
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import { z } from "zod";
-import { localize, pageManifest } from "../site/lib/manifest.mjs";
+import {
+  localize,
+  pageManifest,
+  publicEvidence,
+} from "../site/lib/manifest.mjs";
 import { ROUTES } from "../cli/bin/shopagent.mjs";
 
 const docs =
@@ -15,13 +19,7 @@ const documents = [
   "docs/clients.md",
   "data/README.md",
 ];
-const evidence = [
-  "specs/10-product-extraction/status.md",
-  "specs/10-product-extraction/evidence/extraction.json",
-  "specs/10-product-extraction/evidence/reference-freeze.json",
-  "specs/10-product-extraction/evidence/shopping.json",
-  "specs/10-product-extraction/evidence/attempts.json",
-];
+const evidence = publicEvidence.map((item) => item.source);
 
 export async function readPublicUrl(input, origin, log) {
   const url = new URL(input);
@@ -53,7 +51,8 @@ export async function readPublicUrl(input, origin, log) {
             localize(`/docs/tools/${name}/`, "en"),
             localize(`/docs/tools/${name}/`, "zh-cn"),
           ].includes(url.pathname),
-        )));
+        ) ||
+        publicEvidence.some((item) => item.path === url.pathname)));
   if (feed) {
     const seen = new Set();
     allowed = !url.hash && !url.username && !url.password;

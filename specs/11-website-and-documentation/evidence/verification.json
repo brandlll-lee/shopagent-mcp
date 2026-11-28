@@ -1,0 +1,518 @@
+{
+  "local_checks": {
+    "command": "pnpm check",
+    "result": "passed",
+    "typescript_integration_tests": 109,
+    "python_tests": 68,
+    "site_tests": 5,
+    "operator_tests": 5,
+    "cli_tests": 18,
+    "extraction_tests": 9,
+    "cli_package_isolation": "passed"
+  },
+  "browser_layouts": [
+    {
+      "page": "/",
+      "viewport": [1440, 1000],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 1440
+    },
+    {
+      "page": "/docs/",
+      "viewport": [1440, 1000],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 1440
+    },
+    {
+      "page": "/docs/connect/",
+      "viewport": [1440, 1000],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 1440
+    },
+    {
+      "page": "/docs/tools/search_products/",
+      "viewport": [1440, 1000],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 1440
+    },
+    {
+      "page": "/",
+      "viewport": [1024, 768],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 1024
+    },
+    {
+      "page": "/docs/",
+      "viewport": [1024, 768],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 1024
+    },
+    {
+      "page": "/docs/connect/",
+      "viewport": [1024, 768],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 1024
+    },
+    {
+      "page": "/docs/tools/search_products/",
+      "viewport": [1024, 768],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 1024
+    },
+    {
+      "page": "/",
+      "viewport": [768, 1024],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 768
+    },
+    {
+      "page": "/docs/",
+      "viewport": [768, 1024],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 768
+    },
+    {
+      "page": "/docs/connect/",
+      "viewport": [768, 1024],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 768
+    },
+    {
+      "page": "/docs/tools/search_products/",
+      "viewport": [768, 1024],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 768
+    },
+    {
+      "page": "/",
+      "viewport": [390, 844],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 390
+    },
+    {
+      "page": "/docs/",
+      "viewport": [390, 844],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 390
+    },
+    {
+      "page": "/docs/connect/",
+      "viewport": [390, 844],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 390
+    },
+    {
+      "page": "/docs/tools/search_products/",
+      "viewport": [390, 844],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 390
+    },
+    {
+      "page": "/",
+      "viewport": [320, 800],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 320
+    },
+    {
+      "page": "/docs/",
+      "viewport": [320, 800],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 320
+    },
+    {
+      "page": "/docs/connect/",
+      "viewport": [320, 800],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 320
+    },
+    {
+      "page": "/docs/tools/search_products/",
+      "viewport": [320, 800],
+      "brokenImages": 0,
+      "h1": 1,
+      "overflow": false,
+      "width": 320
+    }
+  ],
+  "browser_interactions": [
+    ["body-search", true],
+    ["search-keyboard", true],
+    ["empty-search", true],
+    ["escape", true],
+    ["theme", true],
+    ["tab", true],
+    ["clipboard", true],
+    ["language", true],
+    ["mobile-menu", true],
+    ["focus-return", true],
+    ["console-errors", true]
+  ],
+  "hosted_pages": [
+    {
+      "path": "/docs/catalogue/",
+      "status": 200,
+      "sha256": "bac51878c4cb3d899657a6ef0f0c9fdedff2702b44ed29623902a6ff9334d144",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/cli/",
+      "status": 200,
+      "sha256": "f09a18fbcee4feb57152354b0171617fabc88f7cec994d966832a0ba20ba14de",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/connect/",
+      "status": 200,
+      "sha256": "2c08ea91227bb9d211c4f70022d7717abc55473dfa34e7066259e36614de66f2",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/deployment/",
+      "status": 200,
+      "sha256": "6f1b62d3fc365a89dce2a9ed22ef330299cebde4b4dfede7a8f6b2dcc04d918e",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/evaluations/",
+      "status": 200,
+      "sha256": "835e7abe8e38800aa95b32c4580febb5fe3149ec8e962203cebd27e3967a93f5",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/",
+      "status": 200,
+      "sha256": "86bef21e59c4e08e31cc536b5a1e5523c255cb467507ef372a32d229ce9503d2",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/product-extraction/",
+      "status": 200,
+      "sha256": "445fdeedbe2e762e7e0513fd17933d7649233fe807cdfb2d88978beed2d3482a",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/quickstart/",
+      "status": 200,
+      "sha256": "9c227b174d9da21ec09ef938c7f5225dd75ec8c04a08fa0176b37ea7604d2e74",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/shopping/",
+      "status": 200,
+      "sha256": "219575a96e44249ee3c345becb73a89c24d472f3321af90b4d76676f5385cfa4",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/tools/create_cart/",
+      "status": 200,
+      "sha256": "635762d5c85ebedd0d8afa8ecc687651fd96532a09d4fd4bdd9253771d85fffe",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/tools/create_checkout/",
+      "status": 200,
+      "sha256": "f797e41fe74415529c79946c5776e8e4c492baa22d902f0772981534ab254d74",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/tools/get_cart/",
+      "status": 200,
+      "sha256": "63daf4cda4b6bfcac627e55d08c354dd1ea899b3a528663a99eccfc1a7554e7d",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/tools/get_checkout/",
+      "status": 200,
+      "sha256": "607fa6f676c5e11b0063a0e5841dfc2f53e437a9f372a7325f2f93972e10b69c",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/tools/get_order/",
+      "status": 200,
+      "sha256": "549bd2d63cc2252b02d3ad14ee4c955f4abdafce221862e5b75c71572e24078b",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/tools/get_product/",
+      "status": 200,
+      "sha256": "ed04b39313c25ae422f910259896f54eb38f9a3cdf38b6fe6c28e9bfe80ffbd0",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/tools/",
+      "status": 200,
+      "sha256": "bb76ab90261ef4b4d64ac5663165f88e571de93c3ad787705fd25f98d86e0e88",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/tools/prepare_payment/",
+      "status": 200,
+      "sha256": "61f053b59a42c2174c5ef52304d609fe37a964188c4fb7839d65ce9de61d8656",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/tools/quote_cart/",
+      "status": 200,
+      "sha256": "dc9e3d018f9d2c19e7f2919f5f931b7fe463a05afbd2c7130dad5b18acc320f5",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/tools/search_products/",
+      "status": 200,
+      "sha256": "d26b129d4cac531f9761bdbbc5bbb54e503efc99768aadac152d363ba226cc1a",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/tools/search_products_batch/",
+      "status": 200,
+      "sha256": "7437fb98b7ee1fbcec51f91b65daf6b99ac87d6fb29f95ad93e05149f39b4387",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/tools/set_cart_item/",
+      "status": 200,
+      "sha256": "3fa9fe63811797e3eabc3c64a1d2ac9f5f22863ad083d6e7f2069de86c75ec20",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/tools/set_checkout_details/",
+      "status": 200,
+      "sha256": "2401312089c38036095f732876083f12311c3c7640107a0da4fcb5731e2e0ea9",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/tracing/",
+      "status": 200,
+      "sha256": "6d27bf10f31005055e685d66bfcd4f3fcea09a020d693bccc4eed211de3c8cec",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/troubleshooting/",
+      "status": 200,
+      "sha256": "2e60ddc333c6786017050ae013fef0381248928c6e678e6cd4a98ad7dffba01a",
+      "matches_build": true
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "sha256": "002cc2e8b6b5d3966b0fb290b9bd3233f14cedc4f0c270cbdca0d19cee539646",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/catalogue/",
+      "status": 200,
+      "sha256": "c5a89478901ab8883e67a75d0e846033af80a12c45b64a1630cf6014f1e17567",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/cli/",
+      "status": 200,
+      "sha256": "1f002fa2cbdf1c7ce2dcf772ec7026e929373472ba66bb48e76850e873c7531c",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/connect/",
+      "status": 200,
+      "sha256": "e53d3cdc5544cfa9027e4e6e835eea79fa5d806169dafe461077be9c289ce22e",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/deployment/",
+      "status": 200,
+      "sha256": "08371b6cf06ba0d646762477dc26df2a5bc9fe99cd3b803ab261800a1240d044",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/evaluations/",
+      "status": 200,
+      "sha256": "81e47d9a867cbf1b608335559f273b0eac98eae2a414bfad008f9dd1ba99c3fb",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/",
+      "status": 200,
+      "sha256": "8fdc05d4cb7394564f6e3ea305b5efd7cec0eca9ec89c0abf4f4c3f297acf0e9",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/product-extraction/",
+      "status": 200,
+      "sha256": "3ce6c82c43f0e788c7418587a8884bc2ee0204f0364936437aecee3c774a2572",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/quickstart/",
+      "status": 200,
+      "sha256": "5a0640cfd9676f3cf25aee3a9145ec476e055b11bd830245057748bad04a8718",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/shopping/",
+      "status": 200,
+      "sha256": "a169c7ba659cd96fd565d0478bd0b3d011d7f305b00a448f417045128db3b580",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/tools/create_cart/",
+      "status": 200,
+      "sha256": "1140cb71cb222e3f79058b51ca3d770d03e78b8fb93036d95c06fe3650c7d3ac",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/tools/create_checkout/",
+      "status": 200,
+      "sha256": "291933ac1a17f5a82f27eedf1054d9c87168b2369dd7633c13513f0722179086",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/tools/get_cart/",
+      "status": 200,
+      "sha256": "ab4596d4d00756f5a122fdfb2ab0aeeee9f59d224b02ea11a01b61878e9d7d0b",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/tools/get_checkout/",
+      "status": 200,
+      "sha256": "c9390aac416dcac008fa7ac8bbb3fd6c4af82d7544f4109845f3641144c93103",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/tools/get_order/",
+      "status": 200,
+      "sha256": "76e99905af263d4e152ea08790c1b719fa05b01c2257bc0bf050dc0efb99891d",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/tools/get_product/",
+      "status": 200,
+      "sha256": "2a5bb94be104a9748760a0a0fa9e1b58b93f0463dfb9b6f99a73960dc91f5bce",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/tools/",
+      "status": 200,
+      "sha256": "c1ee4d05c8bb3f2896216672e0906461005e3aca59ea6efe0695899c9b135b63",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/tools/prepare_payment/",
+      "status": 200,
+      "sha256": "c8fbe527d2d20edf126fb79b9746acdd917492ded57c9fe33b1991f096bd297a",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/tools/quote_cart/",
+      "status": 200,
+      "sha256": "cba342443cab85371046727d86026e8f7aee8ac79ffb5bca78de47a77f39128a",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/tools/search_products/",
+      "status": 200,
+      "sha256": "f8432d1084b3eeb5e7129a2c90a7430dbdaf23a49304042abe0aecd114c4928e",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/tools/search_products_batch/",
+      "status": 200,
+      "sha256": "e89c8c0f773465411db0b8abf6674589d632af2f072c2ea4ac57b0a0900e604e",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/tools/set_cart_item/",
+      "status": 200,
+      "sha256": "eda17873eff8ad1d6c5be0b6af3f3a8d968983b0585b9ce89e78584a362894a2",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/tools/set_checkout_details/",
+      "status": 200,
+      "sha256": "ad1b138662e73c92140d2843225b60c129990a306a1e00e0f7fa66de334f0152",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/tracing/",
+      "status": 200,
+      "sha256": "515addb4d723bf1ca373c35363cb69cda2cfc52c11d5e3cffd92890514a6660b",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/docs/troubleshooting/",
+      "status": 200,
+      "sha256": "e7e236323d68b54274f30b230dafb6cc886b569e43e745cd3a364ad95edfd1f3",
+      "matches_build": true
+    },
+    {
+      "path": "/zh-cn/",
+      "status": 200,
+      "sha256": "1c4e9cc10f2f371eaa274b689bf8b33d94191cd050759b1f9593a41a7faa33f4",
+      "matches_build": true
+    },
+    {
+      "path": "/docs/missing/",
+      "status": 404,
+      "html": true
+    },
+    {
+      "path": "/agent/v1/missing",
+      "status": 404,
+      "html": false
+    },
+    {
+      "path": "/site-assets/missing.js",
+      "status": 404,
+      "html": false
+    },
+    {
+      "path": "/.dev.vars",
+      "status": 404,
+      "html": false
+    }
+  ],
+  "public_evidence_files": 8,
+  "hosted_business_smoke": "Passed: catalogue, discovery, protected MCP, checkout replay and cart lock.",
+  "ci": {
+    "url": "https://github.com/brandlll-lee/shopagent-mcp/actions/runs/46146817287",
+    "status": "unverified; GitHub authentication unavailable"
+  },
+  "hosted_verified_at": "2026-11-28T13:11:50.107214+00:00",
+  "deployment_version": "959ec128-d72e-4d98-9504-ef4e101681c1"
+}

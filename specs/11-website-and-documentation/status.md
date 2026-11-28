@@ -1,6 +1,6 @@
 # Spec 11 status
 
-Implementation authorized on 2026-11-28. The reviewed interface is integrated into the existing Worker. Local checks are in progress. Deployment and four documentation-led Agent executions remain pending.
+Implemented and deployed on 2026-11-28. Local acceptance and hosted checks passed. The final push and main CI verification remain pending while GitHub access is unavailable.
 
 ## Delivery
 
@@ -12,4 +12,10 @@ Implementation authorized on 2026-11-28. The reviewed interface is integrated in
 
 ## Verification
 
-Local artifacts are under `.local/spec11/`. Browser checks cover five viewport sizes. The check script validates all 51 generated HTML files and their links. Published evidence will identify the final revision, CI run, model, and observed outcomes.
+`pnpm check` passed: 109 TypeScript integration tests, 68 Python tests, five site tests, five operator tests, 18 CLI tests, nine extraction tests, and CLI package isolation. `pnpm build` passed. Browser checks passed for 20 page and viewport combinations and 11 interaction checks. All 50 hosted pages matched the build. Four missing-route checks passed. See [verification](./evidence/verification.json).
+
+Two documentation tasks ran through MCP and CLI with isolated OpenCode 1.19.0 and `openai/gpt-6.1-sol`. Four executions passed after correcting an unintended intermediate-page requirement in the scorer. The original 2/4 result, unchanged responses, fetched sources, call identifiers, and corrected 4/4 result are retained in [evaluation evidence](./evidence/documentation-evals.json). Earlier provider and transport attempts remain in the [attempt inventory](./evidence/attempts.json). These tasks do not estimate general reliability or test payment.
+
+The first implementation commit is `7950f46a2cf6168e5f7a0170bfaf0baf449734c0`. Its [CI run](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/46146817287) was started, but its final result could not be read after GitHub authentication failed. No successful main CI result is claimed for this release.
+
+The site is available at [the public origin](https://shopagent-mcp-demo.xlee33333.workers.dev/) and [the Chinese documentation](https://shopagent-mcp-demo.xlee33333.workers.dev/zh-cn/docs/). The current Worker serves the site and the existing protected shopping interfaces. No paid plan or quota increase was enabled.

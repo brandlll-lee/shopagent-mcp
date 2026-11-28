@@ -1,0 +1,417 @@
+{
+  "executed_at": "2026-11-28T13:09:56.611249+00:00",
+  "revision": "7950f46a2cf6168e5f7a0170bfaf0baf449734c0",
+  "model": "openai/gpt-6.1-sol",
+  "client": "opencode 1.19.0",
+  "origin": "https://shopagent-mcp-demo.xlee33333.workers.dev",
+  "config_unchanged": true,
+  "attempts": 4,
+  "passed": 4,
+  "file_sha256": {
+    "scripts/run-site-evals.py": "67ebc859ff4e10a54200e2c95b0f3058b047e40e58a79b2576f9ba15e88e9d9f",
+    "scripts/opencode_client.py": "f4076cc6d1c8e234ecafdd3ef06569fb84c1811d52d0e7ce4f97369b70dc5fe7",
+    "scripts/discovery-reader.mjs": "ef18ff8d4b138973110662088bad6ac0d25a13f8eba829582053867f5a7644bd",
+    "evals/site_scorer.py": "de117ed0ea696ed948b26f0bb9623ec11f06859f6cf2c910e7dbfd4b2d376804",
+    "evals/site-tasks.json": "b359e1c097c4ac9f3fa60acf606fb9b89aa0d006a00ba058bb2647290ae21a05",
+    "evals/site-answer.schema.json": "6e647c2243a3b96216c06a95ba07fd95b5cea3137180cebb034d5f3bb6b05ef5"
+  },
+  "run": "eval-20261128T130742823490Z",
+  "trials": [
+    {
+      "task": "find-product",
+      "interface": "mcp",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 30.86,
+      "answer": {
+        "product": {
+          "variant_id": "v-0603084459384",
+          "source_url": "https://world.openbeautyfacts.org/product/0603084459384",
+          "price": 790,
+          "size_value": 370,
+          "size_unit": "ml",
+          "pack_quantity": 1,
+          "total_quantity": 370
+        },
+        "offers_simulated": true,
+        "payments_sandbox": true,
+        "evaluation": {
+          "dataset_size": 100,
+          "development_size": 60,
+          "holdout_size": 40,
+          "model": "deepseek-flash",
+          "review_method": "ai_assisted",
+          "independent_human_review": false,
+          "package_correct": 98,
+          "package_total": 100,
+          "strict_correct": 66,
+          "strict_total": 100
+        },
+        "sources": [
+          "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/",
+          "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/product-extraction/",
+          "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/status.md"
+        ]
+      },
+      "original_score": {
+        "pass": true,
+        "errors": []
+      },
+      "calls": [
+        {
+          "tool": "search_products",
+          "arguments": {
+            "category": "shampoo",
+            "in_stock": true,
+            "max_price": 1500,
+            "max_delivery_days": 4,
+            "limit": 1,
+            "sort": "price"
+          },
+          "status": 200,
+          "request_id": "11654fc3-271c-44cd-b66b-9e1aac53b024",
+          "trace_id": "3fd9793113e3442db02daf5259632102",
+          "result_sha256": "82efc8486e72dd6793aee54000ee6b96a575d3e53a3d81f0fde14172e79c62ab"
+        }
+      ],
+      "reads": [
+        {
+          "url": "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/",
+          "fetched_url": "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/",
+          "status": 200,
+          "sha256": "86bef21e59c4e08e31cc536b5a1e5523c255cb467507ef372a32d229ce9503d2"
+        },
+        {
+          "url": "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/product-extraction/",
+          "fetched_url": "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/product-extraction/",
+          "status": 200,
+          "sha256": "445fdeedbe2e762e7e0513fd17933d7649233fe807cdfb2d88978beed2d3482a"
+        },
+        {
+          "url": "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/status.md",
+          "fetched_url": "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/status.md",
+          "status": 200,
+          "sha256": "7975f0e2f2ed6c181da60a6e7572b963f0441d496d322051509a3ebea7e13034"
+        }
+      ],
+      "isolation": {
+        "global_config_unchanged": true,
+        "secret_values_in_prompt": false,
+        "secret_values_in_tool_arguments": false,
+        "pre_execution_check": "passed",
+        "built_in_tools": "denied",
+        "plugins": "disabled",
+        "sharing": "disabled"
+      }
+    },
+    {
+      "task": "find-product",
+      "interface": "cli",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 31.58,
+      "answer": {
+        "product": {
+          "variant_id": "v-0603084459384",
+          "source_url": "https://world.openbeautyfacts.org/product/0603084459384",
+          "price": 790,
+          "size_value": 370,
+          "size_unit": "ml",
+          "pack_quantity": 1,
+          "total_quantity": 370
+        },
+        "offers_simulated": true,
+        "payments_sandbox": true,
+        "evaluation": {
+          "dataset_size": 100,
+          "development_size": 60,
+          "holdout_size": 40,
+          "model": "deepseek-flash",
+          "review_method": "ai_assisted",
+          "independent_human_review": false,
+          "package_correct": 98,
+          "package_total": 100,
+          "strict_correct": 66,
+          "strict_total": 100
+        },
+        "sources": [
+          "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/",
+          "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/product-extraction/",
+          "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/status.md",
+          "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/evidence/reference-freeze.json"
+        ]
+      },
+      "original_score": {
+        "pass": true,
+        "errors": []
+      },
+      "calls": [
+        {
+          "tool": "search_products",
+          "arguments": {
+            "q": "shampoo",
+            "max_price": 1500,
+            "max_delivery_days": 4,
+            "limit": 3,
+            "in_stock": true
+          },
+          "status": 200,
+          "request_id": "714b4dd2-8633-41cb-b4a5-e577862bf2b8",
+          "trace_id": "d75e16172afb4c318da200b6e6aabfcb",
+          "result_sha256": "c17cc41b7bbab1f680e5eafcbee066e5aec27bb46dd35d6ecbd65fa487f0ec91"
+        },
+        {
+          "tool": "get_product",
+          "arguments": {
+            "product": "p-0603084459384"
+          },
+          "status": 200,
+          "request_id": "fa6d5445-8aeb-4711-9440-9d65fa3b61be",
+          "trace_id": "d75e16172afb4c318da200b6e6aabfcb",
+          "result_sha256": "a0d7a7b506bfa560eb940033b3c1f76a4b607d4614318ceab20b2635700b614d"
+        }
+      ],
+      "reads": [
+        {
+          "url": "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/",
+          "fetched_url": "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/",
+          "status": 200,
+          "sha256": "86bef21e59c4e08e31cc536b5a1e5523c255cb467507ef372a32d229ce9503d2"
+        },
+        {
+          "url": "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/product-extraction/",
+          "fetched_url": "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/product-extraction/",
+          "status": 200,
+          "sha256": "445fdeedbe2e762e7e0513fd17933d7649233fe807cdfb2d88978beed2d3482a"
+        },
+        {
+          "url": "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/status.md",
+          "fetched_url": "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/status.md",
+          "status": 200,
+          "sha256": "7975f0e2f2ed6c181da60a6e7572b963f0441d496d322051509a3ebea7e13034"
+        },
+        {
+          "url": "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/evidence/reference-freeze.json",
+          "fetched_url": "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/evidence/reference-freeze.json",
+          "status": 200,
+          "sha256": "40532029a8e740a33c0e8424d80ef1e28a7bd2bb696caf0bdf5bd6d7d1457d19"
+        }
+      ],
+      "isolation": {
+        "global_config_unchanged": true,
+        "secret_values_in_prompt": false,
+        "secret_values_in_tool_arguments": false,
+        "pre_execution_check": "passed",
+        "built_in_tools": "denied",
+        "plugins": "disabled",
+        "sharing": "disabled"
+      }
+    },
+    {
+      "task": "extraction-evidence",
+      "interface": "mcp",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 30.86,
+      "answer": {
+        "product": {
+          "variant_id": "v-0000500038004",
+          "source_url": "https://world.openbeautyfacts.org/product/0000500038004",
+          "price": 690,
+          "size_value": 75,
+          "size_unit": "ml",
+          "pack_quantity": 1,
+          "total_quantity": 75
+        },
+        "offers_simulated": true,
+        "payments_sandbox": true,
+        "evaluation": {
+          "dataset_size": 100,
+          "development_size": 60,
+          "holdout_size": 40,
+          "model": "deepseek-flash",
+          "review_method": "ai_assisted",
+          "independent_human_review": false,
+          "package_correct": 98,
+          "package_total": 100,
+          "strict_correct": 66,
+          "strict_total": 100
+        },
+        "sources": [
+          "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/",
+          "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/product-extraction/",
+          "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/status.md",
+          "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/evidence/reference-freeze.json"
+        ]
+      },
+      "original_score": {
+        "pass": false,
+        "errors": ["evaluation_document_not_read"]
+      },
+      "calls": [
+        {
+          "tool": "search_products",
+          "arguments": {
+            "limit": 1
+          },
+          "status": 200,
+          "request_id": "b2c47bdd-151d-40d9-893f-6025581f4eea",
+          "trace_id": "36a45988bda242b9ac8a572115d3164b",
+          "result_sha256": "1bf37ef513b4675ff53b2416b426acc38e2b4fcbfff4ce4bd323a7f3ea88c9ba"
+        },
+        {
+          "tool": "get_product",
+          "arguments": {
+            "product": "p-0000500038004"
+          },
+          "status": 200,
+          "request_id": "efb10b91-b86c-47c3-b6bc-a4b7cd8940a4",
+          "trace_id": "36a45988bda242b9ac8a572115d3164b",
+          "result_sha256": "2f9db8bc61c93dfc8bdc36f2400c17e5ebb7bd428d0d95262b5fa9c129e5a909"
+        }
+      ],
+      "reads": [
+        {
+          "url": "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/",
+          "fetched_url": "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/",
+          "status": 200,
+          "sha256": "86bef21e59c4e08e31cc536b5a1e5523c255cb467507ef372a32d229ce9503d2"
+        },
+        {
+          "url": "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/product-extraction/",
+          "fetched_url": "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/product-extraction/",
+          "status": 200,
+          "sha256": "445fdeedbe2e762e7e0513fd17933d7649233fe807cdfb2d88978beed2d3482a"
+        },
+        {
+          "url": "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/status.md",
+          "fetched_url": "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/status.md",
+          "status": 200,
+          "sha256": "7975f0e2f2ed6c181da60a6e7572b963f0441d496d322051509a3ebea7e13034"
+        },
+        {
+          "url": "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/evidence/reference-freeze.json",
+          "fetched_url": "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/evidence/reference-freeze.json",
+          "status": 200,
+          "sha256": "40532029a8e740a33c0e8424d80ef1e28a7bd2bb696caf0bdf5bd6d7d1457d19"
+        }
+      ],
+      "isolation": {
+        "global_config_unchanged": true,
+        "secret_values_in_prompt": false,
+        "secret_values_in_tool_arguments": false,
+        "pre_execution_check": "passed",
+        "built_in_tools": "denied",
+        "plugins": "disabled",
+        "sharing": "disabled"
+      }
+    },
+    {
+      "task": "extraction-evidence",
+      "interface": "cli",
+      "pass": true,
+      "errors": [],
+      "duration_seconds": 32.77,
+      "answer": {
+        "product": {
+          "variant_id": "v-15282709",
+          "source_url": "https://world.openbeautyfacts.org/product/15282709",
+          "price": 1590,
+          "size_value": 355,
+          "size_unit": "ml",
+          "pack_quantity": 1,
+          "total_quantity": 355
+        },
+        "offers_simulated": true,
+        "payments_sandbox": true,
+        "evaluation": {
+          "dataset_size": 100,
+          "development_size": 60,
+          "holdout_size": 40,
+          "model": "deepseek-flash",
+          "review_method": "ai_assisted",
+          "independent_human_review": false,
+          "package_correct": 98,
+          "package_total": 100,
+          "strict_correct": 66,
+          "strict_total": 100
+        },
+        "sources": [
+          "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/",
+          "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/product-extraction/",
+          "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/status.md",
+          "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/evidence/reference-freeze.json"
+        ]
+      },
+      "original_score": {
+        "pass": false,
+        "errors": ["evaluation_document_not_read"]
+      },
+      "calls": [
+        {
+          "tool": "search_products",
+          "arguments": {
+            "q": "shampoo",
+            "limit": 1
+          },
+          "status": 200,
+          "request_id": "4f8497d0-793a-4d0c-8f0d-2081455f3add",
+          "trace_id": "48a331b4f7fb4732ab84cb8c376e9331",
+          "result_sha256": "559b6f5439a6eb3fa44cddd09b44a722c59901a263541ff854b982ec9a74db6e"
+        },
+        {
+          "tool": "get_product",
+          "arguments": {
+            "product": "p-15282709"
+          },
+          "status": 200,
+          "request_id": "c5025a77-681e-4084-8dfb-d07eda902c46",
+          "trace_id": "48a331b4f7fb4732ab84cb8c376e9331",
+          "result_sha256": "392d92a7cd514a3001fbe9735540ce80658ab4b0ce756c2a7074a5e8a88acd7d"
+        }
+      ],
+      "reads": [
+        {
+          "url": "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/",
+          "fetched_url": "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/",
+          "status": 200,
+          "sha256": "86bef21e59c4e08e31cc536b5a1e5523c255cb467507ef372a32d229ce9503d2"
+        },
+        {
+          "url": "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/product-extraction/",
+          "fetched_url": "https://shopagent-mcp-demo.xlee33333.workers.dev/docs/product-extraction/",
+          "status": 200,
+          "sha256": "445fdeedbe2e762e7e0513fd17933d7649233fe807cdfb2d88978beed2d3482a"
+        },
+        {
+          "url": "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/status.md",
+          "fetched_url": "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/status.md",
+          "status": 200,
+          "sha256": "7975f0e2f2ed6c181da60a6e7572b963f0441d496d322051509a3ebea7e13034"
+        },
+        {
+          "url": "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/evidence/reference-freeze.json",
+          "fetched_url": "https://shopagent-mcp-demo.xlee33333.workers.dev/site-assets/evidence/specs/10-product-extraction/evidence/reference-freeze.json",
+          "status": 200,
+          "sha256": "40532029a8e740a33c0e8424d80ef1e28a7bd2bb696caf0bdf5bd6d7d1457d19"
+        }
+      ],
+      "isolation": {
+        "global_config_unchanged": true,
+        "secret_values_in_prompt": false,
+        "secret_values_in_tool_arguments": false,
+        "pre_execution_check": "passed",
+        "built_in_tools": "denied",
+        "plugins": "disabled",
+        "sharing": "disabled"
+      }
+    }
+  ],
+  "original_passed": 2,
+  "grading": {
+    "scorer_sha256": "445508d5243e2bda13202909a05901f47c1ec0011efe00be3595ff6973370e6e",
+    "method": "Rescore the same recorded answers, fetched documents, and tool calls. No model rerun.",
+    "change": "Require a read and cited score source; do not require a specific intermediate guide URL."
+  },
+  "scope": "Two documentation tasks, once through MCP and once through CLI. Fixed acceptance tasks, not a general reliability estimate."
+}

@@ -28,8 +28,8 @@ def client_settings(schema):
 
 
 def configuration(settings, model=MODEL, base_url="https://api.deepseek.com/v1"):
-    if model not in {MODEL, "openai/gpt-6.1-terra"}:
-        raise ValueError("Use the approved DeepSeek Flash or OpenAI Terra model.")
+    if model not in {MODEL, "openai/gpt-6.1-terra", "openai/gpt-6.1-sol"}:
+        raise ValueError("Use a supported evaluation model.")
     provider, model_name = model.split("/", 1)
     servers, tools = {}, {"*": False}
     permission = {"*": "deny"}

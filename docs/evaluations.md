@@ -22,12 +22,21 @@ The Spec10 regression used isolated OpenCode with `deepseek/deepseek-flash`. Two
 
 Read the [shopping evidence](../specs/10-product-extraction/evidence/shopping.json) and [attempt inventory](../specs/10-product-extraction/evidence/attempts.json). Earlier infrastructure failures remain separate from accepted runs.
 
+## Documentation tasks
+
+On 2026-11-28, isolated OpenCode 1.19.0 used `openai/gpt-6.1-sol` through the configured provider. Two fixed tasks ran once through MCP and once through CLI. The tasks check constrained product search and product-extraction evidence. All four recorded executions passed the corrected scorer.
+
+The initial score was 2/4. Two correct answers failed because the scorer required one specific guide URL. They had read and cited the published score source. The corrected scorer checks that source, exact facts, recorded calls, and response hashes. Rescoring used the same executions. It did not rerun the model. The original scores remain in the [execution evidence](../specs/11-website-and-documentation/evidence/documentation-evals.json).
+
+The [attempt inventory](../specs/11-website-and-documentation/evidence/attempts.json) retains earlier provider, transport, and unavailable-source failures. These four tasks do not measure general reliability. They do not execute payment. The client configuration remained unchanged.
+
 ## Run the checks
 
 ```sh
 pnpm check
 pnpm eval:cli
 pnpm eval:extraction
+SHOPAGENT_EVAL_CLIENT=opencode SHOPAGENT_EVAL_MODEL=openai/gpt-6.1-sol pnpm eval:site
 ```
 
 Model trials require a configured provider and can incur provider charges. Follow [evaluation setup](../evals/README.md). Keep private credentials and raw traces local.

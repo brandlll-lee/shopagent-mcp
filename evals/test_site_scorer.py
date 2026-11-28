@@ -26,6 +26,19 @@ class SiteScorerTests(unittest.TestCase):
         self.calls[0]={'tool':'get_product','result':{'ok':True,'product':{'variants':[self.product]}},'request_id':'r','trace_id':'t'}
         self.answer['evaluation']={'dataset_size':100,'development_size':60,'holdout_size':40,'model':'deepseek-flash','review_method':'ai_assisted','independent_human_review':False,'package_correct':98,'package_total':100,'strict_correct':66,'strict_total':100}
         self.reads.extend([self.read('/docs/evaluations/'),self.read('/specs/10-product-extraction/evidence/extraction.json')])
+        self.answer['sources'].append(self.reads[-1]['url'])
         self.assertTrue(score_site('extraction-evidence',self.answer,self.calls,self.reads,self.origin)['pass'])
+        self.reads.pop(1)
+        self.assertTrue(score_site('extraction-evidence',self.answer,self.calls,self.reads,self.origin)['pass'])
+        saved_sources=self.answer['sources'][:]
+        self.answer['sources']=[self.origin+'/docs/']
+        self.assertIn('evaluation_evidence_not_read',score_site('extraction-evidence',self.answer,self.calls,self.reads,self.origin)['errors'])
+        self.answer['sources']=saved_sources
+        saved_read=self.reads[-1]
+        self.reads[-1]=self.read('/specs/10-product-extraction/evidence/reference-freeze.json')
+        self.answer['sources'][-1]=self.reads[-1]['url']
+        self.assertIn('evaluation_evidence_not_read',score_site('extraction-evidence',self.answer,self.calls,self.reads,self.origin)['errors'])
+        self.reads[-1]=saved_read
+        self.answer['sources']=saved_sources
         self.answer['evaluation']['independent_human_review']=True
         self.assertFalse(score_site('extraction-evidence',self.answer,self.calls,self.reads,self.origin)['pass'])

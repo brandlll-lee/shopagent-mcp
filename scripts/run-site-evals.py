@@ -22,6 +22,19 @@ from codex_client import client_settings, client_version
 from cli_eval_support import decode_request
 
 
+def parse_response(data, content_type='application/json'):
+    raw=data.decode()
+    if 'text/event-stream' not in content_type:
+        return json.loads(raw)
+    lines=[]
+    for line in raw.splitlines():
+        if not line and lines:
+            break
+        if line.startswith('data:'):
+            lines.append(line[5:].removeprefix(' '))
+    return json.loads('\n'.join(lines))
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--task',choices=['find-product','extraction-evidence'])
@@ -51,7 +64,7 @@ def main():
                     if self.path!='/mcp' and not(self.path.startswith('/agent/v1/products') and (self.command=='GET' or self.path=='/agent/v1/products/batch')):
                         self.send_error(403);return
                     body=self.rfile.read(int(self.headers.get('Content-Length','0')))
-                    headers={'Authorization':'Bearer '+session['token'],'Content-Type':'application/json','Accept':'application/json, text/event-stream','traceparent':'00-'+trace_id+'-'+uuid.uuid4().hex[:16]+'-01'}
+                    headers={'User-Agent':'shopagent-evaluation/1.0','Authorization':'Bearer '+session['token'],'Content-Type':'application/json','Accept':'application/json, text/event-stream','traceparent':'00-'+trace_id+'-'+uuid.uuid4().hex[:16]+'-01'}
                     request=urllib.request.Request(origin+self.path,data=body if self.command=='POST' else None,headers=headers,method=self.command)
                     try:response=urllib.request.urlopen(request,timeout=60)
                     except urllib.error.HTTPError as error:response=error
@@ -59,10 +72,12 @@ def main():
                     self.send_response(response.status)
                     self.send_header('Content-Type',response.headers.get('Content-Type','application/json'))
                     self.end_headers();self.wfile.write(data)
-                    parsed=json.loads(data.decode().removeprefix('data: ').strip())
+                    if self.path=='/mcp' and (self.command!='POST' or not body):return
                     if self.path=='/mcp':
                         incoming=json.loads(body)
                         if incoming.get('method')!='tools/call':return
+                    parsed=parse_response(data,response.headers.get('Content-Type','application/json'))
+                    if self.path=='/mcp':
                         name=incoming['params']['name'];arguments=incoming['params']['arguments'];parsed=parsed.get('result',{}).get('structuredContent',{})
                     else:name,arguments=decode_request(self.command,self.path,body.decode(),routes)
                     calls.append({'tool':name,'arguments':arguments,'result':parsed,'request_id':response.headers.get('x-request-id'),'trace_id':response.headers.get('x-trace-id'),'status':response.status})
@@ -98,6 +113,7 @@ def main():
             if result.get('infrastructure_error'):break
         if results and results[-1].get('infrastructure_error'):break
     report={'executed_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'revision':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'model':model,'client':client_version(command),'origin':origin,'config_unchanged':before==hashlib.sha256(config.read_bytes()).hexdigest(),'attempts':len(results),'passed':sum(r['pass'] for r in results),'results':results}
+    report['file_sha256']={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in ['scripts/run-site-evals.py','scripts/opencode_client.py','scripts/discovery-reader.mjs','evals/site_scorer.py','evals/site-tasks.json','evals/site-answer.schema.json']}
     (area/'report.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     print(json.dumps({k:report[k] for k in ['attempts','passed','model','config_unchanged']}),str(area),flush=True)
     return 0 if report['config_unchanged'] and results and all(r['pass'] for r in results) else 1

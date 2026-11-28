@@ -75,4 +75,12 @@ test("Markdown links resolve through the published manifest", () => {
     /github.com.*src\/mcp\/server.ts$/,
   );
   assert.throws(() => resolveLink("docs/cli.md", "./does-not-exist.md", "en"));
+  assert.equal(
+    resolveLink(
+      "docs/evaluations.md",
+      "../specs/10-product-extraction/evidence/extraction.json",
+      "en",
+    ),
+    "/site-assets/evidence/specs/10-product-extraction/evidence/extraction.json",
+  );
 });

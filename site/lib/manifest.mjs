@@ -2,10 +2,20 @@ import { existsSync } from "node:fs";
 import { posix, relative } from "node:path";
 
 export const repository = "https://github.com/brandlll-lee/shopagent-mcp";
+export const publicEvidence = [
+  "specs/10-product-extraction/status.md",
+  "specs/10-product-extraction/evidence/extraction.json",
+  "specs/10-product-extraction/evidence/reference-freeze.json",
+  "specs/10-product-extraction/evidence/shopping.json",
+  "specs/10-product-extraction/evidence/attempts.json",
+  "specs/11-website-and-documentation/evidence/documentation-evals.json",
+  "specs/11-website-and-documentation/evidence/attempts.json",
+  "specs/11-website-and-documentation/evidence/verification.json",
+].map((source) => ({ source, path: `/site-assets/evidence/${source}` }));
 export const pageManifest = [
   {
     path: "/docs/",
-    mode: "reference",
+    mode: "explanation",
     source: "docs/overview.md",
     title: "Overview",
     zh: "概览",
@@ -21,7 +31,7 @@ export const pageManifest = [
   },
   {
     path: "/docs/connect/",
-    mode: "reference",
+    mode: "how-to",
     source: "docs/clients.md",
     title: "Connect an agent",
     zh: "连接 Agent",
@@ -29,7 +39,7 @@ export const pageManifest = [
   },
   {
     path: "/docs/cli/",
-    mode: "reference",
+    mode: "how-to",
     source: "docs/cli.md",
     title: "Use the CLI",
     zh: "使用 CLI",
@@ -45,7 +55,7 @@ export const pageManifest = [
   },
   {
     path: "/docs/shopping/",
-    mode: "reference",
+    mode: "how-to",
     source: "docs/agent-guide.md",
     title: "Complete a test purchase",
     zh: "完成测试购买",
@@ -61,7 +71,7 @@ export const pageManifest = [
   },
   {
     path: "/docs/product-extraction/",
-    mode: "reference",
+    mode: "how-to",
     source: "docs/product-extraction.md",
     title: "Extract and review products",
     zh: "提取和审核商品",
@@ -69,7 +79,7 @@ export const pageManifest = [
   },
   {
     path: "/docs/tracing/",
-    mode: "reference",
+    mode: "explanation",
     source: "docs/tracing.md",
     title: "Trace a request",
     zh: "追踪一次请求",
@@ -77,7 +87,7 @@ export const pageManifest = [
   },
   {
     path: "/docs/evaluations/",
-    mode: "reference",
+    mode: "explanation",
     source: "docs/evaluations.md",
     title: "Evaluate an agent",
     zh: "评测 Agent",
@@ -85,7 +95,7 @@ export const pageManifest = [
   },
   {
     path: "/docs/deployment/",
-    mode: "reference",
+    mode: "how-to",
     source: "docs/deployment.md",
     title: "Deploy the service",
     zh: "部署服务",
@@ -93,7 +103,7 @@ export const pageManifest = [
   },
   {
     path: "/docs/troubleshooting/",
-    mode: "reference",
+    mode: "how-to",
     source: "docs/troubleshooting.md",
     title: "Resolve an error",
     zh: "排查错误",
@@ -117,8 +127,10 @@ export function resolveLink(source, href, locale) {
     (page) => page.source === target || sourceFor(page, "zh-cn") === target,
   );
   return (
-    (page ? localize(page.path, locale) : `${repository}/blob/main/${target}`) +
-    (anchor ? `#${anchor}` : "")
+    (page
+      ? localize(page.path, locale)
+      : publicEvidence.find((item) => item.source === target)?.path ||
+        `${repository}/blob/main/${target}`) + (anchor ? `#${anchor}` : "")
   );
 }
 export function remarkLinks() {

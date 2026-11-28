@@ -1,0 +1,110 @@
+{
+  "earlier_attempts": [
+    {
+      "run": "eval-20261128T125414979915Z",
+      "model": "openai/gpt-6.1-terra",
+      "attempts": 1,
+      "passed": 0,
+      "disposition": "Superseded pilot; excluded from release acceptance.",
+      "reason": "The configured provider did not offer the requested Terra model.",
+      "trials": [
+        {
+          "task": "find-product",
+          "interface": "mcp",
+          "pass": false,
+          "errors": ["client_failed"]
+        }
+      ]
+    },
+    {
+      "run": "eval-20261128T125456071423Z",
+      "model": "openai/gpt-6.1-sol",
+      "attempts": 4,
+      "passed": 0,
+      "disposition": "Superseded pilot; excluded from release acceptance.",
+      "reason": "The evaluation proxy received HTTP 403 and linked GitHub evidence returned HTTP 404.",
+      "trials": [
+        {
+          "task": "find-product",
+          "interface": "mcp",
+          "pass": false,
+          "errors": [
+            "product_not_observed_through_assigned_interface",
+            "missing_correlated_calls"
+          ]
+        },
+        {
+          "task": "find-product",
+          "interface": "cli",
+          "pass": false,
+          "errors": [
+            "product_not_observed_through_assigned_interface",
+            "missing_correlated_calls"
+          ]
+        },
+        {
+          "task": "extraction-evidence",
+          "interface": "mcp",
+          "pass": false,
+          "errors": [
+            "product_not_observed_through_assigned_interface",
+            "evaluation_evidence_not_read",
+            "missing_correlated_calls"
+          ]
+        },
+        {
+          "task": "extraction-evidence",
+          "interface": "cli",
+          "pass": false,
+          "errors": [
+            "product_not_observed_through_assigned_interface",
+            "evaluation_evidence_not_read",
+            "missing_correlated_calls"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "eval-20261128T125731571931Z",
+      "model": "openai/gpt-6.1-sol",
+      "attempts": 4,
+      "passed": 1,
+      "disposition": "Superseded pilot; excluded from release acceptance.",
+      "reason": "The proxy did not decode MCP event-stream responses. Linked GitHub evidence returned HTTP 404. One CLI task passed.",
+      "trials": [
+        {
+          "task": "find-product",
+          "interface": "mcp",
+          "pass": false,
+          "errors": [
+            "product_not_observed_through_assigned_interface",
+            "missing_correlated_calls"
+          ]
+        },
+        {
+          "task": "find-product",
+          "interface": "cli",
+          "pass": true,
+          "errors": []
+        },
+        {
+          "task": "extraction-evidence",
+          "interface": "mcp",
+          "pass": false,
+          "errors": [
+            "product_not_observed_through_assigned_interface",
+            "evaluation_evidence_not_read",
+            "missing_correlated_calls"
+          ]
+        },
+        {
+          "task": "extraction-evidence",
+          "interface": "cli",
+          "pass": false,
+          "errors": ["evaluation_evidence_not_read"]
+        }
+      ]
+    }
+  ],
+  "release_run": "eval-20261128T130742823490Z"
+}
