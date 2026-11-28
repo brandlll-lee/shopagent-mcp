@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { candidateSchema, packageQuantitySchema } from "./extraction";
+import { candidateSchema, packageQuantitySchema } from "./extraction.ts";
 
 const text = z.string().trim().min(1).max(100);
 export const searchSchema = z.strictObject({

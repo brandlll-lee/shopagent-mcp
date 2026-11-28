@@ -2,6 +2,16 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { extractRecord, hash, reusableResult } from "./extract-catalog.mjs";
 
+test("Node loads the catalogue contract used by hosted verification", async () => {
+  const { quantitySchema } = await import("../src/catalog/contracts.ts");
+  const quantity = {
+    size: { value: 50, unit: "piece" },
+    pack_quantity: 2,
+    total_quantity: 100,
+  };
+  assert.deepEqual(quantitySchema.parse(quantity), quantity);
+});
+
 const blank = {
   package: null,
   category: null,

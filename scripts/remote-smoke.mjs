@@ -217,6 +217,6 @@ console.log(
     discovery: 200,
     published_documents: links.length,
     feed_variants: products.length,
-    feed_pages: 2,
+    feed_pages: Math.ceil(products.length / 20),
   }),
 );
