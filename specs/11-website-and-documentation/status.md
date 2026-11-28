@@ -1,6 +1,6 @@
 # Spec 11 status
 
-Implemented and deployed on 2026-11-28. Local acceptance and hosted checks passed. The final push and main CI verification remain pending while GitHub access is unavailable.
+Implemented, deployed, and pushed to main on 2026-11-28. Local acceptance and hosted checks passed. Main CI verification is blocked by a GitHub account restriction.
 
 ## Delivery
 
@@ -16,6 +16,6 @@ Implemented and deployed on 2026-11-28. Local acceptance and hosted checks passe
 
 Two documentation tasks ran through MCP and CLI with isolated OpenCode 1.19.0 and `openai/gpt-6.1-sol`. Four executions passed after correcting an unintended intermediate-page requirement in the scorer. The original 2/4 result, unchanged responses, fetched sources, call identifiers, and corrected 4/4 result are retained in [evaluation evidence](./evidence/documentation-evals.json). Earlier provider and transport attempts remain in the [attempt inventory](./evidence/attempts.json). These tasks do not estimate general reliability or test payment.
 
-The first implementation commit is `7950f46a2cf6168e5f7a0170bfaf0baf449734c0`. Its [CI run](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/46146817287) was started, but its final result could not be read after GitHub authentication failed. No successful main CI result is claimed for this release.
+The implementation and evidence are committed as `7950f46` and `805ae19` on main. GitHub authentication and push succeeded. GitHub rejected a CI dispatch with HTTP 422: `Actions has been disabled for this user.` The repository workflow is active, but the account restriction must be resolved before [main CI](https://github.com/brandlll-lee/shopagent-mcp/actions/workflows/ci.yml) can run. No successful main CI result is claimed for this release.
 
 The site is available at [the public origin](https://shopagent-mcp-demo.xlee33333.workers.dev/) and [the Chinese documentation](https://shopagent-mcp-demo.xlee33333.workers.dev/zh-cn/docs/). The current Worker serves the site and the existing protected shopping interfaces. No paid plan or quota increase was enabled.

@@ -510,8 +510,12 @@
   "public_evidence_files": 8,
   "hosted_business_smoke": "Passed: catalogue, discovery, protected MCP, checkout replay and cart lock.",
   "ci": {
-    "url": "https://github.com/brandlll-lee/shopagent-mcp/actions/runs/46146817287",
-    "status": "unverified; GitHub authentication unavailable"
+    "url": "https://github.com/brandlll-lee/shopagent-mcp/actions/workflows/ci.yml",
+    "status": "blocked",
+    "reason": "Actions has been disabled for this user.",
+    "http_status": 422,
+    "push": "succeeded",
+    "implementation_commit": "805ae1936b45f0dfdc2c927088fe43160c68e0bc"
   },
   "hosted_verified_at": "2026-11-28T13:11:50.107214+00:00",
   "deployment_version": "959ec128-d72e-4d98-9504-ef4e101681c1"
