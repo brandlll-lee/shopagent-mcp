@@ -8,15 +8,15 @@ An MCP server for product search, session-owned carts, checkout proposals, and v
 
 The invited demo is at **https://shopagent-mcp-demo.xlee33333.workers.dev/mcp**. Ask the operator for a private 24-hour bearer credential. MCP tool discovery and business calls require it. Configure it through your client's private header or environment setting. The demo uses manual bearer configuration. It does not implement MCP OAuth. Health is public at `/health`.
 
-Public [discovery instructions](https://shopagent-mcp-demo.xlee33333.workers.dev/llms.txt) link to the [agent guide](./docs/agent-guide.md) and the [product feed](https://shopagent-mcp-demo.xlee33333.workers.dev/products.json). Feed reads need no invitation. The feed uses the same D1 facts as MCP. Follow `next_page` to read all 30 variants. Prices, stock, and delivery are simulated. Read current tool facts before checkout.
+Public [discovery instructions](https://shopagent-mcp-demo.xlee33333.workers.dev/llms.txt) link to the [agent guide](./docs/agent-guide.md) and the [product feed](https://shopagent-mcp-demo.xlee33333.workers.dev/products.json). Feed reads need no invitation. The feed uses the same D1 facts as MCP. Follow `next_page` to read all 100 variants. Prices, stock, and delivery are simulated. Read current tool facts before checkout.
 
 Local setup remains available below. See [deployment and recovery](./docs/deployment.md) for separate cloud D1, invitation revocation, Stripe Sandbox setup, CI deployment, and remote evaluation. Offers are simulated. Payments use Sandbox only.
 
 ## Catalogue
 
-Thirty real packaging records come from Open Beauty Facts. The catalogue has thirty products and thirty variants across shampoo, soap, toothpaste, face cream, and deodorant. Source names, brands, quantities, ingredients, and provenance are preserved. Prices, inventory, and delivery are **simulated**. Source links are references, not checkout links.
+One hundred real records come from Open Beauty Facts. The catalogue has 100 products and 100 variants across shampoo, soap, toothpaste, face cream, and deodorant. Source names, brands, quantities, ingredients, and provenance are preserved. Prices, inventory, and delivery are **simulated**. Source links are references, not checkout links.
 
-Contains data from [Open Beauty Facts](https://world.openbeautyfacts.org/), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1.0/). See [data provenance and licensing](./data/README.md). Data normalization and server-side search do not use an LLM.
+Contains data from [Open Beauty Facts](https://world.openbeautyfacts.org/), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1.0/). See [data provenance and licensing](./data/README.md). Offline extraction uses DeepSeek Flash and recorded review. Search reads the reviewed D1 facts. See the [extraction and review workflow](./docs/product-extraction.md).
 
 ## Quick start
 

@@ -1,0 +1,23 @@
+{
+  "typescript_tests": 106,
+  "python_tests": 62,
+  "operator_tests": 4,
+  "cli_tests": 18,
+  "extraction_runner_and_scorer_tests": 8,
+  "worker_build": "passed",
+  "comment_review": {
+    "new_comments": 0,
+    "new_suppressions": 0,
+    "deletions": 0,
+    "restorations": 0,
+    "open_findings": []
+  },
+  "logs": {
+    ".local/spec10-check.log": "937d9023487ca2d50efaf38fbf18271c3d7712eee0782a0659607ba2371108da",
+    ".local/spec10-build.log": "8940acb1731583e1227c217ad06128a8b01caa69feac0df7b50c4111347deac2",
+    ".local/spec10-tdd-red.log": "9bfa66a24912ba7b279b8d4fb6090f96590151bd15473872a2d8b6af08cd0e7d",
+    ".local/spec10-tdd-green.log": "868fb0df606e85a069190f93792c7025144980460308c96e12189518156e97ea",
+    ".local/spec10/fixture-red.log": "1ca09c97ff79aacf39097a7e94caa5b1221d28ac39794c3bec9f8e4bb5e097bf",
+    ".local/spec10/fixture-green.log": "4a203f958ef9d765ff1f89816631e1bdf553b4acf1d56449f1d10ad92bb46ff3"
+  }
+}

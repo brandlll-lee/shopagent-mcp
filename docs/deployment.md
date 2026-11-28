@@ -68,6 +68,8 @@ Run the three existing local suites separately: catalogue 36 attempts, checkout 
 
 ## Schema cutover
 
-The deployment job first publishes a short maintenance response with HTTP 503 and `Retry-After: 30`. It waits twenty seconds for active requests to finish, applies the D1 migrations, then publishes the checked application. A bounded read-only health retry waits for the new deployment to become reachable before hosted smoke checks. Stripe retries a rejected webhook. Maintenance does not delete sessions or orders.
+The deployment job first publishes a short maintenance response with HTTP 503 and `Retry-After: 30`. It waits twenty seconds for active requests to finish, applies the D1 migrations, publishes the reviewed catalogue, then publishes the checked application. A bounded read-only health retry waits for the new deployment to become reachable before hosted smoke checks. Stripe retries a rejected webhook. Maintenance does not delete sessions or orders.
 
 If migration or application deployment fails, requests remain paused. Repair the failing step and rerun CI. Do not publish the old application over an incompatible migrated schema. Spec08 keeps a private pre-migration backup of the affected tables and records their financial row counts before and after deployment.
+
+The catalogue release updates product facts and search entries together. Existing offer amounts and order snapshots remain stored. A draft can become stale when its current product facts change. Read it again and rebuild it when the server requests a refresh.

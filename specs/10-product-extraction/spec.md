@@ -2,7 +2,7 @@
 
 ## Outcome
 
-Extract product facts from 100 fixed Open Beauty Facts records with DeepSeek Flash. Validate each candidate, request bounded corrections, and let a human review the result before publication. Measure extraction against human-reviewed references. Keep the existing shopping interfaces and order history usable.
+Extract product facts from 100 fixed Open Beauty Facts records with DeepSeek Flash. Validate each candidate, request bounded corrections, and require a recorded review of the result before publication. Measure extraction against separately reviewed references. Keep the existing shopping interfaces and order history usable.
 
 Status: In progress. Implementation approved on 2026-11-28.
 
@@ -13,27 +13,27 @@ Status: In progress. Implementation approved on 2026-11-28.
 3. Extract package facts, category, purpose, source ingredient text, explicit variant attributes, and explicit source claims. Preserve evidence for extracted facts. Treat product text as untrusted data. Keep source identifiers and simulated offers outside model control.
 4. Use a direct HTTPS request to the official DeepSeek endpoint with `deepseek-flash` and JSON output. Reuse the installed Zod library. Do not change local Agent configuration. Read credentials only inside the process. Never put credentials in prompts, command arguments, artifacts, or logs.
 5. Validate external data before use. Return field paths and rules to the model after a content error. Permit an initial response and at most two corrections. Record transport failures separately. Save completed records and resume without repeating them when source, prompt, schema, and model settings match.
-6. Generate a local HTML review page. Show source, evidence, editable candidate, and validation findings. Export reference labels or publication decisions as JSON. Require a named human reviewer and bind each decision to the source and candidate digest. Never create human approval programmatically.
+6. Generate a local HTML review page. Show source, evidence, editable candidate, and validation findings. Export reference labels or publication decisions as JSON. Require a named reviewer and an explicit human or AI-assisted review method and bind each decision to the source and candidate digest. Do not represent AI-assisted decisions as independent human approval.
 7. Keep reference labeling separate from candidate publication review. Do not display model candidates in the reference page. Use 60 development records and 40 holdout records. Report actual split coverage. Score first and final outputs separately. Keep failures in denominators. A reference gap is not a correct unknown answer.
-8. Compare the existing quantity parser, its package-preserving correction, and the LLM on common fields. Report field precision, coverage, unknown handling, exact-record correctness, corrections, tokens, latency, and human changes. Report unsupported baseline fields separately. Do not score manual category mappings as automatic extraction.
+8. Compare the existing quantity parser, its package-preserving correction, and the LLM on common fields. Report field precision, coverage, unknown handling, exact-record correctness, corrections, tokens, latency, and reviewer changes. Report unsupported baseline fields separately. Do not score manual category mappings as automatic extraction.
 9. Publish only a complete, validated review export. Preserve existing IDs and offers. Use a transaction to update products and search facts. Repeated publication must converge. Keep stored checkout and payment snapshots unchanged. Update all affected contracts, feed output, fixtures, documentation, and scorers.
 10. Record extraction attempts as structured events with a run ID, record ID, attempt, durations, outcome, and artifact hashes. Retain source and model outputs in the local run directory. Publish only public source data and redacted acceptance evidence.
 
 ## Acceptance
 
-| ID | Required evidence |
-| --- | --- |
+| ID    | Required evidence                                                         |
+| ----- | ------------------------------------------------------------------------- |
 | AC-01 | 100 distinct source records with reproducible selection and a 60/40 split |
-| AC-02 | Parser and schema tests preserve multipack hierarchy and unknown values |
-| AC-03 | Real API extraction attempts with model and input hashes recorded |
-| AC-04 | Correction, retry limit, transport failure, and resume tests |
-| AC-05 | Browser verification of reference and publication review pages |
-| AC-06 | Publication rejects missing, stale, invalid, or unreviewed decisions |
-| AC-07 | D1 integration tests preserve cart ownership and stored order facts |
-| AC-08 | Human-reviewed reference evaluation and a real shopping regression |
-| AC-09 | English specification, bilingual usage instructions, and passing main CI |
+| AC-02 | Parser and schema tests preserve multipack hierarchy and unknown values   |
+| AC-03 | Real API extraction attempts with model and input hashes recorded         |
+| AC-04 | Correction, retry limit, transport failure, and resume tests              |
+| AC-05 | Browser verification of reference and publication review pages            |
+| AC-06 | Publication rejects missing, stale, invalid, or unreviewed decisions      |
+| AC-07 | D1 integration tests preserve cart ownership and stored order facts       |
+| AC-08 | Reviewed reference evaluation and a real shopping regression              |
+| AC-09 | English specification, bilingual usage instructions, and passing main CI  |
 
-Human reference labeling and publication approval require user input. If those inputs are pending, report the pending acceptance items. Do not claim full completion or a measured accuracy gain.
+The user authorized AI-assisted reference labeling and publication review on 2026-11-28. Record that method on every decision. Freeze references before candidate comparison. The result does not constitute independent human evaluation.
 
 ## Boundary
 

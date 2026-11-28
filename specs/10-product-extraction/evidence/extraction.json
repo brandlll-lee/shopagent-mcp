@@ -1,0 +1,4143 @@
+{
+  "run": "704f2034cfd44fbcd03c4ae16c655c31eb418bc062c57c1b4d7dc496f9592722",
+  "review_method": ["ai_assisted"],
+  "independent_human_review": false,
+  "splits": {
+    "development": {
+      "first": {
+        "records": 60,
+        "exact_records": 40,
+        "fields": {
+          "package": {
+            "correct": 59,
+            "records": 60,
+            "predicted_known": 55,
+            "reference_known": 54,
+            "correct_known": 54,
+            "reference_unknown": 6,
+            "correct_unknown": 5
+          },
+          "category": {
+            "correct": 60,
+            "records": 60,
+            "predicted_known": 60,
+            "reference_known": 60,
+            "correct_known": 60,
+            "reference_unknown": 0,
+            "correct_unknown": 0
+          },
+          "purpose": {
+            "correct": 60,
+            "records": 60,
+            "predicted_known": 60,
+            "reference_known": 60,
+            "correct_known": 60,
+            "reference_unknown": 0,
+            "correct_unknown": 0
+          },
+          "ingredients_text": {
+            "correct": 60,
+            "records": 60,
+            "predicted_known": 50,
+            "reference_known": 50,
+            "correct_known": 50,
+            "reference_unknown": 10,
+            "correct_unknown": 10
+          },
+          "variant_attributes": {
+            "correct": 41,
+            "records": 60,
+            "predicted_known": 29,
+            "reference_known": 23,
+            "correct_known": 10,
+            "reference_unknown": 37,
+            "correct_unknown": 31
+          },
+          "claims": {
+            "correct": 60,
+            "records": 60,
+            "predicted_known": 20,
+            "reference_known": 20,
+            "correct_known": 20,
+            "reference_unknown": 40,
+            "correct_unknown": 40
+          }
+        },
+        "details": [
+          {
+            "code": "0000500038004",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "00014426",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "00014593",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "00015063",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "0030772053805",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0035000525031",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0037000537076",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "0038341105955",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0040059007312",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0056594020467",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0079400123329",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0079400352972",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "0079400531339",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "0603084459490",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0603084560691",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0810095592614",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0810112515848",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "12719594",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "20060909",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "20060923",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "20434182",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "20796709",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "2200202659770",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3094905001405",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3178040433809",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3222474977962",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3222475571121",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3250391433247",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3250391563647",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3263855775333",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3337871320362",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3337875567176",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3350033596092",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3474630288072",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3504108012936",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3549620005813",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3564700726709",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3574661312170",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3596710369614",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3596710514380",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3600542453127",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3607343816281",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3760162120691",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3760269770225",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "4005808999675",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "4008890009512",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "4306188064190",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "4311596018260",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "4686735028975",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "5021320154353",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "5905699596016",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "7314571151010",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8001090047489",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "8001090573049",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8712561258036",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8712561961196",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8717953135704",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "8901030937521",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8901277013095",
+            "correct": false,
+            "fields": {
+              "package": false,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "96033234",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          }
+        ]
+      },
+      "final": {
+        "records": 60,
+        "exact_records": 40,
+        "fields": {
+          "package": {
+            "correct": 59,
+            "records": 60,
+            "predicted_known": 55,
+            "reference_known": 54,
+            "correct_known": 54,
+            "reference_unknown": 6,
+            "correct_unknown": 5
+          },
+          "category": {
+            "correct": 60,
+            "records": 60,
+            "predicted_known": 60,
+            "reference_known": 60,
+            "correct_known": 60,
+            "reference_unknown": 0,
+            "correct_unknown": 0
+          },
+          "purpose": {
+            "correct": 60,
+            "records": 60,
+            "predicted_known": 60,
+            "reference_known": 60,
+            "correct_known": 60,
+            "reference_unknown": 0,
+            "correct_unknown": 0
+          },
+          "ingredients_text": {
+            "correct": 60,
+            "records": 60,
+            "predicted_known": 50,
+            "reference_known": 50,
+            "correct_known": 50,
+            "reference_unknown": 10,
+            "correct_unknown": 10
+          },
+          "variant_attributes": {
+            "correct": 41,
+            "records": 60,
+            "predicted_known": 29,
+            "reference_known": 23,
+            "correct_known": 10,
+            "reference_unknown": 37,
+            "correct_unknown": 31
+          },
+          "claims": {
+            "correct": 60,
+            "records": 60,
+            "predicted_known": 20,
+            "reference_known": 20,
+            "correct_known": 20,
+            "reference_unknown": 40,
+            "correct_unknown": 40
+          }
+        },
+        "details": [
+          {
+            "code": "0000500038004",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "00014426",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "00014593",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "00015063",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "0030772053805",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0035000525031",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0037000537076",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "0038341105955",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0040059007312",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0056594020467",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0079400123329",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0079400352972",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "0079400531339",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "0603084459490",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0603084560691",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0810095592614",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0810112515848",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "12719594",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "20060909",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "20060923",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "20434182",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "20796709",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "2200202659770",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3094905001405",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3178040433809",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3222474977962",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3222475571121",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3250391433247",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3250391563647",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3263855775333",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3337871320362",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3337875567176",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3350033596092",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3474630288072",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3504108012936",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3549620005813",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3564700726709",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3574661312170",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3596710369614",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3596710514380",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3600542453127",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3607343816281",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3760162120691",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3760269770225",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "4005808999675",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "4008890009512",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "4306188064190",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "4311596018260",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "4686735028975",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "5021320154353",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "5905699596016",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "7314571151010",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8001090047489",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "8001090573049",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8712561258036",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8712561961196",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8717953135704",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "8901030937521",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8901277013095",
+            "correct": false,
+            "fields": {
+              "package": false,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "96033234",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          }
+        ]
+      },
+      "original_parser": {
+        "records": 60,
+        "exact_records": 54,
+        "fields": {
+          "package": {
+            "correct": 54,
+            "records": 60,
+            "predicted_known": 48,
+            "reference_known": 54,
+            "correct_known": 48,
+            "reference_unknown": 6,
+            "correct_unknown": 6
+          }
+        },
+        "details": [
+          {
+            "code": "0000500038004",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "00014426",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "00014593",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "00015063",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0030772053805",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0035000525031",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0037000537076",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0038341105955",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0040059007312",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0056594020467",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0079400123329",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0079400352972",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0079400531339",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0603084459490",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0603084560691",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0810095592614",
+            "correct": false,
+            "fields": {
+              "package": false
+            }
+          },
+          {
+            "code": "0810112515848",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "12719594",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "20060909",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "20060923",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "20434182",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "20796709",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "2200202659770",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3094905001405",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3178040433809",
+            "correct": false,
+            "fields": {
+              "package": false
+            }
+          },
+          {
+            "code": "3222474977962",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3222475571121",
+            "correct": false,
+            "fields": {
+              "package": false
+            }
+          },
+          {
+            "code": "3250391433247",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3250391563647",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3263855775333",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3337871320362",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3337875567176",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3350033596092",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3474630288072",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3504108012936",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3549620005813",
+            "correct": false,
+            "fields": {
+              "package": false
+            }
+          },
+          {
+            "code": "3564700726709",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3574661312170",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3596710369614",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3596710514380",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3600542453127",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3607343816281",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3760162120691",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3760269770225",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4005808999675",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4008890009512",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4306188064190",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4311596018260",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4686735028975",
+            "correct": false,
+            "fields": {
+              "package": false
+            }
+          },
+          {
+            "code": "5021320154353",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "5905699596016",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "7314571151010",
+            "correct": false,
+            "fields": {
+              "package": false
+            }
+          },
+          {
+            "code": "8001090047489",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8001090573049",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8712561258036",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8712561961196",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8717953135704",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8901030937521",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8901277013095",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "96033234",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          }
+        ]
+      },
+      "corrected_parser": {
+        "records": 60,
+        "exact_records": 54,
+        "fields": {
+          "package": {
+            "correct": 54,
+            "records": 60,
+            "predicted_known": 48,
+            "reference_known": 54,
+            "correct_known": 48,
+            "reference_unknown": 6,
+            "correct_unknown": 6
+          }
+        },
+        "details": [
+          {
+            "code": "0000500038004",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "00014426",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "00014593",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "00015063",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0030772053805",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0035000525031",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0037000537076",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0038341105955",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0040059007312",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0056594020467",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0079400123329",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0079400352972",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0079400531339",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0603084459490",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0603084560691",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0810095592614",
+            "correct": false,
+            "fields": {
+              "package": false
+            }
+          },
+          {
+            "code": "0810112515848",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "12719594",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "20060909",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "20060923",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "20434182",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "20796709",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "2200202659770",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3094905001405",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3178040433809",
+            "correct": false,
+            "fields": {
+              "package": false
+            }
+          },
+          {
+            "code": "3222474977962",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3222475571121",
+            "correct": false,
+            "fields": {
+              "package": false
+            }
+          },
+          {
+            "code": "3250391433247",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3250391563647",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3263855775333",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3337871320362",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3337875567176",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3350033596092",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3474630288072",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3504108012936",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3549620005813",
+            "correct": false,
+            "fields": {
+              "package": false
+            }
+          },
+          {
+            "code": "3564700726709",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3574661312170",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3596710369614",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3596710514380",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3600542453127",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3607343816281",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3760162120691",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3760269770225",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4005808999675",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4008890009512",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4306188064190",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4311596018260",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4686735028975",
+            "correct": false,
+            "fields": {
+              "package": false
+            }
+          },
+          {
+            "code": "5021320154353",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "5905699596016",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "7314571151010",
+            "correct": false,
+            "fields": {
+              "package": false
+            }
+          },
+          {
+            "code": "8001090047489",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8001090573049",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8712561258036",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8712561961196",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8717953135704",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8901030937521",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8901277013095",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "96033234",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          }
+        ]
+      },
+      "completed": 60,
+      "attempted_records": 60,
+      "corrected_records": 0,
+      "api_requests": 60,
+      "duration_ms": 109242.054,
+      "prompt_tokens": 79217,
+      "completion_tokens": 22331,
+      "models": ["deepseek-flash"]
+    },
+    "holdout": {
+      "first": {
+        "records": 40,
+        "exact_records": 26,
+        "fields": {
+          "package": {
+            "correct": 38,
+            "records": 40,
+            "predicted_known": 37,
+            "reference_known": 38,
+            "correct_known": 36,
+            "reference_unknown": 2,
+            "correct_unknown": 2
+          },
+          "category": {
+            "correct": 39,
+            "records": 40,
+            "predicted_known": 39,
+            "reference_known": 40,
+            "correct_known": 39,
+            "reference_unknown": 0,
+            "correct_unknown": 0
+          },
+          "purpose": {
+            "correct": 39,
+            "records": 40,
+            "predicted_known": 39,
+            "reference_known": 40,
+            "correct_known": 39,
+            "reference_unknown": 0,
+            "correct_unknown": 0
+          },
+          "ingredients_text": {
+            "correct": 39,
+            "records": 40,
+            "predicted_known": 31,
+            "reference_known": 32,
+            "correct_known": 31,
+            "reference_unknown": 8,
+            "correct_unknown": 8
+          },
+          "variant_attributes": {
+            "correct": 27,
+            "records": 40,
+            "predicted_known": 27,
+            "reference_known": 19,
+            "correct_known": 15,
+            "reference_unknown": 21,
+            "correct_unknown": 12
+          },
+          "claims": {
+            "correct": 38,
+            "records": 40,
+            "predicted_known": 20,
+            "reference_known": 20,
+            "correct_known": 19,
+            "reference_unknown": 20,
+            "correct_unknown": 19
+          }
+        },
+        "details": [
+          {
+            "code": "0011111018808",
+            "correct": false,
+            "fields": {
+              "package": false,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "0035000971654",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0055451451093",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0058000311756",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "05886603",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "0603084459384",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "15282709",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "20277246",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": false
+            }
+          },
+          {
+            "code": "20283131",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "20350390",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "20350406",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "2200042063096",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3140100394368",
+            "correct": false,
+            "fields": {
+              "package": false,
+              "category": false,
+              "purpose": false,
+              "ingredients_text": false,
+              "variant_attributes": false,
+              "claims": false
+            }
+          },
+          {
+            "code": "3178040633179",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3250391375318",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3250391729715",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3380810194784",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3474637195809",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3504108012950",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3511720117970",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3560071257989",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3600522202967",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "4005900546272",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "4068134024862",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "4260486335744",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "4262351040319",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "4305615307763",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "4311501436080",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "6192010056925",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "7506306241152",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "7798130373882",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "7798178623604",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "7891150025967",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8436575094182",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8711700922425",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "8712561456555",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8718951340985",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8720181183805",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8850784995670",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8941102313860",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          }
+        ]
+      },
+      "final": {
+        "records": 40,
+        "exact_records": 26,
+        "fields": {
+          "package": {
+            "correct": 39,
+            "records": 40,
+            "predicted_known": 38,
+            "reference_known": 38,
+            "correct_known": 37,
+            "reference_unknown": 2,
+            "correct_unknown": 2
+          },
+          "category": {
+            "correct": 40,
+            "records": 40,
+            "predicted_known": 40,
+            "reference_known": 40,
+            "correct_known": 40,
+            "reference_unknown": 0,
+            "correct_unknown": 0
+          },
+          "purpose": {
+            "correct": 40,
+            "records": 40,
+            "predicted_known": 40,
+            "reference_known": 40,
+            "correct_known": 40,
+            "reference_unknown": 0,
+            "correct_unknown": 0
+          },
+          "ingredients_text": {
+            "correct": 39,
+            "records": 40,
+            "predicted_known": 31,
+            "reference_known": 32,
+            "correct_known": 31,
+            "reference_unknown": 8,
+            "correct_unknown": 8
+          },
+          "variant_attributes": {
+            "correct": 27,
+            "records": 40,
+            "predicted_known": 28,
+            "reference_known": 19,
+            "correct_known": 15,
+            "reference_unknown": 21,
+            "correct_unknown": 12
+          },
+          "claims": {
+            "correct": 39,
+            "records": 40,
+            "predicted_known": 20,
+            "reference_known": 20,
+            "correct_known": 19,
+            "reference_unknown": 20,
+            "correct_unknown": 20
+          }
+        },
+        "details": [
+          {
+            "code": "0011111018808",
+            "correct": false,
+            "fields": {
+              "package": false,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "0035000971654",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0055451451093",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "0058000311756",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "05886603",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "0603084459384",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "15282709",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "20277246",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": false
+            }
+          },
+          {
+            "code": "20283131",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "20350390",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "20350406",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "2200042063096",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3140100394368",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": false,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3178040633179",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3250391375318",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3250391729715",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3380810194784",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3474637195809",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3504108012950",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3511720117970",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "3560071257989",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "3600522202967",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "4005900546272",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "4068134024862",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "4260486335744",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "4262351040319",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "4305615307763",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "4311501436080",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "6192010056925",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "7506306241152",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "7798130373882",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "7798178623604",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "7891150025967",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8436575094182",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8711700922425",
+            "correct": false,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": false,
+              "claims": true
+            }
+          },
+          {
+            "code": "8712561456555",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8718951340985",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8720181183805",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8850784995670",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          },
+          {
+            "code": "8941102313860",
+            "correct": true,
+            "fields": {
+              "package": true,
+              "category": true,
+              "purpose": true,
+              "ingredients_text": true,
+              "variant_attributes": true,
+              "claims": true
+            }
+          }
+        ]
+      },
+      "original_parser": {
+        "records": 40,
+        "exact_records": 39,
+        "fields": {
+          "package": {
+            "correct": 39,
+            "records": 40,
+            "predicted_known": 38,
+            "reference_known": 38,
+            "correct_known": 37,
+            "reference_unknown": 2,
+            "correct_unknown": 2
+          }
+        },
+        "details": [
+          {
+            "code": "0011111018808",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0035000971654",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0055451451093",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0058000311756",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "05886603",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0603084459384",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "15282709",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "20277246",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "20283131",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "20350390",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "20350406",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "2200042063096",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3140100394368",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3178040633179",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3250391375318",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3250391729715",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3380810194784",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3474637195809",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3504108012950",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3511720117970",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3560071257989",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3600522202967",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4005900546272",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4068134024862",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4260486335744",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4262351040319",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4305615307763",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4311501436080",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "6192010056925",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "7506306241152",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "7798130373882",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "7798178623604",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "7891150025967",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8436575094182",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8711700922425",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8712561456555",
+            "correct": false,
+            "fields": {
+              "package": false
+            }
+          },
+          {
+            "code": "8718951340985",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8720181183805",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8850784995670",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8941102313860",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          }
+        ]
+      },
+      "corrected_parser": {
+        "records": 40,
+        "exact_records": 39,
+        "fields": {
+          "package": {
+            "correct": 39,
+            "records": 40,
+            "predicted_known": 38,
+            "reference_known": 38,
+            "correct_known": 37,
+            "reference_unknown": 2,
+            "correct_unknown": 2
+          }
+        },
+        "details": [
+          {
+            "code": "0011111018808",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0035000971654",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0055451451093",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0058000311756",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "05886603",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "0603084459384",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "15282709",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "20277246",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "20283131",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "20350390",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "20350406",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "2200042063096",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3140100394368",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3178040633179",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3250391375318",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3250391729715",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3380810194784",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3474637195809",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3504108012950",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3511720117970",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3560071257989",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "3600522202967",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4005900546272",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4068134024862",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4260486335744",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4262351040319",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4305615307763",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "4311501436080",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "6192010056925",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "7506306241152",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "7798130373882",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "7798178623604",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "7891150025967",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8436575094182",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8711700922425",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8712561456555",
+            "correct": false,
+            "fields": {
+              "package": false
+            }
+          },
+          {
+            "code": "8718951340985",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8720181183805",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8850784995670",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          },
+          {
+            "code": "8941102313860",
+            "correct": true,
+            "fields": {
+              "package": true
+            }
+          }
+        ]
+      },
+      "completed": 40,
+      "attempted_records": 40,
+      "corrected_records": 1,
+      "api_requests": 42,
+      "duration_ms": 89453.56090000001,
+      "prompt_tokens": 59591,
+      "completion_tokens": 19868,
+      "models": ["deepseek-flash"]
+    }
+  }
+}

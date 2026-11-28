@@ -10,13 +10,13 @@
 
 云端使用独立 D1。下方仍可按步骤本地运行。主分支先通过 CI 检查，再自动部署并验证线上接口。详见[部署与恢复说明](./docs/deployment.md)，包含凭证撤销、Stripe Sandbox、密钥和远程评测。商品报价为模拟数据，付款只用测试环境。
 
-公开的[发现文档](https://shopagent-mcp-demo.xlee33333.workers.dev/llms.txt)链接到[Agent 使用指南](./docs/agent-guide.md)和[商品 feed](https://shopagent-mcp-demo.xlee33333.workers.dev/products.json)。读取这些公开资料不需要邀请。MCP 工具发现和业务调用仍需凭证。Feed 与 MCP 共用 D1 商品数据。跟随 `next_page` 可读完 30 个规格。结账前须通过工具重新查询。
+公开的[发现文档](https://shopagent-mcp-demo.xlee33333.workers.dev/llms.txt)链接到[Agent 使用指南](./docs/agent-guide.md)和[商品 feed](https://shopagent-mcp-demo.xlee33333.workers.dev/products.json)。读取这些公开资料不需要邀请。MCP 工具发现和业务调用仍需凭证。Feed 与 MCP 共用 D1 商品数据。跟随 `next_page` 可读完 100 个规格。结账前须通过工具重新查询。
 
 ## 商品数据
 
-目录包含来自 Open Beauty Facts 的 30 条真实包装记录。目前为 30 个商品、30 个规格，涵盖洗发水、香皂、牙膏、面霜和除味产品。保留来源名称、品牌、容量、成分和条码。**价格、库存和配送时间均为模拟数据。** 商品链接用于查阅来源，不是付款链接。
+目录包含来自 Open Beauty Facts 的 100 条真实商品记录。目前为 100 个商品、100 个规格，涵盖洗发水、香皂、牙膏、面霜和除味产品。保留来源名称、品牌、容量、成分和条码。**价格、库存和配送时间均为模拟数据。** 商品链接用于查阅来源，不是付款链接。
 
-包含 [Open Beauty Facts](https://world.openbeautyfacts.org/) 数据，按 [Open Database License](https://opendatacommons.org/licenses/odbl/1.0/) 提供。详见[数据来源与许可](./data/README.md)。数据规范化和服务端搜索不使用 LLM。
+包含 [Open Beauty Facts](https://world.openbeautyfacts.org/) 数据，按 [Open Database License](https://opendatacommons.org/licenses/odbl/1.0/) 提供。详见[数据来源与许可](./data/README.md)。离线提取使用 DeepSeek Flash，审核后发布至 D1。服务端搜索读取已审核数据。
 
 ## 快速开始
 
@@ -155,3 +155,5 @@ Spec08 生命周期验收：开发集 **24/24**，保留集 **12/12**，追踪�
 ## 购物 CLI
 
 运行 `pnpm cli --help` 查看购物命令。CLI 通过 REST 调用与 MCP 相同的十二个业务操作。请在环境变量 `SHOPAGENT_SESSION_TOKEN` 中私密配置访问凭证。安装、命令和重试方式见 [CLI 指南](docs/cli.md)。`pnpm test:cli` 检查命令与网络边界；`pnpm test:cli-package` 验证独立安装。
+
+商品提取、校验、审核和发布步骤见[数据处理指南](./docs/product-extraction.md)。本次审核由用户授权 AI 协助完成，并非独立真人审核。

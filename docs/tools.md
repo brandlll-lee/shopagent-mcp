@@ -68,7 +68,7 @@ Cart and checkout codes are `invalid_input`, `unauthenticated`, `resource_not_fo
 
 ## Shared product facts
 
-`price` is SGD cents per sales package. `quantity.total` describes mass, volume or pieces in that package. Source facts come from Open Beauty Facts; prices, stock and delivery are simulated. `terms` records provenance and licence. Product URLs are source references, not storefront purchase links.
+`price` is SGD cents per sales package. `quantity.total_quantity` describes mass, volume or pieces in that package. Source facts come from Open Beauty Facts; prices, stock and delivery are simulated. `terms` records provenance and licence. Product URLs are source references, not storefront purchase links.
 
 ## search_products
 
@@ -146,3 +146,9 @@ Use the [agent guide](./agent-guide.md) for the shopping flow. `GET /llms.txt` p
 Feed input permits only decimal integer `page` (1–1000, default 1) and `limit` (1–20, default 20). Unknown or repeated parameters return 400 `INVALID_INPUT`. Order is package price ascending, then variant ID. Follow `next_page` until null with the same limit. A page returns at most `limit` products. An empty page is successful. Pagination is stable for an unchanged catalogue, not a transaction snapshot.
 
 Both public endpoints return `Cache-Control: no-store` and correlated request IDs. Other methods return 405 with `Allow: GET`. Host, Origin, and hosted rate limits still apply. A catalogue storage failure returns 503 `CATALOG_UNAVAILABLE`; discovery does not depend on D1. Caller credentials do not change feed contents.
+
+## Package facts
+
+`quantity` is null when the source does not support a measurement. Otherwise, it contains `size: {value, unit}`, `pack_quantity`, and computed `total_quantity`. Supported units are `ml`, `g`, and `piece`. For two packs of 50 sheets, size is 50 pieces, pack quantity is 2, and total quantity is 100 pieces. This differs from the number of sales packages in a cart.
+
+`get_product` includes nullable `enrichment` with reviewed category, purpose, source ingredient text, variant attributes, claims, and verbatim source evidence. Claims do not establish efficacy.

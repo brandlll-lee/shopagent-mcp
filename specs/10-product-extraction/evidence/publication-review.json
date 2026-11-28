@@ -1,0 +1,1186 @@
+{
+  "review_method": "ai_assisted",
+  "records": [
+    {
+      "code": "0000500038004",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "00014426",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "crema dental"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "crema"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "00014593",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "crema dental"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "crema"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "00015063",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "crema dental"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "crema"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "0011111018808",
+      "changes": ["package", "variant_attributes"],
+      "before": {
+        "package": {
+          "size": {
+            "value": 1.7,
+            "unit": "g"
+          },
+          "pack_quantity": 1
+        },
+        "variant_attributes": [
+          {
+            "name": "fragrance",
+            "value": "fragrance-free"
+          }
+        ]
+      },
+      "after": {
+        "package": {
+          "size": {
+            "value": 1700,
+            "unit": "g"
+          },
+          "pack_quantity": 1
+        },
+        "variant_attributes": []
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "0030772053805",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "0035000525031",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "0035000971654",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "0037000537076",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "fragrance",
+            "value": "fragrance /parfum"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": []
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "0038341105955",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "0040059007312",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "0055451451093",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "0056594020467",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "0058000311756",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "0079400123329",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "0079400352972",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "fragrance",
+            "value": "Fragrance (Parfum)"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": []
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "0079400531339",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "stick"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "sticks"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "05886603",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "fragrance",
+            "value": "Unscented"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Stick"
+          },
+          {
+            "name": "fragrance",
+            "value": "Unscented"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "0603084459384",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "0603084459490",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "0603084560691",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "0810095592614",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "0810112515848",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "stick"
+          },
+          {
+            "name": "fragrance",
+            "value": "FRAGRANCE"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "stick"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "12719594",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "15282709",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "20060909",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "20060923",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Crème lavante"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Crème"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "20277246",
+      "changes": ["claims"],
+      "before": {
+        "claims": ["sans-huile-minerale"]
+      },
+      "after": {
+        "claims": ["fr:sans-huile-minerale"]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "20283131",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "20350390",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "20350406",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "20434182",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "20796709",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "2200042063096",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Cremeseife"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": []
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "2200202659770",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Waschlotion"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": []
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3094905001405",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3140100394368",
+      "changes": ["ingredients_text", "variant_attributes"],
+      "before": {
+        "ingredients_text": null,
+        "variant_attributes": [
+          {
+            "name": "fragrance",
+            "value": "PARFUM (FRAGRANCE)"
+          }
+        ]
+      },
+      "after": {
+        "ingredients_text": "AQUA/WATER/EAU, AMMONIUM LAURYL SULFATE, COCAMIDOPROPYL BETAINE, SODIUM CHLORIDE, ALOE BARBADENSIS LEAF POWDER, GLYCERIN, PARFUM (FRAGRANCE), SODIUM BENZOATE, POTASSIUM SORBATE, CITRIC ACID, GUAR HYDROXYPROPYLTRIMONIUM CHLORIDE, BENZOIC ACID, PANAX GINSENG ROOT EXTRACT&quot;. ingrédients issus de l'Agriculture Biologique 98% du total est d'origine naturelle. 10% du total des ingrédients sont issus de l'Agriculture Biologique. COSMOS ORGANIC certifié par Ecocert Greenlife selon le référentiel COSMOS",
+        "variant_attributes": []
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3178040433809",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3178040633179",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3222474977962",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3222475571121",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3250391375318",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3250391433247",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Mousse"
+          },
+          {
+            "name": "fragrance",
+            "value": "parfums de fruits rouges"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Mousse"
+          },
+          {
+            "name": "fragrance",
+            "value": "fruits rouges"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3250391563647",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "à bille"
+          },
+          {
+            "name": "fragrance",
+            "value": "Parfum"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "bille"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3250391729715",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "fragrance",
+            "value": "PARFUM"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": []
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3263855775333",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "fragrance",
+            "value": "parfum fraise"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "fragrance",
+            "value": "fraise"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3337871320362",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "fragrance",
+            "value": "Parfum / Fragrance"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": []
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3337875567176",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3350033596092",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3380810194784",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "cream"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": []
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3474630288072",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3474637195809",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3504108012936",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3504108012950",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "cream"
+          },
+          {
+            "name": "fragrance",
+            "value": "Parfum (Fragrance)"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "cream"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3511720117970",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "fragrance",
+            "value": "parfum rose"
+          },
+          {
+            "name": "form",
+            "value": "crème"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "crème"
+          },
+          {
+            "name": "fragrance",
+            "value": "rose"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3549620005813",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "fragrance",
+            "value": "Parfum (Fragrance)"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": []
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3560071257989",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3564700726709",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "GEL LAVANT"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Liquid"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3574661312170",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Gel mousse"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Gel"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3596710369614",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3596710514380",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3600522202967",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3600542453127",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3607343816281",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3760162120691",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "3760269770225",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "4005808999675",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Crème de jour"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Crème"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "4005900546272",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Kremi"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": []
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "4008890009512",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "4068134024862",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "4260486335744",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Zahnpasta"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": []
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "4262351040319",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Nacht Creme"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Cream"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "4305615307763",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "4306188064190",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "4311501436080",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Cremeseife"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": []
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "4311596018260",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "4686735028975",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "5021320154353",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "cream"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Cream"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "5905699596016",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "bar"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Bar"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "6192010056925",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "roll-on"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "Roll-on"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "7314571151010",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "7506306241152",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "7798130373882",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "7798178623604",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "7891150025967",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "8001090047489",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "fragrance",
+            "value": "Parfum"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": []
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "8001090573049",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "8436575094182",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "8711700922425",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "fragrance",
+            "value": "Parfum"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": []
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "8712561258036",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "8712561456555",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "8712561961196",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "8717953135704",
+      "changes": ["variant_attributes"],
+      "before": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "cream"
+          },
+          {
+            "name": "fragrance",
+            "value": "parfum"
+          }
+        ]
+      },
+      "after": {
+        "variant_attributes": [
+          {
+            "name": "form",
+            "value": "cream"
+          }
+        ]
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "8718951340985",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "8720181183805",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "8850784995670",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "8901030937521",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "8901277013095",
+      "changes": ["package"],
+      "before": {
+        "package": {
+          "size": {
+            "value": 220,
+            "unit": "ml"
+          },
+          "pack_quantity": 1
+        }
+      },
+      "after": {
+        "package": null
+      },
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "8941102313860",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    },
+    {
+      "code": "96033234",
+      "changes": [],
+      "before": {},
+      "after": {},
+      "review_method": "ai_assisted"
+    }
+  ]
+}
