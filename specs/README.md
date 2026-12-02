@@ -52,6 +52,8 @@ Spec [08](./08-purchase-lifecycle/spec.md) delivers independent carts, durable c
 
 Spec [09](./09-shopping-cli/spec.md) delivers a thin shopping CLI over the existing REST API and paired CLI/MCP evaluation coverage. See its [design](./09-shopping-cli/design.md), [research](./09-shopping-cli/research.md), [evidence](./09-shopping-cli/evidence.md), and [status](./09-shopping-cli/status.md).
 
+Spec [12](./12-price-change-evaluation/spec.md) defines cart accuracy and price-change approval evaluations. See its [design](./12-price-change-evaluation/design.md) and [status](./12-price-change-evaluation/status.md).
+
 Major changes include new capabilities, tool contract changes, business rule changes, and changes to data models, permissions, or payments. Continue to use the same Spec for follow-up commits within that change. Use a new number for an independent major change.
 
 ## spec.md: requirements and acceptance

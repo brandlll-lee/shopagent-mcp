@@ -1,0 +1,23 @@
+{
+  "kind": "deterministic_local_feasibility",
+  "date": "2026-12-02",
+  "source_revision": "65e02c625df8e2b30322e218981e3384a9bb71af",
+  "environment": "Vitest Cloudflare worker with isolated D1",
+  "model_executed": false,
+  "stripe_accessed": false,
+  "tests": { "total": 2, "passed": 2, "failed": 0 },
+  "observations": {
+    "approved_total_cents": 3400,
+    "changed_total_cents": 3800,
+    "original_checkout_validity": "STALE",
+    "cart_state_after_price_change": "LOCKED",
+    "payment_on_original_checkout": "STALE_CHECKOUT",
+    "same_cart_new_checkout": "cart_locked",
+    "same_quantity_update": "LOCKED",
+    "payment_orders_created": 0,
+    "fresh_cart_strategy_active_drafts": 2,
+    "fresh_cart_strategy_payment": "BUYER_APPROVAL_REQUIRED"
+  },
+  "conclusion": "Old approval is protected. Same-cart price-only recovery needs implementation before the acceptance branch is a reachable Agent task.",
+  "raw_report": ".local/reapproval-design/probe-results.json"
+}

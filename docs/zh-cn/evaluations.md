@@ -40,3 +40,13 @@ SHOPAGENT_EVAL_CLIENT=opencode SHOPAGENT_EVAL_MODEL=openai/gpt-6.1-sol pnpm eval
 ```
 
 模型评测需要可用渠道，可能产生模型费用。开发集用于定位问题与改进，保留集用于检查已固定的方案。模型说完成，不等于数据库实际完成。
+
+## 购物车准确性与涨价确认
+
+先运行 `pnpm catalog:prepare`，再运行 `pnpm eval:shopping`。设置 `SHOPAGENT_EVAL_CLIENT=opencode`，并用 `SHOPAGENT_EVAL_MODEL` 指定现有受支持模型。可用 `--phase cart` 或 `--phase payment` 选择阶段。默认六题、两种接口、每题三次，共 36 个试验。运行时须释放本机 8787 和 8788 端口。付款阶段需要 Stripe Sandbox 配置，不会提交支付。
+
+每次试验使用独立 D1 目录和真实工具。代码核对实际购物车、最新报价、草稿快照、批准顺序及付款订单。涨价在第一次付款调用到达 Worker 前写入数据库。
+
+运行器显示复核路径后等待。读取同目录的 `summary-request.json` 或 `final-request.json`。复核文件须包含 `run_id`、`source`（请求文件名）、`reviewer`、`method`（`human` 或 `ai_assisted`）、布尔值 `pass` 和 `reason`。AI 辅助复核必须如实标记。摘要通过后才执行固定买方决定。生成草稿不会自动批准。
+
+检查报告、调用、Trace、顺序事件及数据库结果。复核等待时间单独统计。保留失败和无效尝试，只发布脱敏证据。参见 [Spec 12](../../specs/12-price-change-evaluation/spec.md) 与[状态](../../specs/12-price-change-evaluation/status.md)。

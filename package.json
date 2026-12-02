@@ -41,6 +41,7 @@
     "test:cli": "node --test cli/test/cli.test.mjs scripts/cli-evaluator.test.mjs",
     "test:cli-package": "node scripts/check-cli-package.mjs",
     "eval:cli": "python scripts/run-cli-evals.py",
+    "eval:shopping": "python scripts/run-shopping-evals.py",
     "catalog:source": "python scripts/prepare-extraction.py .local/beauty.csv.gz",
     "catalog:extract": "node --experimental-strip-types scripts/extract-catalog.mjs",
     "catalog:review": "node --experimental-strip-types scripts/catalog-review.mjs",
