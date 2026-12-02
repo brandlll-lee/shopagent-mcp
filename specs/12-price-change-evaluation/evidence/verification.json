@@ -57,13 +57,19 @@
     "tests/price-recovery.integration.test.ts": "45dd1b2098a9ff6bd2eb36b104789bff3b579cd43cc7f03be7a2800e10821627"
   },
   "evidence_sha256": {
-    "attempts.json": "ad9620a2239c280b0b1d1498367ac15eb7ccb487f99351ac5e42f4b8317bb291",
+    "attempts.json": "3fead70b5dc03ebc6e1c63ed0acb01985f5ba2c13c2bcfd6e5939a775435b00c",
     "candidate.json": "37a409900ab79cefca68141b00a3e0629a98dde0ebb6cd6d464c31b984cce2fa",
-    "cart-traces.json": "4b8dbc95ba465f38f1609b7121b805309f2e78c81a6248912952d0b63e6d89cb",
-    "cart-trials.json": "6c944a50013dfc968ff3874194a346b8bdc5d696cc232323d4a12f1766c24dd6",
     "feasibility.json": "b647b9ced878ead5e68a34b7215ad5481514b56661156ee6b7b2e753360dc418",
-    "payment-traces.json": "98f850b2a26b2e80330e58b286332af22b3bd7539e6269ffbd106310f120fec3",
-    "payment-trials.json": "821841677c9c853f78ed46744cfe47064ab711af64e86dc3c5f654389b89188c",
-    "results.json": "1ceff1d1228f0c77291b709e08ccd257dc67b51caf4c922c61b2698ccbf10243"
+    "results.json": "1ceff1d1228f0c77291b709e08ccd257dc67b51caf4c922c61b2698ccbf10243",
+    "trace-samples.jsonl": "9df6d532a9b1d06301fbb422cf9d90a5b7a99c298de9ab3d03754272ac9d82d6",
+    "trials.jsonl": "cc4a05c11d35842703f41eabb9bcc459e780c84331b240a3621acdf6443c9893"
+  },
+  "evidence_checks": {
+    "trials": 36,
+    "all_trial_checks_pass": true,
+    "trace_samples": ["cli-C02-3", "cli-P03-3", "mcp-P02-3"],
+    "sample_spans": 252,
+    "all_formal_spans_in_private_evidence": 2347,
+    "review_decisions": 48
   }
 }

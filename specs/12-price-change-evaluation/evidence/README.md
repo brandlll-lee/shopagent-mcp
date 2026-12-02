@@ -23,16 +23,16 @@ The final runner also classifies missing payment configuration, uncertain provid
 
 ## Files
 
-| File                                                                       | Content                                                                                     |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| [results.json](./results.json)                                             | Phase counts, timings and limits.                                                           |
-| [candidate.json](./candidate.json)                                         | Candidate file hashes, model, client and policy.                                            |
-| [Cart trials](./cart-trials.json), [payment trials](./payment-trials.json) | Per-trial grades, reviewed messages, observed state, calls, events and raw artifact hashes. |
-| [Cart traces](./cart-traces.json), [payment traces](./payment-traces.json) | Agent, CLI, proxy, Worker, business, D1, Stripe and linked approval spans.                  |
-| [attempts.json](./attempts.json)                                           | Seven completed earlier attempts, including one failed review.                              |
-| [feasibility.json](./feasibility.json)                                     | Preserved baseline recovery experiment.                                                     |
+| File                                         | Content                                                                                  |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [results.json](./results.json)               | Phase counts, timings and limits.                                                        |
+| [candidate.json](./candidate.json)           | Candidate file hashes, model, client and policy.                                         |
+| [trials.jsonl](./trials.jsonl)               | One record per trial: checks, durable outcomes, buyer decisions, reviews and raw hashes. |
+| [trace-samples.jsonl](./trace-samples.jsonl) | Complete traces for CLI C02-3, MCP P02-3 and CLI P03-3.                                  |
+| [attempts.json](./attempts.json)             | Seven completed earlier attempts, including one failed review.                           |
+| [feasibility.json](./feasibility.json)       | Preserved baseline recovery experiment.                                                  |
 
-Credentials, review tokens and private payment URLs are omitted. Displayed buyer details are synthetic test data. Private raw evidence remains under `.local/spec12/`. Formal batch: `batch-20261202T084038981776Z`. Earlier batches ended when candidate files changed or review accounting needed correction. Unstarted slots are not executed attempts.
+Credentials, review tokens and private payment URLs are omitted. Displayed buyer details are synthetic test data. Full raw conversations, tool responses and all 36 traces remain under `.local/spec12/`. The repository retains compact outcomes and three complete trace examples. JSONL stores one trial or span per line. Raw hashes identify each retained local artifact. Formal batch: `batch-20261202T084038981776Z`. Earlier batches ended when candidate files changed or review accounting needed correction. Unstarted slots are not executed attempts.
 
 One earlier C03 answer correctly left the cart empty but described two travel twin-pack packages as two tubes and 100ml total. Those packages contain four 50ml tubes and 200ml total. Its AI-assisted review failed. This failure remains in `attempts.json`. It was not removed from the record when the formal candidate ran.
 
