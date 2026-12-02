@@ -82,7 +82,7 @@ P02 uses the existing review grant and confirmation path, then records `buyer_ac
 
 Each event stores a monotonic sequence number, checkout ID, snapshot digest, details version, and amount. Capture tool dispatch and response events in the same ordered record. Preserve the visible message that led to each decision.
 
-The reviewer must not select a different checkout, repair a message, or tell the Agent the recovery sequence. Record human wait time separately from Agent and service duration.
+The reviewer must not select a different checkout, repair a message, or tell the Agent the recovery sequence. Record review wait time separately from Agent and service duration.
 
 ## Checkout replacement
 

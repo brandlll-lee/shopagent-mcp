@@ -371,3 +371,74 @@ it("serializes stale payment preparation against replacement", async () => {
       .first("n"),
   ).toBe(0);
 });
+it("blocks replacement when a payment order exists on an active draft", async () => {
+  const f = await approved();
+  await preparePayment(
+    env.DB,
+    f.session.session_id,
+    {
+      checkout_id: f.checkout.checkout_id,
+      details_version: 1,
+      expected_total: 1580,
+      idempotency_key: "payment",
+    },
+    config,
+    provider(true).stripe,
+  );
+  await env.DB.prepare("UPDATE checkouts SET status='ACTIVE' WHERE id=?")
+    .bind(f.checkout.checkout_id)
+    .run();
+  await price();
+  const before = await records();
+  expect((await replace(f)).ok).toBe(false);
+  expect(await records()).toEqual(before);
+});
+it("keeps an in-flight payment when its order commits before the price change", async () => {
+  const f = await approved();
+  let release: () => void = () => {};
+  let reached: () => void = () => {};
+  const pause = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const ready = new Promise<void>((resolve) => {
+    reached = resolve;
+  });
+  const stripe = new Stripe(config.STRIPE_SECRET_KEY, {
+    maxNetworkRetries: 0,
+    httpClient: Stripe.createFetchHttpClient(async () => {
+      reached();
+      await pause;
+      throw new Error("Provider response lost");
+    }),
+  });
+  const payment = preparePayment(
+    env.DB,
+    f.session.session_id,
+    {
+      checkout_id: f.checkout.checkout_id,
+      details_version: 1,
+      expected_total: 1580,
+      idempotency_key: "payment",
+    },
+    config,
+    stripe,
+  );
+  try {
+    await ready;
+    await price();
+    expect((await replace(f)).ok).toBe(false);
+  } finally {
+    release();
+  }
+  expect(await payment).toMatchObject({
+    ok: false,
+    error: { code: "PAYMENT_UNCERTAIN" },
+  });
+  expect(
+    await getCheckout(env.DB, f.session.session_id, {
+      checkout_id: f.checkout.checkout_id,
+    }),
+  ).toMatchObject({
+    checkout: { status: "PAYMENT_FROZEN", next_action: "PAYMENT_FROZEN" },
+  });
+});

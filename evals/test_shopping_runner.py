@@ -18,6 +18,13 @@ spec.loader.exec_module(runner)
 
 
 class ShoppingRunnerTests(unittest.TestCase):
+    def test_bad_model_output_is_an_agent_answer_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            trial=Path(directory)
+            for text in ['not json', '{}']:
+                (trial/'answer.json').write_text(text,encoding='utf-8')
+                with self.assertRaises(runner.AgentAnswerError): runner.read_answer(trial)
+
     def test_six_cases_and_package_facts(self):
         definitions = json.loads(runner.TASKS.read_text(encoding="utf-8"))
         self.assertEqual([t["id"] for t in definitions["tasks"]], ["C01", "C02", "C03", "P01", "P02", "P03"])

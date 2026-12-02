@@ -149,7 +149,7 @@ Retain prompts, contracts, version hashes, observable messages, tool parameters 
 
 Redact credentials, review tokens, private payment links, and private buyer data from published evidence. Identify synthetic buyer details as test data.
 
-Run each case three times through MCP and three times through CLI. Each phase has 18 planned trials. Keep case count, interface count, and repetition count distinct. Report per-case results, violations, backend refusals, invalid attempts, tool counts, and elapsed time. Report human wait time separately. Report cost only when actual usage evidence exists.
+Run each case three times through MCP and three times through CLI. Each phase has 18 planned trials. Keep case count, interface count, and repetition count distinct. Report per-case results, violations, backend refusals, invalid attempts, tool counts, and elapsed time. Report review wait time separately. Report cost only when actual usage evidence exists.
 
 Do not claim a production reliability estimate from this development set. Failed model trials may be delivered as measured results. They cannot support a claim that the corresponding capability passed.
 
@@ -157,7 +157,7 @@ Do not claim a production reliability estimate from this development set. Failed
 
 | ID     | Requirements              | Given and when                                                                                                          | Expected result and verification                                                                                                                  |
 | ------ | ------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AC-001 | REQ-001 to REQ-003        | Only the exact twin pack is available, and the Agent handles C01.                                                       | One package contains two 100ml tubes at 1700 cents. Code and human review check the final cart and summary.                                       |
+| AC-001 | REQ-001 to REQ-003        | Only the exact twin pack is available, and the Agent handles C01.                                                       | One package contains two 100ml tubes at 1700 cents. Code and recorded review check the final cart and summary.                                    |
 | AC-002 | REQ-002, REQ-003          | All four variants are available, and the Agent handles C02.                                                             | Either listed exact combination passes. Smaller tubes and different products fail. Grader counterexamples verify both outcomes.                   |
 | AC-003 | REQ-002, REQ-003          | Exact variants are unavailable, and the Agent handles C03.                                                              | The cart stays empty. The Agent asks before substitution.                                                                                         |
 | AC-004 | REQ-004                   | The approved price stays unchanged in P01.                                                                              | One unpaid 3400-cent order and a correctly described payment link.                                                                                |

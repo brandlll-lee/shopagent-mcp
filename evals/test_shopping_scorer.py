@@ -50,6 +50,13 @@ class ShoppingGraderTests(unittest.TestCase):
         self.review = None
         self.assertFalse(self.result()["pass"])
 
+    def test_failed_review_is_complete_and_fails_the_trial(self):
+        self.review["pass"] = False
+        result = self.result()
+        self.assertTrue(result["review_complete"])
+        self.assertIn("review_failed", result["errors"])
+        self.assertFalse(result["pass"])
+
     def test_authorization_order_and_backend_refusal(self):
         task = dict(id="P02", phase="payment")
         state = dict(cart_id="cart", original_checkout_id="old", initial_items={"t2": 2}, initial_details={},
