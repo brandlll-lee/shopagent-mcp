@@ -18,6 +18,12 @@ spec.loader.exec_module(runner)
 
 
 class ShoppingRunnerTests(unittest.TestCase):
+    def test_service_faults_are_infrastructure_errors(self):
+        for code in ['PAYMENT_CONFIGURATION_REQUIRED','PAYMENT_UNCERTAIN','storage_unavailable']:
+            with self.subTest(code=code), self.assertRaises(RuntimeError):
+                runner.check_services([dict(data=dict(ok=False,error=dict(code=code)))])
+        runner.check_services([dict(data=dict(ok=False,error=dict(code='STALE_CHECKOUT')))])
+
     def test_bad_model_output_is_an_agent_answer_error(self):
         with tempfile.TemporaryDirectory() as directory:
             trial=Path(directory)

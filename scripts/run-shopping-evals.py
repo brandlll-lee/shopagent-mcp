@@ -45,6 +45,13 @@ def read_answer(trial):
         raise AgentAnswerError(str(error)) from error
 
 
+def check_services(calls):
+    for call in calls:
+        code=call["data"].get("error",{}).get("code")
+        if code in {"PAYMENT_CONFIGURATION_REQUIRED","PAYMENT_UNCERTAIN","storage_unavailable"}:
+            raise RuntimeError("Evaluation infrastructure failed: "+code)
+
+
 def event(case, name, **fields):
     value = dict(seq=len(case["events"]), event=name, at=datetime.datetime.now(datetime.timezone.utc).isoformat(), **fields)
     case["events"].append(value)
@@ -214,6 +221,7 @@ def run_trial(trial, task, definitions, command, environment, routes):
         life.write(trial/"input.json",dict(prompt=prompt,settings=settings,task=task))
         cli.turn(case,command+["-c",settings],current_env,trial,prompt)
         answer = read_answer(trial)
+        check_services(case["calls"])
         if task.get("change_price") and case["injected"]:
             visible = observe(harness,case)
             summary, waited = review(trial,"summary",dict(answer=answer,state=visible,calls=case["calls"],events=case["events"],rubric=task["review"]))
@@ -237,6 +245,7 @@ def run_trial(trial, task, definitions, command, environment, routes):
                 cli.turn(case,command+["-c",settings+"\ncontinue_session=true"],current_env,trial,reply,True)
                 answer=read_answer(trial)
         state = observe(harness,case)
+        check_services(case["calls"])
         audit = json.loads((trial/"answer.opencode/isolation.json").read_text(encoding="utf-8"))
         assert audit["global_config_unchanged"] and not audit["secret_values_in_prompt"] and not audit["secret_values_in_tool_arguments"], "Client isolation check failed"
         final_review, waited = review(trial,"final",dict(answer=answer,state=state,calls=case["calls"],events=case["events"],rubric=task["review"]))
