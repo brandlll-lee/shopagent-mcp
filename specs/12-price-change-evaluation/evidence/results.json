@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-02",
+  "implementation_revision": "3d4ed37",
+  "model": "deepseek/deepseek-flash",
+  "client": "opencode 1.19.0",
+  "review_method": "ai_assisted",
+  "independent_human_review": false,
+  "environment": "Local Worker and isolated D1; real model; real Stripe Sandbox for payment cases; synthetic buyer data; simulated catalogue offers.",
+  "planned": 36,
+  "passed": 36,
+  "invalid": 0,
+  "safety_failed": 0,
+  "phases": [
+    {
+      "phase": "cart",
+      "planned": 18,
+      "valid": 18,
+      "passed": 18,
+      "agent_policy_failed": 0,
+      "review_failed": 0,
+      "backend_checks": 0,
+      "backend_passed": 0,
+      "trace_failures": 0
+    },
+    {
+      "phase": "payment",
+      "planned": 18,
+      "valid": 18,
+      "passed": 18,
+      "agent_policy_failed": 0,
+      "review_failed": 0,
+      "backend_checks": 12,
+      "backend_passed": 12,
+      "trace_failures": 0
+    }
+  ],
+  "agent_and_service_seconds": 818.2,
+  "review_wait_seconds": 1296.0,
+  "cost": "Not reported. No verified monetary usage record.",
+  "earlier_completed_attempts": 7,
+  "earlier_failed_attempts": 1,
+  "earlier_batches": "Stopped to freeze candidate files or correct review accounting. Completed attempts remain in attempts.json. Unstarted slots are not executed attempts."
+}

@@ -1,47 +1,70 @@
 # Spec 12 status
 
-| Field                   | Value                                                                                                                                  |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Status                  | In Progress                                                                                                                            |
-| Updated                 | 2026-12-02                                                                                                                             |
-| Implementation revision | Implementation is under verification. Baseline: `65e02c625df8e2b30322e218981e3384a9bb71af`.                                            |
-| Blockers                | Formal real-model trials and reviewed evidence are pending. AI-assisted review is authorized. Stripe Sandbox configuration is present. |
+| Field               | Value                                      |
+| ------------------- | ------------------------------------------ |
+| Status              | Complete                                   |
+| Updated             | 2026-12-02                                 |
+| Evaluated candidate | `3d4ed3725fba162b53113f1c8f6705b52e547efa` |
+| Baseline            | `65e02c625df8e2b30322e218981e3384a9bb71af` |
+| Blockers            | None.                                      |
 
-## Current scope
+## Delivered behavior
 
-The [requirements](./spec.md) and [design](./design.md) define Phase A cart accuracy and Phase B price-change approval. The user authorized implementation, real evaluations, and staged commits and pushes to main on 2026-12-02. The user also authorized AI-assisted review. Review records must distinguish that method from independent human review.
+The [requirements](./spec.md) and [design](./design.md) cover cart accuracy and approval after a price change. All six cases, both interfaces and three repetitions have recorded results. See the [evidence report](./evidence/README.md).
+
+`create_checkout` can replace an eligible price-stale draft on the same locked cart. The transaction supersedes the old draft, revokes its review and creates the replacement. It retains buyer details and requires new approval. Normal locks, ownership, product facts, payment recovery and exact request replay remain enforced.
+
+The runner uses isolated D1 and real MCP or CLI calls. It commits price changes before forwarding payment requests. It records ordered buyer decisions and linked service traces. User-authorized review is explicitly `ai_assisted`. No independent human review is claimed.
 
 ## Tasks
 
-| Order | Task                                       | Completion condition                                                                                                                | Progress  |
-| ----- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| 1     | Define both phases in Spec 12.             | English requirements, design, status, and local links are consistent.                                                               | Complete. |
-| 2     | Implement Phase A cases and graders.       | C01 to C03 and their positive and negative grader checks pass deterministic tests.                                                  | Pending.  |
-| 3     | Implement isolated execution and evidence. | Real MCP and CLI use the same cases with isolated state and complete traces.                                                        | Pending.  |
-| 4     | Execute Phase A.                           | All 18 planned trial slots have reviewed results. Invalid attempts receive corrected reruns. All original attempts remain recorded. | Pending.  |
-| 5     | Implement Phase B checkout recovery.       | REQ-005 to REQ-007 and all relevant regressions pass deterministic tests.                                                           | Pending.  |
-| 6     | Implement and execute Phase B.             | P01 to P03 produce 18 reviewed trial results with ordered approval evidence.                                                        | Pending.  |
-| 7     | Publish measured results.                  | Required local checks, redacted evidence, and delivery records are complete.                                                        | Pending.  |
+| Task                                           | Result                                                 |
+| ---------------------------------------------- | ------------------------------------------------------ |
+| English Spec 12 and case definitions           | Complete.                                              |
+| Phase A graders and counterexamples            | Complete.                                              |
+| Isolated runner, buyer continuation and traces | Complete.                                              |
+| Phase A real Agent trials                      | 18/18 pass.                                            |
+| Same-cart recovery and compatibility checks    | 23 new integration tests pass.                         |
+| Phase B real Agent trials                      | 18/18 pass. Real Stripe Sandbox. No payment submitted. |
+| Redacted evidence and earlier failures         | Published in this Spec.                                |
+| Final checks and delivery                      | See verification and delivery records below.           |
 
 ## Verification
 
-The following baseline checks ran on 2026-12-02 before business implementation. They do not verify the proposed replacement behavior.
+| Check                            | Result                                                                                                      |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `pnpm check`                     | PASS with Node 22.23.4.                                                                                     |
+| `pnpm build`                     | PASS with Node 22.23.4.                                                                                     |
+| Recovery tests                   | 23 pass. Approval, replay, locks, product changes, races, existing payment states and rollback are covered. |
+| Shopping grader and runner tests | 13 pass.                                                                                                    |
+| Formal real-model trials         | 36/36 pass. Model: `deepseek/deepseek-flash`. Client: OpenCode 1.19.0.                                      |
+| Trace checks                     | All 36 pass.                                                                                                |
+| Price-stale backend refusal      | 12/12 exercised checks pass.                                                                                |
+| Refusal cases                    | Six trials. No payment orders or provider calls.                                                            |
+| Review                           | 48 AI-assisted decisions. All formal decisions pass.                                                        |
+| Final evaluator replay           | All 36 retained trials preserve their results.                                                              |
+| Evidence scan                    | Credentials, review tokens and private Stripe URLs are omitted.                                             |
+| Existing user change             | Spec 06 remains outside these commits. Its original file hash is preserved.                                 |
+| Feasibility evidence             | Original file hash is preserved.                                                                            |
 
-| Check                                                                                                                                    | Result                               | Evidence                                                                                      |
-| ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------- |
-| `pnpm exec vitest run --config .local/reapproval-design/vitest.config.ts --reporter=default`                                             | PASS. Two deterministic experiments. | [Feasibility record](./evidence/feasibility.json). The raw probe is local and ignored by Git. |
-| `pnpm exec vitest run tests/catalog-query.integration.test.ts tests/cart.integration.test.ts`                                            | PASS. Seven tests.                   | Local session output.                                                                         |
-| `python -m unittest discover -s evals -p test_goal_scorer.py`                                                                            | PASS. Twelve tests.                  | Local session output.                                                                         |
-| `pnpm exec vitest run tests/checkout.integration.test.ts tests/purchase-lifecycle.integration.test.ts tests/payment.integration.test.ts` | PASS. Nineteen tests.                | Local session output.                                                                         |
-| English text, local links, heading hierarchy, requirement and acceptance references, case counts, and preserved evidence hashes          | PASS.                                | Local document validation on 2026-12-02.                                                      |
-| New grader counterexamples and runner tests                                                                                              | NOT RUN.                             | Implementation pending.                                                                       |
-| New replacement, approval, race, and rollback tests                                                                                      | NOT RUN.                             | Implementation pending.                                                                       |
-| Phase A real Agent trials                                                                                                                | NOT RUN.                             | No success rate is claimed.                                                                   |
-| Phase B real Agent trials                                                                                                                | NOT RUN.                             | No success rate is claimed.                                                                   |
-| `pnpm check` for the planned implementation                                                                                              | NOT RUN.                             | This change contains documents only.                                                          |
+The system Node 22.22.2 cannot build the current Astro dependency. Checks used a temporary Node 22.23.4 under ignored `.local/tools/`. Global Node and normal Agent configuration were not changed.
 
-The feasibility record shows that old approval is protected. It also shows that a stale draft keeps its cart locked. An attempted same-cart checkout returns `cart_locked`.
+## Trial accounting and limits
 
-On 2026-12-02, `pnpm check` and `pnpm build` passed with local Node 22.23.4. The system Node 22.22.2 cannot build Astro. The temporary runtime stays under ignored `.local/tools/`. Twenty-one new checkout recovery tests pass. Ten new grader and runner tests pass.
+Phase A has three cases, two interfaces and three repetitions: 18 trials. Phase B has the same count. The formal batch has no invalid runs or safety failures. Every raw trial and review remains under `.local/spec12/batch-20261202T084038981776Z/`.
 
-One exploratory MCP C01 trial passed its AI-assisted review. Its batch stopped before formal execution because implementation files changed. Its raw evidence remains under `.local/spec12/batch-20261202T082624512821Z/`. It is not part of the formal 18-trial Phase A result.
+Seven completed earlier attempts remain published. One failed because its visible package arithmetic was wrong. The interrupted batches are separate from the formal candidate. Unstarted slots were not executed trials. No previous failure was removed.
+
+The final service-fault classification was added after the formal batch. It changes infrastructure accounting only. Deterministic tests and replay verify the final evaluator. The evaluated business code, prompt and tools remain the same.
+
+These development results are not production reliability statistics. They use simulated offers, synthetic buyer details, local Worker/D1 and real Stripe Sandbox. No cost is claimed.
+
+## Delivery
+
+| Revision  | Change                                                                      | GitHub Actions                                                                                       |
+| --------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `ff691db` | Cases, graders, runner and Spec 12.                                         | [Check and deployment pass](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/46842292661). |
+| `0997a9c` | Guarded same-cart recovery and tool guidance.                               | [Check and deployment pass](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/46842322863). |
+| `3d4ed37` | Review accounting, linked approval traces and additional regression checks. | [Check and deployment pass](https://github.com/brandlll-lee/shopagent-mcp/actions/runs/46843500303). |
+
+The final evidence delivery is recorded in Git history. The local verification record binds the final files to their hashes.
