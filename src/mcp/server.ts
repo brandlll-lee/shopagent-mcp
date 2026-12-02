@@ -231,7 +231,7 @@ export function createServer(
     "create_checkout",
     {
       description:
-        "Create and lock one checkout from an owned quoted cart. Use the current version and exact expected_total. New random idempotency_key per purchase action; retry the same key and exact arguments after uncertainty. A different key cannot bypass cart_locked. Optional complete buyer details; missing details must be requested. Returns checkout_id and next_action. This does not create payment or approve a purchase.",
+        "Create and lock one checkout from an owned quoted cart. Use the current version and exact expected_total. New random idempotency_key per purchase action; retry the same key and exact arguments after uncertainty. For an active price-stale draft with unchanged products, quantities, stock and delivery, create a replacement on the same cart using its current quote and a new key. Saved buyer details are retained; supplied details must match. The old approval is revoked. Other locked carts remain cart_locked. Optional complete buyer details; missing details must be requested. Returns checkout_id and next_action. This does not create payment or approve a purchase.",
       inputSchema: checkoutInputSchema,
       outputSchema: checkoutStartResultSchema.or(cartFailureSchema),
       annotations: {

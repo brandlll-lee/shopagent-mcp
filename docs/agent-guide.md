@@ -43,7 +43,7 @@ All twelve tools are defined in the [tool reference](./tools.md). That reference
 
 ## Recover from errors
 
-Read `error.code` and `error.guidance`. Missing fields need clarification. A stale quote needs a fresh proposal and buyer approval. A different session cannot access an owned resource. An expired or revoked invitation needs operator renewal. For HTTP 429, wait for `Retry-After` before retrying.
+Read `error.code` and `error.guidance`. Missing fields need clarification. For an active price-stale draft, read and quote the same cart. Call `create_checkout` with the current version, exact new total and a new action key. Products, package counts, stock and delivery must match. Omit details to retain them, or supply the same normalized details. Present the replacement and obtain independent buyer approval before payment. Other stale changes do not qualify for this recovery. A different session cannot access an owned resource. An expired or revoked invitation needs operator renewal. For HTTP 429, wait for `Retry-After` before retrying.
 
 After uncertain checkout or payment completion, repeat the original arguments with the original action key. Do not create a new key to bypass a timeout. A changed request with the same key returns a conflict. Payment uncertainty can require reconciliation. Never report that a timed-out request definitely failed.
 

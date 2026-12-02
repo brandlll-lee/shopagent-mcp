@@ -52,6 +52,9 @@ Set SHOPAGENT_SESSION_TOKEN privately. SHOPAGENT_API_URL or --url selects a trus
 The default origin is https://shopagent-mcp-demo.xlee33333.workers.dev.
 Cart reads/edits return merchandise subtotal, not payable total. Use cart quote before reporting a delivered total.
 Checkout input: version, expected_total, idempotency_key, optional details {contact,delivery}.
+A price-stale active draft can be replaced on the same cart with a new key and current quote.
+Products, package counts, stock and delivery must match. Saved details are retained; supplied details must match.
+Replacement revokes the old approval. Present the new checkout and obtain independent buyer approval.
 Payment input: details_version, expected_total, idempotency_key. Independent buyer review is required.
 Use current versions. Keep the exact input and action key after an uncertain response.
 cart create is not idempotent. Read an existing cart/checkout before making another purchase.

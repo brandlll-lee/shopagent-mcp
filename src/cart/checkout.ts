@@ -12,8 +12,8 @@ import {
   checkoutSchema,
   detailsUpdateSchema,
   normalizeDetails,
-  recordedCheckoutSchema,
   recordedCartItemsSchema,
+  recordedCheckoutSchema,
 } from "./contracts";
 import { checkoutDecision } from "./lifecycle";
 import {
@@ -74,11 +74,14 @@ export async function checkoutView(db: D1Database, row: CheckoutRow) {
     snapshot_digest: row.snapshot_digest,
     expires_at: row.expires_at,
     validity: current ? "CURRENT" : "STALE",
-    next_action: checkoutDecision(
-      row.status,
-      snapshot.details !== null,
-      approval !== null,
-    ).kind,
+    next_action:
+      !current && row.status === "ACTIVE"
+        ? "REBUILD_CHECKOUT"
+        : checkoutDecision(
+            row.status,
+            snapshot.details !== null,
+            approval !== null,
+          ).kind,
   });
 }
 export function historicalCheckout(row: CheckoutRow) {
@@ -219,11 +222,44 @@ export async function createCheckout({ db, session, raw }: CartOperation) {
     const state = await readCartState(db, session, input.cart_id);
     if (!state) return missingResource();
     const c = state.cart;
-    if (c.state !== "OPEN")
+    const previousDraft =
+      c.state === "LOCKED" && c.checkout_id
+        ? await loadCheckout(db, session, c.checkout_id)
+        : null;
+    let details: z.infer<typeof recordedCheckoutSchema>["details"] =
+      input.details ?? null;
+    const now = Math.floor(Date.now() / 1000);
+    let replacing = false;
+    if (
+      previousDraft?.schema_version === 2 &&
+      previousDraft.status === "ACTIVE" &&
+      previousDraft.expires_at > now &&
+      previousDraft.cart_version === c.version
+    ) {
+      const saved = recordedCheckoutSchema.parse(
+        JSON.parse(previousDraft.snapshot),
+      );
+      const packageFacts = (items: typeof c.items) =>
+        items.map(({ unit_price, line_total, ...facts }) => facts);
+      replacing =
+        canonical(packageFacts(saved.cart.items)) ===
+          canonical(packageFacts(c.items)) &&
+        saved.cart.items.some(
+          (item, index) => item.unit_price !== c.items[index]?.unit_price,
+        ) &&
+        (!input.details ||
+          canonical(input.details) === canonical(saved.details)) &&
+        !(await db
+          .prepare("SELECT id FROM payment_orders WHERE cart_id=? LIMIT 1")
+          .bind(c.cart_id)
+          .first());
+      if (replacing) details = saved.details;
+    }
+    if (c.state !== "OPEN" && !replacing)
       return cartFailure(
         c.state === "CLOSED" ? "cart_closed" : "cart_locked",
         "This cart already belongs to a purchase.",
-        "Read its checkout or create a new cart for a separate purchase.",
+        "Read its checkout. A price-only change permits a new checkout on this cart with the current quote and a new action key.",
         { current_cart: c },
       );
     if (c.version !== input.version)
@@ -249,8 +285,8 @@ export async function createCheckout({ db, session, raw }: CartOperation) {
       cart_id: c.cart_id,
       cart_version: c.version,
       status: "ACTIVE",
-      details_version: input.details ? 1 : 0,
-      details: input.details ?? null,
+      details_version: details ? 1 : 0,
+      details,
       validity: "CURRENT",
       snapshot_digest: "",
       dataset_version: terms.dataset_version,
@@ -266,23 +302,60 @@ export async function createCheckout({ db, session, raw }: CartOperation) {
         simulated: true,
       },
       expires_at: expiry,
-      next_action: input.details ? "NEEDS_BUYER_APPROVAL" : "NEEDS_DETAILS",
+      next_action: details ? "NEEDS_BUYER_APPROVAL" : "NEEDS_DETAILS",
     });
     const hash = await digest(snapshot);
+    const claim =
+      replacing && previousDraft
+        ? db
+            .prepare(
+              `UPDATE carts SET checkout_id=?,last_mutation=? WHERE id=? AND session_id=? AND state='LOCKED' AND checkout_id=? AND version=? AND (${cartFactsSql})=? AND EXISTS(SELECT 1 FROM checkouts WHERE id=? AND session_id=? AND cart_id=carts.id AND status='ACTIVE' AND schema_version=2 AND cart_version=carts.version AND snapshot_digest=? AND expires_at>?) AND NOT EXISTS(SELECT 1 FROM payment_orders WHERE cart_id=carts.id)`,
+            )
+            .bind(
+              id,
+              id,
+              c.cart_id,
+              session,
+              previousDraft.id,
+              input.version,
+              c.cart_id,
+              state.facts,
+              previousDraft.id,
+              session,
+              previousDraft.snapshot_digest,
+              now,
+            )
+        : db
+            .prepare(
+              `UPDATE carts SET state='LOCKED',checkout_id=?,last_mutation=? WHERE id=? AND session_id=? AND state='OPEN' AND version=? AND (${cartFactsSql})=?`,
+            )
+            .bind(
+              id,
+              id,
+              c.cart_id,
+              session,
+              input.version,
+              c.cart_id,
+              state.facts,
+            );
+    const replacementWrites =
+      replacing && previousDraft
+        ? [
+            db
+              .prepare(
+                "UPDATE checkouts SET status='SUPERSEDED' WHERE id=? AND EXISTS(SELECT 1 FROM carts WHERE id=? AND checkout_id=? AND last_mutation=?)",
+              )
+              .bind(previousDraft.id, c.cart_id, id, id),
+            db
+              .prepare(
+                "DELETE FROM buyer_reviews WHERE checkout_id=? AND EXISTS(SELECT 1 FROM carts WHERE id=? AND checkout_id=? AND last_mutation=?)",
+              )
+              .bind(previousDraft.id, c.cart_id, id, id),
+          ]
+        : [];
     const results = await db.batch([
-      db
-        .prepare(
-          `UPDATE carts SET state='LOCKED',checkout_id=?,last_mutation=? WHERE id=? AND session_id=? AND state='OPEN' AND version=? AND (${cartFactsSql})=?`,
-        )
-        .bind(
-          id,
-          id,
-          c.cart_id,
-          session,
-          input.version,
-          c.cart_id,
-          state.facts,
-        ),
+      claim,
+      ...replacementWrites,
       db
         .prepare(
           `INSERT INTO checkouts(id,session_id,cart_id,cart_version,snapshot,snapshot_digest,facts,key_digest,fingerprint,status,details_version,expires_at,schema_version,origin_trace_id,origin_span_id) SELECT ?,?,?,?,?,?,?,?,?,'ACTIVE',?,?,2,?,? FROM carts WHERE id=? AND checkout_id=? AND last_mutation=?`,
@@ -297,7 +370,7 @@ export async function createCheckout({ db, session, raw }: CartOperation) {
           state.facts,
           key,
           fingerprint,
-          input.details ? 1 : 0,
+          details ? 1 : 0,
           expiry,
           databaseSpan(db)?.trace_id ?? null,
           databaseSpan(db)?.span_id ?? null,

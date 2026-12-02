@@ -14,7 +14,7 @@ On `cart_changed`, read the cart again. On `details_changed`, read the checkout 
 
 On `idempotency_conflict`, the action key was already used with different arguments. To recover an uncertain request, use its original key and payload. A distinct intended purchase needs a distinct cart.
 
-On `cart_locked`, read the linked checkout. Creating a second checkout with another key does not bypass the lock.
+On `cart_locked`, read the linked checkout. If an active draft has only a price change, read the current cart quote and call `create_checkout` on the same cart with the current version, exact new total and a new action key. Keep buyer details unchanged. The replacement requires new independent approval. Product, package, stock or delivery changes do not qualify. A cart with any payment order keeps its existing payment recovery path.
 
 ## Payment is pending
 

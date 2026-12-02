@@ -22,6 +22,7 @@ export async function purchaseFixture(quantity = 2) {
     raw: { items: [{ variant_id: "v-0603084459384", quantity }] },
   });
   if (!cart.ok) throw new Error(cart.error.code);
+  const key = crypto.randomUUID();
   const draft = await createCheckout({
     db: env.DB,
     session: session.session_id,
@@ -29,10 +30,10 @@ export async function purchaseFixture(quantity = 2) {
       cart_id: cart.cart.cart_id,
       version: 1,
       expected_total: quantity * 790,
-      idempotency_key: crypto.randomUUID(),
+      idempotency_key: key,
       details: buyerDetails,
     },
   });
   if (!draft.ok) throw new Error(draft.error.code);
-  return { session, cart: cart.cart, checkout: draft.checkout };
+  return { session, cart: cart.cart, checkout: draft.checkout, key };
 }

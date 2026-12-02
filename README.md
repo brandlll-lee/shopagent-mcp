@@ -88,6 +88,8 @@ Read the cart version before a write. `set_cart_item` assigns the package quanti
 
 `create_checkout` takes cart ID, version, quoted total, optional delivery details, and an action-specific idempotency key. Retry identical arguments with the same key after uncertain completion. A completed replay returns the same proposal ID even if the cart has since changed. A key with different arguments returns a conflict. Database uniqueness prevents concurrent duplicate proposals.
 
+An active draft whose only change is price can be replaced on the same cart with its current quote and a new key. Products, package counts, stock and delivery must match. Saved buyer details are retained; supplied details must match. The old approval is revoked. Present the new checkout and obtain independent buyer approval before payment.
+
 The backend calculates line totals and the **merchandise subtotal** in integer SGD cents. Cart shipping, tax, and final payable total stay null. A draft is `ACTIVE`; changes can make it stale, superseded or expired. Payment preparation freezes its cart and details. New supported Singapore proposals have a separate `payment_quote`: simulated zero shipping and tax under a versioned demo policy. Its payable total is explicit. Old snapshots keep their content. All offers remain simulated.
 
 ## Test payment flow
