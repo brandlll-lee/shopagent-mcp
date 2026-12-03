@@ -4,6 +4,22 @@ import worker from "../src/index";
 
 const origin = "https://shopagent-demo.example";
 
+it("serves the English home page regardless of browser language", async () => {
+  const config = { ...env, APP_URL: origin };
+  const response = await worker.fetch(
+    new Request(`${origin}/`, {
+      headers: { "Accept-Language": "zh-CN,zh;q=0.9" },
+    }),
+    config,
+  );
+  expect(response.status).toBe(200);
+  expect(await response.text()).toContain('lang="en"');
+
+  const chinese = await worker.fetch(new Request(`${origin}/zh-cn/`), config);
+  expect(chinese.status).toBe(200);
+  expect(await chinese.text()).toContain('lang="zh-cn"');
+});
+
 it("serves public pages without consulting session storage", async () => {
   const prepare = vi.spyOn(env.DB, "prepare").mockImplementation(() => {
     throw new Error("database unavailable");

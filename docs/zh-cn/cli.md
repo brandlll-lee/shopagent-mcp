@@ -6,7 +6,9 @@ CLI 直接调用 REST。它与 MCP 共用业务规则，不需要另外启动 Ag
 
 在仓库根目录执行 `pnpm install --frozen-lockfile`。使用 `pnpm cli`。当前包没有公开发布到 npm。
 
-通过环境变量设置 `SHOPAGENT_API_URL` 与私密的 `SHOPAGENT_SESSION_TOKEN`。本地搜索可直接使用回环地址。远程调用需要维护者签发的邀请。
+通过环境变量设置 `SHOPAGENT_API_URL` 与私密的 `SHOPAGENT_SESSION_TOKEN`。本地和远程业务调用都需要凭证。本地配置见[快速开始](./quickstart.md)。远程凭证由维护者签发，24 小时后失效。未设置 `SHOPAGENT_API_URL` 时，CLI 使用线上服务。
+
+帮助、版本和 `tools` 命令不需要凭证。
 
 ## 搜索与读取
 

@@ -12,10 +12,11 @@ pnpm db:setup
 pnpm dev
 ```
 
-Keep the server running. In another terminal, select its origin.
+Keep the server running. Open another terminal in the repository root. Use the block for your shell to create a local session and run the search. The token stays in the terminal environment and expires after 24 hours.
 
 ```sh
 export SHOPAGENT_API_URL=http://127.0.0.1:8787
+export SHOPAGENT_SESSION_TOKEN="$(pnpm --silent session:create | node -pe 'JSON.parse(require("node:fs").readFileSync(0, "utf8")).token')"
 pnpm cli search shampoo --max-price 1500 --in-stock true --max-delivery-days 4
 ```
 
@@ -23,6 +24,7 @@ In PowerShell, use:
 
 ```powershell
 $env:SHOPAGENT_API_URL = 'http://127.0.0.1:8787'
+$env:SHOPAGENT_SESSION_TOKEN = (pnpm --silent session:create | ConvertFrom-Json).token
 pnpm cli search shampoo --max-price 1500 --in-stock true --max-delivery-days 4
 ```
 

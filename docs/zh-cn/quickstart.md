@@ -12,10 +12,11 @@ pnpm db:setup
 pnpm dev
 ```
 
-保留服务窗口。在另一个终端运行：
+保留服务窗口。在仓库根目录打开另一个终端。选择对应终端的命令，创建本地会话并搜索。凭证保存在当前终端的环境变量中，24 小时后失效。
 
 ```sh
 export SHOPAGENT_API_URL=http://127.0.0.1:8787
+export SHOPAGENT_SESSION_TOKEN="$(pnpm --silent session:create | node -pe 'JSON.parse(require("node:fs").readFileSync(0, "utf8")).token')"
 pnpm cli search shampoo --max-price 1500 --in-stock true --max-delivery-days 4
 ```
 
@@ -23,6 +24,7 @@ PowerShell 的环境变量写法是：
 
 ```powershell
 $env:SHOPAGENT_API_URL = 'http://127.0.0.1:8787'
+$env:SHOPAGENT_SESSION_TOKEN = (pnpm --silent session:create | ConvertFrom-Json).token
 pnpm cli search shampoo --max-price 1500 --in-stock true --max-delivery-days 4
 ```
 
